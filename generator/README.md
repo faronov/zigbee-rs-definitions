@@ -14,11 +14,12 @@ npm run golden:update     # after a deliberate change; review the diff
 ```
 
 The zhc version is pinned exactly in `package.json` (`zigbee-herdsman-converters`).
-The `zhc-bump` workflow moves it to the latest release every week (README, CI
-and releases). By hand: change the version, `npm install`, `npm run generate`,
+The `zhc-bump` workflow moves it to the latest release every week
+([docs/maintaining.md](../docs/maintaining.md)). By hand: change the version, `npm install`, `npm run generate`,
 `npm run golden:update` (the samples name the zhc version), review the diff of
 `definitions/generated/`, `coverage/` and `generator/test/golden/`, commit.
-`npm run generate` also rewrites the coverage section of the top-level README.
+The coverage table of the top-level README is written by
+`tools/readme_coverage.py` after a catalog build.
 CI fails if the committed output does not match the pinned version.
 
 ## Where it lives, and why

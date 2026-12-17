@@ -58,7 +58,7 @@ jobs:
       - name: Regenerate and check
         run: |
           npm run generate
-          git diff --quiet -- definitions/generated coverage README.md || { echo "::error::committed definitions are stale; run npm run generate"; exit 1; }
+          git diff --quiet -- definitions/generated coverage || { echo "::error::committed definitions are stale; run npm run generate"; exit 1; }
       - name: zdefc version
         run: |
           if [ -z "${{ vars.ZDEFC_GIT_REF }}" ]; then
@@ -126,6 +126,11 @@ jobs:
         run: |
           python3 tools/catalog/build.py --out out --date "${{ steps.version.outputs.day }}" --serial "${{ steps.version.outputs.serial }}" ${{ steps.webtools.outputs.args }}
           python3 tools/catalog/test_catalog.py out
+      - name: README coverage table
+        run: |
+          # The table on main is written by zhc-bump and checked by ci; a release does not commit.
+          python3 tools/readme_coverage.py --catalog out --check > /dev/null \
+            || echo "::warning::the README coverage table differs from this catalog; ci and the next zhc-bump report it"
       - name: Anything new?
         id: changed
         run: |

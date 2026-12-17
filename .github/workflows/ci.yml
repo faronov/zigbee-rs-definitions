@@ -5,7 +5,9 @@ name: ci
 # zdef JSON Schema, compiles them with the Rust zdefc of faronov/zigbee-rs-hub
 # (repository variable ZDEFC_GIT_REF, a hub commit) and builds the unsigned
 # catalog: banks, shards, manifest. The catalog test signs a copy with a
-# throwaway key; the real key is only used by the release workflow.
+# throwaway key; the real key is only used by the release workflow. The
+# coverage table of README.md and README.ru.md must match the catalog
+# (tools/readme_coverage.py).
 #
 # Pull requests and dispatched runs also build the catalog of the base branch
 # and gate the change (tools/zhc_report.py): banks fit, size limits, coverage
@@ -63,15 +65,17 @@ jobs:
       - run: npm ci
       - name: Golden tests
         id: golden
-        run: npm test
+        run: |
+          npm test
+          python3 -m unittest tools/test_readme_coverage.py
       - name: Regenerate from the pinned zigbee-herdsman-converters
         id: regen
         run: |
           npm run generate
-          if ! git diff --quiet -- definitions/generated coverage README.md || [ -n "$(git status --porcelain -- definitions/generated)" ]; then
-            git status --short -- definitions/generated coverage README.md | head -50
-            git diff --word-diff=porcelain -- definitions/generated coverage README.md | grep -E '^[-+][^-+]' | head -40 | cut -c1-400
-            echo "::error::definitions/generated, coverage/ or the README coverage section differ from the generator output; run 'npm run generate' and commit"
+          if ! git diff --quiet -- definitions/generated coverage || [ -n "$(git status --porcelain -- definitions/generated)" ]; then
+            git status --short -- definitions/generated coverage | head -50
+            git diff --word-diff=porcelain -- definitions/generated coverage | grep -E '^[-+][^-+]' | head -40 | cut -c1-400
+            echo "::error::definitions/generated or coverage/ differ from the generator output; run 'npm run generate' and commit"
             exit 1
           fi
       - name: zdefc version
@@ -102,6 +106,13 @@ jobs:
           python3 tools/catalog/build.py --out out
           python3 tools/catalog/test_catalog.py out
           cat out/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: README coverage table
+        id: readme
+        run: |
+          if ! python3 tools/readme_coverage.py --catalog out --check; then
+            echo "::error::the coverage table of README.md or README.ru.md is stale; run 'python3 tools/readme_coverage.py --catalog out' after the catalog build and commit"
+            exit 1
+          fi
       - name: Catalog of the base branch
         id: base
         if: always() && github.event_name != 'push'
@@ -125,6 +136,7 @@ jobs:
             --step "Regeneration matches the commit=${{ steps.regen.outcome }}" \
             --step "Hub schema=${{ steps.schema.outcome }}" \
             --step "Catalog build and signing dry run=${{ steps.catalog.outcome }}" \
+            --step "README coverage table=${{ steps.readme.outcome }}" \
             --report report.md --enforce || status=$?
           cat report.md >> "$GITHUB_STEP_SUMMARY"
           exit "${status:-0}"

@@ -2,13 +2,12 @@
 //
 // usage: node build/src/main.js [--root <repo>] [--out definitions/generated] [--coverage coverage]
 //                               [--only <model>[,<model>...]] [--stdout]
-// A full run also rewrites the coverage section of <repo>/README.md.
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {loadZhc} from './zhc';
 import {translate, type Record_} from './translate';
 import {toYaml} from './yaml';
-import {writeCoverage, writeReadmeCoverage} from './coverage';
+import {writeCoverage} from './coverage';
 
 function arg(name: string, dflt?: string): string | undefined {
     const i = process.argv.indexOf(`--${name}`);
@@ -79,7 +78,6 @@ async function main() {
             .flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
         for (const f of walk(outDir)) if (f.endsWith('.yaml') && !written.has(path.relative(outDir, f))) fs.unlinkSync(f);
         writeCoverage(covDir, zhc.version, out.map((o) => o.rec), out.map((o) => o.yaml));
-        writeReadmeCoverage(path.join(root, 'README.md'), zhc.version, out.map((o) => o.rec));
     }
     process.stderr.write(`herdsman-gen: ${out.length} definitions from zhc ${zhc.version} in ${((Date.now() - t0) / 1000).toFixed(1)} s\n`);
 }
