@@ -1,5 +1,5 @@
 [English](README.md) | **Русский**
-<!-- source: README.md sha256:5a8ad14b6a29 -->
+<!-- source: README.md sha256:d7f1788af7ca -->
 
 # zigbee-rs-definitions
 
