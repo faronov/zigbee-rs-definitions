@@ -1,0 +1,54 @@
+# Tuya TS0601 door/window sensor with siren (battery).
+#
+# Not in zigbee-herdsman-converters (26.143.0 and master of 2026-12-15).
+# Derived from the Zigbee2MQTT external converters of Koenkk/zigbee2mqtt#31381
+# ("contact, battery, alarm, volume and duration all work correctly") and
+# #25820, whose datapoints agree with the Tuya cloud datapoint list posted in
+# #30416, and translated with herdsman-gen as it translates zhc:
+#   fingerprint TS0601/_TZE284_u8ouaqsz, tuyaBase({dp: true}),
+#   tuyaDatapoints [[1, "contact", trueFalseInvert], [2, "battery", raw],
+#                   [101, "alarm", onOff], [103, "volume", raw],
+#                   [104, "duration", raw]].
+# DP 1 is true when open (HA door: on = open). DP 102 (LED/strobe) is left
+# out: the converters disagree on what it does.
+zdef: 1
+id: tuya/ts0601_u8ouaqsz
+revision: 1
+vendor: Tuya
+model: TS0601_u8ouaqsz
+description: Door sensor with siren alarm
+source: Koenkk/zigbee2mqtt#31381
+match: [{model: TS0601, manufacturer: _TZE284_u8ouaqsz}]
+generic: {disable: true}
+tuya: {magic_packet: true}
+entities:
+  - key: contact
+    platform: binary_sensor
+    device_class: door
+    tuya: [1, bool]
+  - key: battery
+    platform: sensor
+    device_class: battery
+    unit: "%"
+    state_class: measurement
+    category: diagnostic
+    tuya: [2, value]
+  - key: alarm
+    platform: switch
+    tuya: [101, bool]
+  - key: volume
+    platform: number
+    unit: "%"
+    category: config
+    tuya: [103, value]
+    min: 1
+    max: 100
+    step: 1
+  - key: duration
+    platform: number
+    unit: s
+    category: config
+    tuya: [104, value]
+    min: 3
+    max: 180
+    step: 1

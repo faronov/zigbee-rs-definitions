@@ -13,3 +13,11 @@ The files here are the examples of faronov/zigbee-rs-hub
 fragment is not a catalog definition and is not included).
 `tuya-ts0601-th-sensor.yaml` differs from its spec example: it carries all
 seven herdsman white labels and `magic_packet`.
+
+`zhc-gaps/` holds definitions of devices zhc has no definition for (not in its
+release nor in its master branch), written from Zigbee2MQTT issues and
+zigbee-herdsman-converters pull requests where users confirmed the
+datapoints, and translated as herdsman-gen translates zhc. Each file names its
+source (`source: Koenkk/<repo>#<n>`) and has one `{model, manufacturer}` match
+clause; the golden tests fail once zhc knows the device, and the file is then
+removed so the generated definition takes over.
