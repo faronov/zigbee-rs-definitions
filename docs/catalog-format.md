@@ -29,8 +29,15 @@ repository variable `ZDEFC_GIT_REF`.
 `[2, mfr_code|null, profile, device_id]` (endpoint fingerprint only),
 `[3, gp_manufacturer_id, gp_model_id]`, `[4, gp_device_id]`,
 `[5, gp_manufacturer_id]` or `[6, manufacturer]` (manufacturer only). Names
-are trimmed of trailing spaces and NULs. The key hash is SipHash-2-4 with the
-key `"zdef-index-v1\0\0\0"`. Flags: 1 recheck, 2 fingerprint, 4 white label.
+are trimmed of trailing spaces and NULs. A clause of model names only (the
+generator's `zigbeeModel` clause) matches the device's model ID in any ASCII
+case, as zhc's `zigbeeModel` does; every other name compares exactly. Its
+names with both upper- and lowercase letters also get `[1, lowercase model]`
+(flag recheck; `zdefc` of faronov/zigbee-rs-hub#332 and later); hubs look a
+model ID up as reported, in lowercase and in uppercase. Catalogs keep the
+exact keys, so older hubs find what they found before. The key hash is
+SipHash-2-4 with the key `"zdef-index-v1\0\0\0"`. Flags: 1 recheck,
+2 fingerprint, 4 white label.
 
 **Banks** (`bank-4m.zdb` ≤ 256 KiB, `bank-8m.zdb` ≤ 576 KiB; fully translated
 definitions only, largest popularity prefix that fits): a 64-byte
