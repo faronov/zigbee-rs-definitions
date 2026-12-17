@@ -6,11 +6,11 @@
     "node": ">=22.2"
   },
   "dependencies": {
-    "zigbee-herdsman-converters": "26.130.0"
+    "zigbee-herdsman-converters": "26.143.0"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
-    "@types/node": "22.19.1"
+    "@types/node": "22.19.1",
+    "typescript": "5.9.3"
   },
   "scripts": {
     "build": "tsc -p .",
