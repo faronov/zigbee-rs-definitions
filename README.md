@@ -43,8 +43,9 @@ them.
   generator cannot convert it. The definition has everything else.
 - **Offline bank**: the definitions that a hub in *full* mode keeps in its
   own flash, so they work without Internet. Only fully translated
-  definitions that need no vendor code go there. Every other definition is
-  downloaded when a device that needs it joins.
+  definitions go there, and only if released hub firmware has the vendor
+  code they need. Every other definition is downloaded when a device that
+  needs it joins.
 
 The full report, with what the generator still misses, is in
 [`coverage/COVERAGE.md`](coverage/COVERAGE.md).
