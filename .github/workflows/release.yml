@@ -37,6 +37,8 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changed.outputs.changed }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -182,9 +184,10 @@ jobs:
   pages:
     # The hub downloads nothing: its web UI and the Home Assistant integration
     # fetch the catalog from this mirror (GitHub Pages allows cross-origin
-    # reads, release assets do not) and upload it to the hub.
+    # reads, release assets do not) and upload it to the hub. Nothing new
+    # released, nothing to mirror: the site already serves the latest release.
     needs: release
-    if: ${{ !inputs.dry_run }}
+    if: ${{ !inputs.dry_run && needs.release.outputs.changed == 'true' }}
     uses: ./.github/workflows/pages.yml
     permissions:
       contents: read
