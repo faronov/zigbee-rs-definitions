@@ -8,6 +8,7 @@ import * as path from 'node:path';
 import {test} from 'node:test';
 import {ACCESS, exposeMeta} from '../src/ha';
 import {generate, header} from '../src/main';
+import {identifiersOf} from '../src/translate';
 import {toYaml} from '../src/yaml';
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -71,4 +72,33 @@ test('units the hub table gained in zigbee-rs-hub#319 are kept', () => {
     const ah = sensor('absolute_humidity', 'g/m³');
     assert.deepStrictEqual([ah.unit, ah.device_class, ah.state_class, ah.notes], ['g/m³', 'absolute_humidity', 'measurement', []]);
     for (const unit of ['L/h', 'mm/s', 'rpm']) assert.strictEqual(sensor('x', unit).unit, unit);
+});
+
+test('identifiers: white-label fingerprints and names as the hub compares them', () => {
+    const d = {
+        model: 'TS0201',
+        zigbeeModel: ['TS0201', ' Remote switch\0\0\0', 'GAS  SENSOR     '],
+        fingerprint: [{modelID: 'TS0201', manufacturerName: '_TZ3000_a'}],
+        whiteLabel: [{vendor: 'Danfoss', model: '014G2480', fingerprint: [{manufacturerName: '_TZ3000_mxzo5rhf'}]}, {vendor: 'X', model: 'Y'}],
+    };
+    assert.deepStrictEqual(identifiersOf(d), ['TS0201', 'Remote switch', 'GAS  SENSOR', '_TZ3000_a', '_TZ3000_mxzo5rhf']);
+});
+
+// definitions/handwritten/zhc-gaps/: devices zhc has no definition for, written
+// from Zigbee2MQTT issues and pull requests. When zhc gains one, the generated
+// definition shares the match key and would be replaced: drop the file instead.
+test('zhc-gaps definitions are for devices zhc does not know', async () => {
+    const zhc = require(path.join(ROOT, 'node_modules', 'zigbee-herdsman-converters'));
+    const dir = path.join(ROOT, 'definitions', 'handwritten', 'zhc-gaps');
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith('.yaml'));
+    assert.ok(files.length > 0);
+    for (const f of files) {
+        const text = fs.readFileSync(path.join(dir, f), 'utf8');
+        assert.match(text, /^source: (Koenkk\/[\w-]+)?#\d+$/m, `${f}: source names the Zigbee2MQTT issue or zhc pull request`);
+        const m = /^match: \[\{model: (\S+), manufacturer: (\S+)\}\]$/m.exec(text);
+        assert.ok(m, `${f}: one {model, manufacturer} match clause`);
+        const device = {ieeeAddr: '0x00124b0000000001', modelID: m[1], manufacturerName: m[2], endpoints: [], getEndpoint: () => undefined};
+        const found = await zhc.findByDevice(device);
+        assert.strictEqual(found, undefined, `${f}: zhc now has ${found?.model}; remove the hand-written definition`);
+    }
 });

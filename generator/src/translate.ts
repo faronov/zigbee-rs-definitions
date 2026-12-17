@@ -448,12 +448,28 @@ function whiteLabels(zhc: Zhc, d: any, names: Set<string>, match: any[]): any[] 
     return out.length ? out : undefined;
 }
 
+/** A Basic name as the hub compares it (zdef `trim_name`, zhc `normalizeModelID`):
+ * cut at the first NUL that follows text, then trimmed; a name that starts with
+ * a NUL only loses its trailing NULs. */
+export function trimName(s: string): string {
+    const head = s.split('\0')[0];
+    return head.trim() ? head.trim() : s.replace(/\0+$/, '');
+}
+
+/** The names a device of this definition reports: `model`, zigbeeModel, and the
+ * model IDs and manufacturer names of its fingerprints and of its white labels'
+ * fingerprints (a white label renames the definition for those devices), as the
+ * hub compares them. */
 export function identifiersOf(d: any): string[] {
     const ids = new Set<string>([d.model]);
-    for (const z of d.zigbeeModel || []) ids.add(z);
-    for (const f of Array.isArray(d.fingerprint) ? d.fingerprint : []) {
-        if (f.modelID) ids.add(f.modelID);
-        if (f.manufacturerName) ids.add(f.manufacturerName);
+    const add = (x: unknown) => {
+        if (typeof x === 'string' && trimName(x)) ids.add(trimName(x));
+    };
+    for (const z of d.zigbeeModel || []) add(z);
+    const whiteLabels = (Array.isArray(d.whiteLabel) ? d.whiteLabel : []).flatMap((w: any) => w.fingerprint || []);
+    for (const f of [...(Array.isArray(d.fingerprint) ? d.fingerprint : []), ...whiteLabels]) {
+        add(f.modelID);
+        add(f.manufacturerName);
     }
     return [...ids].filter((x) => typeof x === 'string');
 }

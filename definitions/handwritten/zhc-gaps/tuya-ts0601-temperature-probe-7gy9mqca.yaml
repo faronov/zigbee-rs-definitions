@@ -1,0 +1,34 @@
+# Tuya TS0601 temperature sensor with an external probe (USB powered, router).
+#
+# Not in zigbee-herdsman-converters (26.143.0 and master of 2026-12-15).
+# Derived from the Zigbee2MQTT external converter of Koenkk/zigbee2mqtt#32834,
+# confirmed by several users in #31365, and translated with herdsman-gen as it
+# translates zhc:
+#   fingerprint TS0601/_TZE284_7gy9mqca,
+#   tuyaBase({dp: true, timeStart: "1970", forceTimeUpdates: true,
+#             queryOnConfigure: true, queryOnDeviceAnnounce: true,
+#             queryIntervalSeconds: 60}),
+#   tuyaDatapoints [[1, "temperature", divideBy10]].
+# The device stays silent until it is queried, hence the periodic dataQuery.
+zdef: 1
+id: tuya/ts0601_7gy9mqca
+revision: 1
+vendor: Tuya
+model: TS0601_7gy9mqca
+description: Temperature sensor with external probe
+source: Koenkk/zigbee2mqtt#32834
+match: [{model: TS0601, manufacturer: _TZE284_7gy9mqca}]
+generic: {disable: true}
+tuya:
+  time_sync: "1970"
+  force_time_sync_s: 3600
+  magic_packet: true
+  query: [configure, announce, {interval_s: 60}]
+entities:
+  - key: temperature
+    platform: sensor
+    device_class: temperature
+    unit: °C
+    state_class: measurement
+    tuya: [1, value]
+    div: 10

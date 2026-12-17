@@ -1,0 +1,34 @@
+# Tuya TS0601 1-gang rotary dimmer with a brightness display (HOMMYN
+# DSWZBN01W).
+#
+# Not in zigbee-herdsman-converters (26.143.0 and master of 2026-12-15).
+# zhc's TS0601_dimmer_knob (_TZE200_p0gzbqct) without min_brightness (DP 3)
+# and indicator_mode (DP 21): in Koenkk/zigbee2mqtt#30049 the maintainer had
+# the device tried as _TZE200_p0gzbqct, and on/off, brightness and light type
+# worked while those two did nothing; the resulting zhc pull request
+# Koenkk/zigbee-herdsman-converters#10956 (closed unmerged) has the same three
+# datapoints. Translated with herdsman-gen, except for the light's on/off part:
+# zhc skips DP 1 when a brightness is sent with state ON
+# (tuya.skip.stateOnAndBrightnessPresent), which the generator leaves out
+# (x-partial); here DP 1 is the on/off part, so the hub also sends it then.
+zdef: 1
+id: tuya/ts0601_tze284_4ar89tr1
+revision: 1
+vendor: Tuya
+model: TS0601_TZE284_4ar89tr1
+description: Dimmer with rotary brightness
+source: Koenkk/zigbee-herdsman-converters#10956
+match: [{model: TS0601, manufacturer: _TZE284_4ar89tr1}]
+generic: {disable: true}
+tuya: {magic_packet: true}
+entities:
+  - key: light
+    platform: light
+    parts:
+      on_off: {tuya: [1, bool]}
+      brightness: {tuya: [2, value], mul: 254, div: 1000, precision: 0}
+  - key: light_type
+    platform: select
+    category: config
+    tuya: [4, value]
+    map: {0: led, 1: incandescent, 2: halogen}

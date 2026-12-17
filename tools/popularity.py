@@ -4,9 +4,11 @@
 Same method as zigbee-rs-hub tools/herdsman-coverage/popularity.py, on the
 herdsman-gen coverage records instead of measure.cjs's proxy.json:
 
-1. Identifiers per definition: model, zigbeeModel strings, fingerprint model
-   IDs and manufacturer names; only those of >= 4 characters with a digit,
-   "." or "_", and only those that belong to exactly one definition.
+1. Identifiers per definition (coverage record `identifiers`): model,
+   zigbeeModel strings, the model IDs and manufacturer names of its
+   fingerprints and of its white labels' fingerprints, cut at the first NUL
+   and trimmed; only those of >= 4 characters with a digit, "." or "_", and
+   only those that belong to exactly one definition.
 2. Issue and pull request texts (title + first 20 000 characters of the body)
    of Koenkk/zigbee2mqtt, Koenkk/zigbee-herdsman-converters,
    zigpy/zha-device-handlers and zigpy/zha, fetched with `gh api` into a JSONL
