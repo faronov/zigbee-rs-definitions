@@ -8,6 +8,7 @@ import * as path from 'node:path';
 import {test} from 'node:test';
 import {ACCESS, exposeMeta} from '../src/ha';
 import {generate, header} from '../src/main';
+import {identifiersOf} from '../src/translate';
 import {toYaml} from '../src/yaml';
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -72,3 +73,14 @@ test('units the hub table gained in zigbee-rs-hub#319 are kept', () => {
     assert.deepStrictEqual([ah.unit, ah.device_class, ah.state_class, ah.notes], ['g/m³', 'absolute_humidity', 'measurement', []]);
     for (const unit of ['L/h', 'mm/s', 'rpm']) assert.strictEqual(sensor('x', unit).unit, unit);
 });
+
+test('identifiers: white-label fingerprints and names as the hub compares them', () => {
+    const d = {
+        model: 'TS0201',
+        zigbeeModel: ['TS0201', ' Remote switch\0\0\0', 'GAS  SENSOR     '],
+        fingerprint: [{modelID: 'TS0201', manufacturerName: '_TZ3000_a'}],
+        whiteLabel: [{vendor: 'Danfoss', model: '014G2480', fingerprint: [{manufacturerName: '_TZ3000_mxzo5rhf'}]}, {vendor: 'X', model: 'Y'}],
+    };
+    assert.deepStrictEqual(identifiersOf(d), ['TS0201', 'Remote switch', 'GAS  SENSOR', '_TZ3000_a', '_TZ3000_mxzo5rhf']);
+});
+
