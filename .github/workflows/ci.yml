@@ -6,20 +6,48 @@ name: ci
 # (repository variable ZDEFC_GIT_REF, a hub commit) and builds the unsigned
 # catalog: banks, shards, manifest. The catalog test signs a copy with a
 # throwaway key; the real key is only used by the release workflow.
+#
+# Pull requests and dispatched runs also build the catalog of the base branch
+# and gate the change (tools/zhc_report.py): banks fit, size limits, coverage
+# regression. The zhc-bump workflow dispatches this workflow on its branch
+# (pull requests it opens with GITHUB_TOKEN start no pull_request runs) with
+# automerge: when every gate passes, the PR is squash-merged and the next
+# release publishes the catalog. The report replaces the description of the
+# zhc-bump PR.
 on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
+    inputs:
+      automerge:
+        description: Squash-merge the open PR of this branch when every gate passes (zhc/bump only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
 jobs:
   catalog:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    outputs:
+      gates: ${{ steps.gates.outcome }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -34,14 +62,16 @@ jobs:
         run: tools/check-lockfile.sh
       - run: npm ci
       - name: Golden tests
+        id: golden
         run: npm test
       - name: Regenerate from the pinned zigbee-herdsman-converters
+        id: regen
         run: |
           npm run generate
-          if ! git diff --quiet -- definitions/generated coverage || [ -n "$(git status --porcelain -- definitions/generated)" ]; then
-            git status --short -- definitions/generated coverage | head -50
-            git diff --word-diff=porcelain -- definitions/generated coverage | grep -E '^[-+][^-+]' | head -40 | cut -c1-400
-            echo "::error::definitions/generated or coverage/ differ from the generator output; run 'npm run generate' and commit"
+          if ! git diff --quiet -- definitions/generated coverage README.md || [ -n "$(git status --porcelain -- definitions/generated)" ]; then
+            git status --short -- definitions/generated coverage README.md | head -50
+            git diff --word-diff=porcelain -- definitions/generated coverage README.md | grep -E '^[-+][^-+]' | head -40 | cut -c1-400
+            echo "::error::definitions/generated, coverage/ or the README coverage section differ from the generator output; run 'npm run generate' and commit"
             exit 1
           fi
       - name: zdefc version
@@ -60,23 +90,87 @@ jobs:
         if: steps.zdefc-cache.outputs.cache-hit != 'true'
         run: cargo install --locked --git https://github.com/faronov/zigbee-rs-hub --rev "${{ vars.ZDEFC_GIT_REF }}" zdefc
       - name: Schema
+        id: schema
         env:
           HUB_SCHEMA_REF: ${{ vars.ZDEFC_GIT_REF }}
         run: |
           tools/fetch-hub-schema.sh
           python3 tools/validate.py
-      - name: Catalog (unsigned) and end-to-end test
+      - name: Catalog (unsigned) and signing dry run
+        id: catalog
         run: |
           python3 tools/catalog/build.py --out out
           python3 tools/catalog/test_catalog.py out
           cat out/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Catalog of the base branch
+        id: base
+        if: always() && github.event_name != 'push'
+        run: |
+          git fetch --no-tags --quiet origin main
+          base="$(git merge-base HEAD FETCH_HEAD)"
+          echo "base $base"
+          git worktree add --detach ../base "$base"
+          python3 ../base/tools/catalog/build.py --out ../out-base > /dev/null
+      - name: Gates
+        id: gates
+        if: always() && github.event_name != 'push'
+        run: |
+          flags=()
+          if gh pr list --head "$BRANCH" --state open --json labels -q '.[].labels[].name' | grep -qx allow-coverage-drop; then
+            flags+=(--allow-coverage-drop)
+          fi
+          [ -d ../base ] || git worktree add --detach ../base "$(git merge-base HEAD origin/main)"
+          python3 tools/zhc_report.py --base ../base --base-out ../out-base --head-out out "${flags[@]}" \
+            --step "Golden tests=${{ steps.golden.outcome }}" \
+            --step "Regeneration matches the commit=${{ steps.regen.outcome }}" \
+            --step "Hub schema=${{ steps.schema.outcome }}" \
+            --step "Catalog build and signing dry run=${{ steps.catalog.outcome }}" \
+            --report report.md --enforce || status=$?
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          exit "${status:-0}"
+      - name: Report into the zhc-bump PR
+        if: always() && github.event_name != 'push' && env.BRANCH == 'zhc/bump' && steps.gates.outcome != 'skipped'
+        run: |
+          pr="$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')"
+          [ -n "$pr" ] || exit 0
+          {
+            cat report.md
+            echo
+            echo "---"
+            echo "Report of [ci run ${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) on \`$(git rev-parse --short HEAD)\`."
+            echo "Opened by the [zhc-bump](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/workflows/zhc-bump.yml) workflow, which dispatches ci on this branch (a PR opened with GITHUB_TOKEN starts no pull_request runs); a scheduled bump is squash-merged when every gate passes."
+            echo "A drop of more than 5 fully translated definitions needs the label \`allow-coverage-drop\`."
+          } > body.md
+          gh pr edit "$pr" --body-file body.md
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: catalog-unsigned
           path: |
+            report.md
             out/REPORT.md
             out/report.json
             out/catalog.json
             out/manifest.cbor
             out/bank-*.zdb
           retention-days: 14
+          if-no-files-found: ignore
+
+  automerge:
+    # Only the dispatched run of the zhc-bump workflow merges, and only the
+    # commit the gates ran on.
+    needs: catalog
+    if: github.event_name == 'workflow_dispatch' && inputs.automerge && github.ref_name == 'zhc/bump' && needs.catalog.outputs.gates == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Squash-merge
+        run: |
+          pr="$(gh pr list -R "$GITHUB_REPOSITORY" --head zhc/bump --state open --json number -q '.[0].number')"
+          [ -n "$pr" ] || { echo "no open zhc/bump PR"; exit 0; }
+          gh pr merge "$pr" -R "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$GITHUB_SHA"
+          echo "merged #$pr" >> "$GITHUB_STEP_SUMMARY"

@@ -25,17 +25,19 @@ D3, D9, D12, D13, D18, D22).
 - **`schema/`**: provisional JSON Schema of the zdef v1 source format; CI
   validates with the hub's `schema/zdef-v1.schema.json` at `ZDEFC_GIT_REF`.
 
+<!-- coverage:start (npm run generate writes this section) -->
 ## Coverage (zhc 26.130.0)
 
 See [`coverage/COVERAGE.md`](coverage/COVERAGE.md) for the full report.
 
 | Tier | Definitions |
 |---|---:|
-| A generic declarative | 1 861 |
+| A generic declarative | 1 863 |
 | B Tuya declarative | 421 |
 | C vendor template (`hue_light`, `lumi`, `tuya`) | 917 |
-| **Fully translated** | **3 199 of 4 664 (68.6 %)** |
-| P partial (on demand only) | 1 465 |
+| **Fully translated** | **3 201 of 4 664 (68.6 %)** |
+| P partial (on demand only) | 1 463 |
+<!-- coverage:end -->
 
 ## Build locally
 
@@ -87,7 +89,25 @@ entities:
   regeneration from the pinned zhc (fails if the committed output is stale),
   schema validation, unsigned catalog build with `zdefc` and an end-to-end
   test (a copy signed with a throwaway key passes `zdefc catalog verify`); the
-  catalog report is in the job summary.
+  catalog report is in the job summary. Pull requests and dispatched runs also
+  build the catalog of `main` and gate the change with
+  [`tools/zhc_report.py`](tools/zhc_report.py): banks within their limits and
+  no definition of a bank pushed out for room, no bank-eligible definition
+  newly larger than a 4 KiB bank block and none larger than the 4 MB local
+  area, and at most 5 fewer fully translated definitions (more needs the PR
+  label `allow-coverage-drop`).
+- [`zhc-bump.yml`](.github/workflows/zhc-bump.yml) (Sundays and on demand):
+  moves `zigbee-herdsman-converters` to the latest npm release, regenerates
+  (`npm run golden:update`, `npm run generate`) and opens or updates the PR
+  `zhc <old> → <new>` from the branch `zhc/bump`. A PR opened with
+  `GITHUB_TOKEN` starts no `pull_request` runs, so the workflow dispatches
+  `ci.yml` on the branch; ci writes the report (definitions added, removed and
+  changed, tiers, bank membership and free space, sizes, gates) into the PR
+  description and squash-merges a scheduled bump when every gate passes, for
+  the release on Monday to publish. A failed gate leaves the PR open. Manual
+  runs merge only with `automerge: true`; commits pushed to `zhc/bump` by
+  someone else are kept and never merged automatically. Needs the repository
+  setting *Allow GitHub Actions to create and approve pull requests*.
 - [`release.yml`](.github/workflows/release.yml) (weekly and on demand): the same
   build, then signing and a GitHub Release `catalog-YYYY.MM.DD[.n]` with
   `manifest.cbor`, `manifest.cose`, `shard-00.cbor` ... `shard-ff.cbor`,
