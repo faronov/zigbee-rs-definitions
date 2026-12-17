@@ -3,6 +3,11 @@
 
 usage: build.py [--out out] [--date YYYY.MM.DD] [--serial N] [--generation N] [--assume-templates]
 
+Environment: ZDEFC (default `zdefc`); ZDEF_TEMPLATE_CHECK, the hub's
+template check (`cargo install --git https://github.com/faronov/zigbee-rs-hub
+--rev REF --example template_check hub-devices`; unset: the banks take every
+template definition whose helpers `templates_available` lists).
+
 Inputs (repository root):
   definitions/generated/**/*.yaml   herdsman-gen output
   definitions/handwritten/**/*.yaml hand-written definitions (replace generated ones, docs/writing-definitions.md)
@@ -246,6 +251,10 @@ def main(argv):
     tier_rank = {'H': 0, 'A': 1, 'B': 2, 'C': 3}
     eligible = [did for did, d in docs.items()
                 if not d.get('x-partial') and all(template_runs(t, available) for t in d.get('templates', []))]
+    refused = None
+    if not args.assume_templates:
+        refused = hub_template_check([srcs[did] for did in eligible if docs[did].get('templates')])
+        eligible = [did for did in eligible if did not in (refused or {})]
     eligible.sort(key=lambda did: (-score(did), tier_rank.get(tier(did), 9), did))
 
     plan = {
@@ -274,7 +283,8 @@ def main(argv):
     if assets > ASSET_LIMIT:
         raise SystemExit(f'{assets} release assets exceed the GitHub limit of {ASSET_LIMIT}')
     version = f'catalog-{date_s}' + (f'.{args.serial}' if args.serial else '')
-    report = write_report(out, version, coverage, docs, origin, cat, cfg, replaced, overrides, eligible, score, assets)
+    report = write_report(out, version, coverage, docs, origin, cat, cfg, replaced, overrides, eligible, score, assets,
+                          refused)
     print(report)
 
 
@@ -290,11 +300,42 @@ def template_runs(t, available):
     return bool(feats) and all(f"{t['name']}.{f}" in available for f in feats)
 
 
+def hub_template_check(paths):
+    """Template definitions the hub's template check refuses (`{id: what it
+    lacks}`): helper arguments, exposes or model variants the hub does not
+    implement (`template.<family>.<item>`), which a list of helpers cannot
+    tell. Without ZDEF_TEMPLATE_CHECK: none (helpers only)."""
+    cmd = os.environ.get('ZDEF_TEMPLATE_CHECK')
+    if not cmd:
+        print('ZDEF_TEMPLATE_CHECK not set: template definitions are bank-eligible by their helpers only',
+              file=sys.stderr)
+        return None
+    if not paths:
+        return {}
+    res = subprocess.run(cmd.split() + paths, text=True, capture_output=True)
+    if res.returncode != 0:
+        sys.stderr.write(res.stderr)
+        raise SystemExit('template check failed')
+    out = json.loads(res.stdout)
+    if out['errors']:
+        raise SystemExit('template check: ' + '\n'.join(out['errors']))
+    return {did: r['lacks'] for did, r in out['definitions'].items() if not r['runs']}
+
+
+def template_families(docs, ids):
+    n = Counter()
+    for did in ids:
+        for t in docs[did].get('templates', []):
+            n[t['name']] += 1
+    return ', '.join(f'{k} {v}' for k, v in sorted(n.items())) or 'none'
+
+
 def kib(n):
     return f'{n / 1024:.1f} KiB'
 
 
-def write_report(out, version, coverage, docs, origin, cat, cfg, replaced, overrides, eligible, score, assets):
+def write_report(out, version, coverage, docs, origin, cat, cfg, replaced, overrides, eligible, score, assets,
+                 refused):
     n = len(docs)
     partial = sum(1 for d in docs.values() if d.get('x-partial'))
     sizes, shard_sizes = {}, []
@@ -311,7 +352,12 @@ def write_report(out, version, coverage, docs, origin, cat, cfg, replaced, overr
          f'- hand-written: {sum(1 for o in origin.values() if o == "handwritten")}, replacing {len(replaced)} generated; overrides: {len(overrides)}',
          f'- standalone CBOR: {kib(sum(ss))} total, median {ss[len(ss) // 2]} B, max {ss[-1]} B',
          f'- templates the released hub implements (bank eligibility): {cfg.get("templates_available") or "none"}; '
-         f'bank-eligible: {len(eligible)}', '',
+         f'bank-eligible: {len(eligible)}',
+         f'- vendor-template definitions in the 4 MB bank (by template): '
+         f'{template_families(docs, next((b["included"] for b in cat["banks"] if b["name"] == "bank-4m.zdb"), []))}; '
+         + ('hub template check: not run' if refused is None else
+            f'refused by the hub template check: {len(refused)}'
+            + (f' ({", ".join(sorted(refused))})' if refused else '')), '',
          '| Bank | Definitions | Index keys | Blocks | Strings | Size | Limit | Free | No room | Larger than a block |',
          '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     last = []
@@ -330,7 +376,8 @@ def write_report(out, version, coverage, docs, origin, cat, cfg, replaced, overr
     with open(os.path.join(out, 'REPORT.md'), 'w', encoding='utf-8') as f:
         f.write(text)
     with open(os.path.join(out, 'report.json'), 'w', encoding='utf-8') as f:
-        json.dump({'version': version, 'catalog': cat, 'shards': shard_sizes, 'definitions': n, 'partial': partial}, f, indent=1)
+        json.dump({'version': version, 'catalog': cat, 'shards': shard_sizes, 'definitions': n, 'partial': partial,
+                   'template_refused': refused}, f, indent=1)
     return text
 
 

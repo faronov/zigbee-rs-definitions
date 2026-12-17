@@ -11,16 +11,23 @@ local:
   4m: 65536
   8m: 131072
 # Vendor templates (C tier) the released hub firmware implements. Definitions
-# that need a template not listed here are not put into banks (a hub without
-# the template would skip them, spec 8.5); they are still in the shards.
-# Add a name here when the hub release that implements it is out. The family
-# templates `tuya` and `lumi` are listed by helper (`<name>.<helper>`, the
-# features of `params.features`): a definition is bank-eligible when every
-# helper it uses is listed (the hub checks their arguments and exposes too).
+# that need a template not listed here are not put into banks; they are still
+# in the shards. The family templates `tuya` and `lumi` are listed by helper
+# (`<name>.<helper>`, the features of `params.features`): a definition is
+# bank-eligible when every helper it uses is listed and the hub's template
+# check (ZDEF_TEMPLATE_CHECK, hub-devices example `template_check` at
+# ZDEFC_GIT_REF) runs it (helper arguments, exposes, model variants).
+# Add a name here when the hub release that implements it is out.
+#
+# Older hubs need no gate (faronov/zigbee-rs-hub docs/device-support.md 17.4,
+# "Catalog banks and older hubs"): a template definition's `requires` names
+# its template, so a hub without it skips the definition and the device stays
+# generic, as with a shard-only definition; a hub that lacks a helper refuses
+# the definition the same way. Such a definition costs only bank bytes there.
 templates_available:
-  # zigbee-rs-hub 0.4 (#95)
+  # zigbee-rs-hub 0.4.0 (#95)
   - tuya_metering_zero_debounce
-  # faronov/zigbee-rs-hub #114 (after 0.4.1)
+  # zigbee-rs-hub 0.4.3 (#114), unchanged through 0.7.1
   - tuya.tuya_on_off
   - tuya.operation_mode
   - tuya.multi_action
@@ -28,7 +35,7 @@ templates_available:
   - tuya.tuya_led_indicator
   - tuya.relay_din_led_indicator
   - tuya.electricity_measurement_poll
-  # faronov/zigbee-rs-hub #115
+  # zigbee-rs-hub 0.4.3 (#115), unchanged through 0.7.1
   - lumi.lumi_basic
   - lumi.lumi_specific
   - lumi.lumi_electricity_meter

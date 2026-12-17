@@ -74,6 +74,23 @@ jobs:
       - name: Install zdefc
         if: steps.zdefc-cache.outputs.cache-hit != 'true'
         run: cargo install --locked --git https://github.com/faronov/zigbee-rs-hub --rev "${{ vars.ZDEFC_GIT_REF }}" zdefc
+      - name: Cache the hub's template check
+        id: template-check-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/template_check
+          key: template-check-${{ runner.os }}-${{ vars.ZDEFC_GIT_REF }}
+      - name: Install the hub's template check
+        if: steps.template-check-cache.outputs.cache-hit != 'true'
+        # Which template definitions the hub runs (bank eligibility, catalog.yaml);
+        # hub commits before faronov/zigbee-rs-hub#327 do not have it.
+        run: |
+          ref="${{ vars.ZDEFC_GIT_REF }}"
+          if ! curl -fsI "https://raw.githubusercontent.com/faronov/zigbee-rs-hub/$ref/crates/hub-devices/examples/template_check.rs" >/dev/null; then
+            echo "::notice::no template_check at ZDEFC_GIT_REF: banks take template definitions by their helpers only"
+            exit 0
+          fi
+          cargo install --locked --git https://github.com/faronov/zigbee-rs-hub --rev "$ref" --example template_check hub-devices
       - name: Schema
         env:
           HUB_SCHEMA_REF: ${{ vars.ZDEFC_GIT_REF }}
@@ -124,6 +141,7 @@ jobs:
           echo "args=--tools zdefc-web.zwb" >> "$GITHUB_OUTPUT"
       - name: Build
         run: |
+          if command -v template_check >/dev/null; then export ZDEF_TEMPLATE_CHECK=template_check; fi
           python3 tools/catalog/build.py --out out --date "${{ steps.version.outputs.day }}" --serial "${{ steps.version.outputs.serial }}" ${{ steps.webtools.outputs.args }}
           python3 tools/catalog/test_catalog.py out
       - name: README coverage table

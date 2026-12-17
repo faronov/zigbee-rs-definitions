@@ -16,7 +16,8 @@ repository variable `ZDEFC_GIT_REF`.
 
 | Step | Tool |
 |---|---|
-| sources after overrides and hand-written replacements, bank eligibility (fully translated, templates in `catalog.yaml` `templates_available`: by name, or for the family templates `tuya` and `lumi` every helper they use as `<family>.<helper>`), popularity order | `tools/catalog/build.py` → `out/plan.json` |
+| sources after overrides and hand-written replacements, bank eligibility (fully translated, templates in `catalog.yaml` `templates_available`: by name, or for the family templates `tuya` and `lumi` every helper they use as `<family>.<helper>`; and the hub's template check runs it), popularity order | `tools/catalog/build.py` → `out/plan.json` |
+| which template definitions the hub runs (helper arguments, exposes, model variants: `template.<family>.<item>`) | hub `template_check` (`hub-devices` example at `ZDEFC_GIT_REF`, `ZDEF_TEMPLATE_CHECK`) |
 | compile (YAML → standalone CBOR), banks, shards, `manifest.cbor`, `catalog.json` | `zdefc catalog build --plan out/plan.json -o out` |
 | sign bank headers and the manifest (`manifest.cose`) | `zdefc catalog sign out` (release only, `ZDEF_SIGNING_KEY`) |
 | verify everything a hub checks, plus every shard definition | `zdefc catalog verify out --pubkey keys/zdef-catalog-ed25519.pub.pem` |
@@ -71,6 +72,17 @@ public key (hex) and the kid as the firmware embeds them.
 8 codec.hhmm, 9 codec.ascii, 10 codec.utf16be_hex, 11 codec.bitmap_flags,
 20 template.hue_light, 21 template.lumi, 22 template.tuya,
 23 template.tuya_metering_zero_debounce, 60 wasm (reserved).
+
+**Template definitions and older hubs.** Banks are not built per hub version,
+and the manifest's minimum feature set (key 3) stays `expr-v1`: a feature
+there would gate the whole catalog. A definition's `requires` names its
+template (21, 22, 23), so a hub without that template skips the definition at
+lookup and the device falls back to another candidate or the generic tier, as
+it did while the definition was in the shards only. A hub that has the family
+but lacks a helper, argument or expose refuses the definition the same way.
+Hubs 0.4.3 to 0.7.1 implement the same `tuya` and `lumi` helpers. Checked with
+the hub's `bank_compat` test on hub-v0.7.1, 0.4.3 and 0.4.2 (spec 17.4,
+"Catalog banks and older hubs").
 
 ## Release assets
 

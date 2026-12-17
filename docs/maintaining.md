@@ -39,6 +39,12 @@ releases install `zdefc` and fetch the schema at that commit.
 `ZDEFC=/path/to/zdefc` selects another compiler binary.
 `build.py --assume-templates` shows how the banks would look if the hub
 implemented every vendor template.
+`ZDEF_TEMPLATE_CHECK=/path/to/template_check` (the hub's `cargo install --git
+https://github.com/faronov/zigbee-rs-hub --rev <ref> --example template_check
+hub-devices`) keeps the template definitions the hub refuses out of the banks.
+Without it the banks take every template definition whose helpers
+`catalog.yaml` lists. CI and releases install it at `ZDEFC_GIT_REF` when that
+commit has it.
 
 The repository `.npmrc` pins the public npm registry. `package-lock.json`
 must resolve every package from `https://registry.npmjs.org/`, and CI
