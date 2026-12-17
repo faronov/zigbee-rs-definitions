@@ -132,7 +132,8 @@ Vocabulary used beyond the spec's examples: climate parts `preset`,
 `fan_mode`, `target_temperature_high`; light parts `on_off`, `brightness`,
 `color_temp`; cover parts `command` (map raw → `open`/`close`/`stop`),
 `position`, `tilt`; fan parts `on_off`, `preset`, `percentage`; match fields
-`logical_type`, `x-priority`; `device.battery.curve`; `tuya.query` list items
+`logical_type`, `x-priority`, `x-fingerprint` (a fingerprint of a model ID
+alone, compared case-sensitively); `device.battery.curve`; `tuya.query` list items
 `{interval_s}`; entity field `invert` (covers).
 
 ## Popularity (D18)

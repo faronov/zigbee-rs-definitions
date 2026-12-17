@@ -29,13 +29,20 @@ repository variable `ZDEFC_GIT_REF`.
 `[2, mfr_code|null, profile, device_id]` (endpoint fingerprint only),
 `[3, gp_manufacturer_id, gp_model_id]`, `[4, gp_device_id]`,
 `[5, gp_manufacturer_id]` or `[6, manufacturer]` (manufacturer only). Names
-are trimmed of trailing spaces and NULs. A clause of model names only (the
-generator's `zigbeeModel` clause) matches the device's model ID in any ASCII
-case, as zhc's `zigbeeModel` does; every other name compares exactly. Its
-names with both upper- and lowercase letters also get `[1, lowercase model]`
-(flag recheck; `zdefc` of faronov/zigbee-rs-hub#332 and later); hubs look a
-model ID up as reported, in lowercase and in uppercase. Catalogs keep the
-exact keys, so older hubs find what they found before. The key hash is
+are trimmed of trailing spaces and NULs. A clause of model names and
+nothing else, no extension key either, is zhc's `zigbeeModel` (the
+generator's `zigbeeModel` clause, and the model IDs zhc finds a definition
+by as its only candidate): it matches the device's model ID in any ASCII
+case, as zhc does. Every other clause and every manufacturer name compares
+exactly; a zhc fingerprint of a model ID alone (`{modelID: 'C-RFZB-SM1'}`),
+which zhc compares as it is, is a model-only clause marked
+`x-fingerprint: true` (clause extension 66) for that reason. A
+case-insensitive clause's names with both upper- and lowercase letters also
+get `[1, lowercase model]` (flag recheck); hubs look a model ID up as
+reported, in lowercase and in uppercase. Catalogs keep the exact keys, so
+older hubs find what they found before and skip `x-fingerprint`. Both need
+the `zdefc` of faronov/zigbee-rs-hub#332 or later (`ZDEFC_GIT_REF`; an older
+`zdefc` rejects `x-fingerprint`). The key hash is
 SipHash-2-4 with the key `"zdef-index-v1\0\0\0"`. Flags: 1 recheck,
 2 fingerprint, 4 white label.
 

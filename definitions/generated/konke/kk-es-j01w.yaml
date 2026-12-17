@@ -3,11 +3,11 @@
 # Source: src/devices/konke.ts:116
 zdef: 1
 id: konke/kk-es-j01w
-revision: 1
+revision: 2
 vendor: Konke
 model: KK-ES-J01W
 description: "Temperature, relative humidity and illuminance sensor"
 source: zhc devices/konke.ts
 match:
   - {model: TS0222, manufacturer: _TYZB01_fi5yftwv}
-  - {model: "3AFE090103021000"}
+  - {model: "3AFE090103021000", x-fingerprint: true}

@@ -3,9 +3,9 @@
 # Source: src/devices/candeo.ts:916
 zdef: 1
 id: candeo/c-rfzb-sm1
-revision: 1
+revision: 2
 vendor: Candeo
 model: C-RFZB-SM1
 description: Zigbee & RF Switch Module
 source: zhc devices/candeo.ts
-match: [{model: C-RFZB-SM1}]
+match: [{model: C-RFZB-SM1, x-fingerprint: true}]

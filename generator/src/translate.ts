@@ -336,6 +336,9 @@ function matchClauses(zhc: Zhc, d: any): {match: any[]; names: Set<string>; part
         const prio = c.priority;
         delete c.priority;
         if (prio !== undefined) c['x-priority'] = prio;
+        // zhc compares a fingerprint's modelID as it is; a clause of model
+        // names alone is zigbeeModel's (case-insensitive) to the hub.
+        if (f.modelID && Object.keys(c).length === 1) c['x-fingerprint'] = true;
         extra.push(c);
     }
     for (const [model, mfrs] of byModel) {

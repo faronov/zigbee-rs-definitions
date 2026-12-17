@@ -3,7 +3,7 @@
 # Source: src/devices/hobeian.ts:1010
 zdef: 1
 id: hobeian/zg-106z
-revision: 2
+revision: 3
 vendor: HOBEIAN
 model: ZG-106Z
 description: Light intensity sensor
@@ -11,7 +11,7 @@ source: zhc devices/hobeian.ts
 match:
   - model: {any: [ZG-106Z, HS106Z]}
   - {model: HS106Z, manufacturer: HYSYIOT}
-  - {model: HS106Z}
+  - {model: HS106Z, x-fingerprint: true}
 white_label:
   - {vendor: HYSYIOT, model: HS106Z, manufacturer: [HYSYIOT], model_id: [HS106Z]}
 tuya: {magic_packet: true}

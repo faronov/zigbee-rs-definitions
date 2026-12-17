@@ -3,11 +3,11 @@
 # Source: src/devices/iluminize.ts:179
 zdef: 1
 id: iluminize/511.040
-revision: 1
+revision: 2
 vendor: Iluminize
 model: "511.040"
 description: "Zigbee 3.0 LED-controller, 4 channel 5A, RGBW LED"
 source: zhc devices/iluminize.ts
 match:
   - {model: RGBW-CCT, manufacturer: Iluminize}
-  - {model: "511.040"}
+  - {model: "511.040", x-fingerprint: true}

@@ -3,13 +3,13 @@
 # Source: src/devices/paulmann.ts:144
 zdef: 1
 id: paulmann/500.47
-revision: 1
+revision: 2
 vendor: Paulmann
 model: "500.47"
 description: SmartHome Zigbee MaxLED RGBW controller
 source: zhc devices/paulmann.ts
 match:
-  - {model: "500.47"}
+  - {model: "500.47", x-fingerprint: true}
   - {model: RGBW, manufacturer: Paulmann Licht GmbH, sw_build: "1400-0001"}
 generic:
   patch:
