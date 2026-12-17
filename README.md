@@ -51,6 +51,11 @@ python3 tools/catalog/build.py --out out   # plan -> zdefc catalog build; out/RE
 python3 tools/catalog/test_catalog.py out  # sign a copy with a throwaway key, zdefc catalog verify
 ```
 
+The repository `.npmrc` pins the public registry: `package-lock.json` must
+resolve every package from `https://registry.npmjs.org/` (CI fails otherwise,
+`tools/check-lockfile.sh`). Behind a mirror, install with
+`npm ci --registry=<mirror>`; it reads the lockfile without rewriting it.
+
 `build.py --assume-templates` projects the banks as if the hub implemented every
 vendor template. `ZDEFC=/path/to/zdefc` selects another compiler binary.
 `ZDEFC_GIT_REF` is a repository variable (a zigbee-rs-hub commit); CI and
@@ -77,7 +82,8 @@ entities:
 
 ## CI and releases
 
-- [`ci.yml`](.github/workflows/ci.yml) (push, pull request): golden tests,
+- [`ci.yml`](.github/workflows/ci.yml) (push, pull request): lockfile registry
+  check, golden tests,
   regeneration from the pinned zhc (fails if the committed output is stale),
   schema validation, unsigned catalog build with `zdefc` and an end-to-end
   test (a copy signed with a throwaway key passes `zdefc catalog verify`); the
@@ -87,7 +93,9 @@ entities:
   `manifest.cbor`, `manifest.cose`, `shard-00.cbor` ... `shard-ff.cbor`,
   `bank-4m.zdb`, `bank-8m.zdb`, `REPORT.md` and `catalog.json` (262 assets;
   GitHub allows 1 000). Nothing is published when the definitions (content
-  digest) and the bank membership equal the latest release. Hubs fetch
+  digest) and the bank membership equal the latest release, and then the
+  GitHub Pages mirror ([`pages.yml`](.github/workflows/pages.yml)) is not
+  redeployed either. Hubs fetch
   `https://github.com/faronov/zigbee-rs-definitions/releases/latest/download/<asset>`.
 
 ## Signing key

@@ -30,6 +30,8 @@ jobs:
           cache: pip
           cache-dependency-path: tools/requirements.txt
       - run: pip install -r tools/requirements.txt
+      - name: Lockfile resolves from registry.npmjs.org
+        run: tools/check-lockfile.sh
       - run: npm ci
       - name: Golden tests
         run: npm test
