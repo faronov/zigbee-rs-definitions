@@ -1,0 +1,139 @@
+name: zhc-bump
+
+# Follows zigbee-herdsman-converters: moves package.json to the latest zhc
+# release on npm, regenerates what the repository commits from it
+# (definitions/generated/, coverage/, the README coverage section, the golden
+# samples) and opens or updates the PR "zhc <old> → <new>" from the branch
+# zhc/bump. A PR opened with GITHUB_TOKEN starts no pull_request workflows, so
+# this workflow dispatches ci on the branch; ci writes its report (definitions,
+# tiers, banks, sizes, gates) into the PR description and, for scheduled runs
+# (or automerge: true), squash-merges the PR when every gate passes. The
+# release workflow (Mondays) then publishes the new catalog. A failed gate
+# leaves the PR open with the report.
+#
+# Runs on Sundays, before the release on Mondays, and on demand. Requires the
+# repository setting "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: "41 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: zhc version (default the latest on npm)
+        type: string
+        default: ""
+      automerge:
+        description: Squash-merge the PR when every gate passes
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: zhc-bump
+  cancel-in-progress: false
+
+env:
+  BRANCH: zhc/bump
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - run: pip install -r tools/requirements.txt
+      - name: Versions
+        id: v
+        run: |
+          old="$(node -p 'require("./package.json").dependencies["zigbee-herdsman-converters"]')"
+          new="${{ inputs.version }}"
+          [ -n "$new" ] || new="$(npm view zigbee-herdsman-converters version --registry=https://registry.npmjs.org/)"
+          echo "old=$old" >> "$GITHUB_OUTPUT"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+          echo "zhc pinned $old, target $new"
+          if [ "$old" = "$new" ]; then
+            echo "::notice::zigbee-herdsman-converters $old is the latest; nothing to do"
+            pr="$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')"
+            [ -z "$pr" ] || gh pr close "$pr" --delete-branch --comment "main already pins zigbee-herdsman-converters $old."
+          fi
+      - name: Bump and regenerate
+        if: steps.v.outputs.old != steps.v.outputs.new
+        id: gen
+        run: |
+          git worktree add --detach ../base HEAD
+          npm ci
+          npm install --save-exact --no-audit --no-fund "zigbee-herdsman-converters@${{ steps.v.outputs.new }}"
+          tools/check-lockfile.sh
+          # The samples name the zhc version in their header; ci's golden test checks them and their tiers.
+          npm run golden:update || echo "::warning::golden samples: npm run golden:update failed (ci reports it)"
+          npm run generate || echo "::warning::npm run generate failed (ci reports it)"
+          python3 tools/zhc_report.py --base ../base --report report.md || true
+      - name: Commit and push zhc/bump
+        if: steps.v.outputs.old != steps.v.outputs.new
+        id: push
+        run: |
+          title="zhc ${{ steps.v.outputs.old }} → ${{ steps.v.outputs.new }}"
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          remote=""
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch --quiet origin "$BRANCH"
+            remote="$(git rev-parse FETCH_HEAD)"
+            # commits someone added to the branch are not overwritten
+            others="$(git log --format='%ae' "HEAD..$remote" | grep -vc '^41898282+github-actions\[bot\]@users.noreply.github.com$' || true)"
+            if [ "$others" != 0 ]; then
+              echo "::warning::$BRANCH has $others commits not made by this workflow; not overwriting it (ci re-runs on it, without automerge)"
+              echo "pushed=kept" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          git checkout -q -B "$BRANCH"
+          git add -A -- package.json package-lock.json definitions coverage README.md generator/test/golden
+          git commit -q -m "$title" -m "Regenerated with npm run generate and npm run golden:update."
+          if [ -n "$remote" ] && [ "$(git rev-parse "HEAD^{tree}")" = "$(git rev-parse "$remote^{tree}")" ] \
+             && [ "$(git rev-parse HEAD^)" = "$(git rev-parse "$remote^")" ]; then
+            echo "$BRANCH is up to date"
+            echo "pushed=same" >> "$GITHUB_OUTPUT"
+          else
+            git push --force origin "HEAD:refs/heads/$BRANCH"
+            echo "pushed=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open or update the PR
+        if: steps.v.outputs.old != steps.v.outputs.new
+        run: |
+          {
+            cat report.md
+            echo
+            echo "---"
+            echo "Preliminary report of the [zhc-bump run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}); ci replaces it with the full report and the gates."
+          } > body.md
+          pr="$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')"
+          if [ -z "$pr" ]; then
+            gh pr create --base main --head "$BRANCH" --title "${{ steps.push.outputs.title }}" --body-file body.md --label zhc-bump
+          elif [ "${{ steps.push.outputs.pushed }}" != kept ]; then
+            gh pr edit "$pr" --title "${{ steps.push.outputs.title }}" --body-file body.md
+          fi
+      - name: Dispatch ci on zhc/bump
+        if: steps.v.outputs.old != steps.v.outputs.new
+        run: |
+          automerge="${{ github.event_name == 'schedule' || inputs.automerge }}"
+          [ "${{ steps.push.outputs.pushed }}" != kept ] || automerge=false
+          gh workflow run ci.yml --ref "$BRANCH" -f automerge="$automerge"
+          echo "dispatched ci on $BRANCH (automerge: $automerge)" >> "$GITHUB_STEP_SUMMARY"
