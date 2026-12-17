@@ -25,17 +25,19 @@ D3, D9, D12, D13, D18, D22).
 - **`schema/`**: provisional JSON Schema of the zdef v1 source format; CI
   validates with the hub's `schema/zdef-v1.schema.json` at `ZDEFC_GIT_REF`.
 
+<!-- coverage:start (npm run generate writes this section) -->
 ## Coverage (zhc 26.130.0)
 
 See [`coverage/COVERAGE.md`](coverage/COVERAGE.md) for the full report.
 
 | Tier | Definitions |
 |---|---:|
-| A generic declarative | 1 861 |
+| A generic declarative | 1 863 |
 | B Tuya declarative | 421 |
 | C vendor template (`hue_light`, `lumi`, `tuya`) | 917 |
-| **Fully translated** | **3 199 of 4 664 (68.6 %)** |
-| P partial (on demand only) | 1 465 |
+| **Fully translated** | **3 201 of 4 664 (68.6 %)** |
+| P partial (on demand only) | 1 463 |
+<!-- coverage:end -->
 
 ## Build locally
 

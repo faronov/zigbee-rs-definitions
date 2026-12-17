@@ -8,13 +8,16 @@
 export const ACCESS = {STATE: 1, SET: 2, GET: 4};
 
 // HA unit strings (UnitOf* values) the catalog uses; anything else is mapped
-// through UNIT_ALIASES or dropped with a note.
+// through UNIT_ALIASES or dropped with a note. Only units of the hub schema's
+// `$defs/unit` (zdef::enums, ZDEFC_GIT_REF): HA's 'L/h', 'L/s', 'g/m³',
+// 'mol/m³' and 'mm/s' are not there yet, and zdefc rejects a definition with
+// an unknown unit.
 export const HA_UNITS = new Set([
     '°C', '°F', 'K', '%', 'Pa', 'hPa', 'kPa', 'bar', 'mbar', 'mmHg', 'inHg', 'psi', 'W', 'kW', 'mW', 'Wh', 'kWh', 'MWh',
     'V', 'mV', 'kV', 'A', 'mA', 'Hz', 'kHz', 'VA', 'kVA', 'var', 'kvar', 'varh', 'kvarh', 'µs', 'ms', 's', 'min', 'h',
-    'd', 'w', 'mm', 'cm', 'm', 'km', 'in', 'ft', 'L', 'mL', 'm³', 'ft³', 'gal', 'm³/h', 'L/min', 'L/h', 'L/s', 'm/s',
-    'km/h', 'mm/h', 'mm/d', 'µg/m³', 'mg/m³', 'g/m³', 'ppm', 'ppb', 'lx', 'dB', 'dBA', 'dBm', 'µS/cm', 'mS/cm', 'g',
-    'kg', 'mg', '°', 'W/m²', 'mired', 'B', 'kB', 'MB', 'GB', 'bit/s', 'kbit/s', 'p/m³', 'mol/m³', 'mm/s',
+    'd', 'w', 'mm', 'cm', 'm', 'km', 'in', 'ft', 'L', 'mL', 'm³', 'ft³', 'gal', 'm³/h', 'L/min', 'm/s',
+    'km/h', 'mm/h', 'mm/d', 'µg/m³', 'mg/m³', 'ppm', 'ppb', 'lx', 'dB', 'dBA', 'dBm', 'µS/cm', 'mS/cm', 'g',
+    'kg', 'mg', '°', 'W/m²', 'mired', 'B', 'kB', 'MB', 'GB', 'bit/s', 'kbit/s', 'p/m³',
 ]);
 const UNIT_ALIASES: Record<string, string> = {
     'ug/m3': 'µg/m³', 'μg/m³': 'µg/m³', 'µg/m3': 'µg/m³', 'mg/m3': 'mg/m³', 'g/m3': 'g/m³', 'm3': 'm³', 'm3/h': 'm³/h',
