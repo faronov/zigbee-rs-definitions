@@ -76,3 +76,13 @@ templates_available:
   - lumi.lumi_action_move
   - lumi.lumi_action_step_color_temp
   - lumi.lumi_action_move_color_temp
+  # zigbee-rs-hub #337 (the next release; not in its zrh-gw03 image, which
+  # refuses these definitions like an older hub): Aqara DJT11LM, DJT12LM,
+  # MFKZQ01LM, CTP-R01 (the cubes' lumi_action_multistate is listed above;
+  # the template check admits them once ZDEFC_GIT_REF has the helpers)
+  - lumi.lumi_vibration_analog
+  - lumi.lumi_vibration_sensitivity
+  - lumi.lumi_vibration
+  - lumi.lumi_battery
+  - lumi.lumi_action_analog
+  - lumi.lumi_cube_operation_mode
