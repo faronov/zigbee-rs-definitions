@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:12211
 zdef: 1
 id: tuya/ts0601_cover_4
-revision: 1
+revision: 2
 vendor: Tuya
 model: TS0601_cover_4
 description: Cover
@@ -45,6 +45,7 @@ entities:
     tuya: [104, string]
   - key: motor_speed
     platform: number
+    unit: rpm
     category: config
     tuya: [105, value]
     min: 0

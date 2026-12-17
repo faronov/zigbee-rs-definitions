@@ -6,6 +6,7 @@ import * as assert from 'node:assert';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {test} from 'node:test';
+import {ACCESS, exposeMeta} from '../src/ha';
 import {generate, header} from '../src/main';
 import {toYaml} from '../src/yaml';
 
@@ -63,4 +64,11 @@ test('canonical YAML quoting is YAML 1.1 and 1.2 safe', () => {
     assert.match(y, /model: "0123"/);
     assert.match(y, /"12:30"/);
     assert.match(y, /0: "off", 1: "yes"/);
+});
+
+test('units the hub table gained in zigbee-rs-hub#319 are kept', () => {
+    const sensor = (name: string, unit: string) => exposeMeta({type: 'numeric', name, property: name, unit, access: ACCESS.STATE});
+    const ah = sensor('absolute_humidity', 'g/m³');
+    assert.deepStrictEqual([ah.unit, ah.device_class, ah.state_class, ah.notes], ['g/m³', 'absolute_humidity', 'measurement', []]);
+    for (const unit of ['L/h', 'mm/s', 'rpm']) assert.strictEqual(sensor('x', unit).unit, unit);
 });

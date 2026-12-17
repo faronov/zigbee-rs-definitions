@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:10420
 zdef: 1
 id: efekta/efekta_ms_v1_a
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_MS_V1_A
 description: "EFEKTA MS V1 A — 9-in-1 multi-sensor for air quality, climate, light"
@@ -31,6 +31,8 @@ entities:
     precision: 2
   - key: absolute_humidity
     platform: sensor
+    device_class: absolute_humidity
+    unit: g/m³
     state_class: measurement
     zcl: {cluster: 0x0405, attr: 0x0460, type: f32}
     precision: 2
