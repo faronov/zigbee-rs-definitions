@@ -5,7 +5,7 @@ usage: build.py [--out out] [--date YYYY.MM.DD] [--serial N] [--generation N] [-
 
 Inputs (repository root):
   definitions/generated/**/*.yaml   herdsman-gen output
-  definitions/handwritten/**/*.yaml hand-written definitions (replace generated ones, see README)
+  definitions/handwritten/**/*.yaml hand-written definitions (replace generated ones, docs/writing-definitions.md)
   overrides/**/*.yaml               patches applied to generated definitions
   catalog.yaml                      bank budgets, templates the released hub implements
   coverage/coverage.json            tiers and coordinator flags (herdsman-gen)

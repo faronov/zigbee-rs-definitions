@@ -90,37 +90,3 @@ export function writeCoverage(dir: string, version: string, recs: Record_[], yam
     const json = {zhc: version, total, tiers, definitions: recs};
     fs.writeFileSync(path.join(dir, 'coverage.json'), `${JSON.stringify(json, null, 0).replace(/},{"id"/g, '},\n{"id"')}\n`);
 }
-
-const README_START = '<!-- coverage:start (npm run generate writes this section) -->';
-const README_END = '<!-- coverage:end -->';
-const grouped = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-
-// The coverage summary in README.md, between the markers above.
-export function writeReadmeCoverage(readme: string, version: string, recs: Record_[]) {
-    if (!fs.existsSync(readme)) return;
-    const text = fs.readFileSync(readme, 'utf8');
-    const a = text.indexOf(README_START);
-    const b = text.indexOf(README_END);
-    if (a < 0 || b < a) return;
-    const total = recs.length;
-    const tiers: Record<string, number> = {A: 0, B: 0, C: 0, P: 0};
-    for (const r of recs) tiers[r.tier]++;
-    const full = tiers.A + tiers.B + tiers.C;
-    const templates = [...new Set(recs.filter((r) => r.tier === 'C').flatMap((r) => r.templates))].sort();
-    const L = [
-        README_START,
-        `## Coverage (zhc ${version})`,
-        '',
-        'See [`coverage/COVERAGE.md`](coverage/COVERAGE.md) for the full report.',
-        '',
-        '| Tier | Definitions |',
-        '|---|---:|',
-        `| A generic declarative | ${grouped(tiers.A)} |`,
-        `| B Tuya declarative | ${grouped(tiers.B)} |`,
-        `| C vendor template (${templates.map((t) => `\`${t}\``).join(', ')}) | ${grouped(tiers.C)} |`,
-        `| **Fully translated** | **${grouped(full)} of ${grouped(total)} (${pct(full, total)})** |`,
-        `| P partial (on demand only) | ${grouped(tiers.P)} |`,
-        '',
-    ];
-    fs.writeFileSync(readme, text.slice(0, a) + L.join('\n') + text.slice(b));
-}

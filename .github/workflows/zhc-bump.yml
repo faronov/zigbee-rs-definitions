@@ -2,11 +2,13 @@ name: zhc-bump
 
 # Follows zigbee-herdsman-converters: moves package.json to the latest zhc
 # release on npm, regenerates what the repository commits from it
-# (definitions/generated/, coverage/, the README coverage section, the golden
-# samples) and opens or updates the PR "zhc <old> → <new>" from the branch
-# zhc/bump. A PR opened with GITHUB_TOKEN starts no pull_request workflows, so
-# this workflow dispatches ci on the branch; ci writes its report (definitions,
-# tiers, banks, sizes, gates) into the PR description and, for scheduled runs
+# (definitions/generated/, coverage/, the golden samples), builds the catalog
+# with the Rust zdefc (repository variable ZDEFC_GIT_REF) for the coverage
+# table of README.md and README.ru.md (tools/readme_coverage.py) and opens
+# or updates the PR "zhc <old> → <new>" from the branch zhc/bump. A PR
+# opened with GITHUB_TOKEN starts no pull_request workflows, so this workflow
+# dispatches ci on the branch; ci writes its report (definitions, tiers,
+# banks, sizes, gates) into the PR description and, for scheduled runs
 # (or automerge: true), squash-merges the PR when every gate passes. The
 # release workflow (Mondays) then publishes the new catalog. A failed gate
 # leaves the PR open with the report.
@@ -72,6 +74,23 @@ jobs:
             pr="$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')"
             [ -z "$pr" ] || gh pr close "$pr" --delete-branch --comment "main already pins zigbee-herdsman-converters $old."
           fi
+      - name: zdefc version
+        if: steps.v.outputs.old != steps.v.outputs.new
+        run: |
+          if [ -z "${{ vars.ZDEFC_GIT_REF }}" ]; then
+            echo "::error::set the repository variable ZDEFC_GIT_REF to a faronov/zigbee-rs-hub commit"
+            exit 1
+          fi
+      - name: Cache zdefc
+        if: steps.v.outputs.old != steps.v.outputs.new
+        id: zdefc-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/zdefc
+          key: zdefc-${{ runner.os }}-${{ vars.ZDEFC_GIT_REF }}
+      - name: Install zdefc
+        if: steps.v.outputs.old != steps.v.outputs.new && steps.zdefc-cache.outputs.cache-hit != 'true'
+        run: cargo install --locked --git https://github.com/faronov/zigbee-rs-hub --rev "${{ vars.ZDEFC_GIT_REF }}" zdefc
       - name: Bump and regenerate
         if: steps.v.outputs.old != steps.v.outputs.new
         id: gen
@@ -83,6 +102,9 @@ jobs:
           # The samples name the zhc version in their header; ci's golden test checks them and their tiers.
           npm run golden:update || echo "::warning::golden samples: npm run golden:update failed (ci reports it)"
           npm run generate || echo "::warning::npm run generate failed (ci reports it)"
+          # The README coverage table needs the banks of the new catalog.
+          { python3 tools/catalog/build.py --out out > /dev/null && python3 tools/readme_coverage.py --catalog out; } \
+            || echo "::warning::catalog build or README coverage table failed (ci reports it)"
           python3 tools/zhc_report.py --base ../base --report report.md || true
       - name: Commit and push zhc/bump
         if: steps.v.outputs.old != steps.v.outputs.new
@@ -105,8 +127,8 @@ jobs:
             fi
           fi
           git checkout -q -B "$BRANCH"
-          git add -A -- package.json package-lock.json definitions coverage README.md generator/test/golden
-          git commit -q -m "$title" -m "Regenerated with npm run generate and npm run golden:update."
+          git add -A -- package.json package-lock.json definitions coverage README.md README.ru.md generator/test/golden
+          git commit -q -m "$title" -m "Regenerated with npm run generate and npm run golden:update; README coverage table by tools/readme_coverage.py."
           if [ -n "$remote" ] && [ "$(git rev-parse "HEAD^{tree}")" = "$(git rev-parse "$remote^{tree}")" ] \
              && [ "$(git rev-parse HEAD^)" = "$(git rev-parse "$remote^")" ]; then
             echo "$BRANCH is up to date"
