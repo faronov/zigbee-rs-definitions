@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:4711
 zdef: 1
 id: aqara/srts-a01
-revision: 1
+revision: 2
 vendor: Aqara
 model: SRTS-A01
 description: Smart radiator thermostat E1
 source: zhc devices/lumi.ts
 match: [{model: lumi.airrtc.agl001}]
 device: {checkin_s: 3600, ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

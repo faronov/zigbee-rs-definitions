@@ -149,6 +149,15 @@ function partsFrom(zhc: Zhc, ext: any, fn: string): boolean {
 function translateConverter(ctx: Ctx, it: any, kind: 'fromZigbee' | 'toZigbee') {
     if (!it) return;
     const name = ctx.zhc.named.get(it);
+    if (name === 'fz.occupancy_with_timeout') {
+        // The sensor reports occupancy, never its end: zhc publishes the end
+        // 90 s after the last report (option occupancy_timeout, default).
+        // From the reports only (old Xiaomi descriptors omit 0x0406).
+        ctx.addEntity({key: 'occupancy', platform: 'binary_sensor', device_class: 'occupancy', zcl: {cluster: 0x0406, attr: 0x0000, type: 'map8'},
+            access: 'p', from: 'bit(x, 0)', reset_after: '90'});
+        ctx.claim(ctx.exposes.map((x) => x.expose).filter((e: any) => e?.name === 'occupancy'));
+        return;
+    }
     if (name) {
         if (STD[name] === 'generic') {
             ctx.flags.add('generic');
@@ -528,6 +537,10 @@ export async function translate(zhc: Zhc, file: string, d: any): Promise<{doc: a
         if (cl && (cl.includes('*') || cl.some((c) => ctx.genericClusters.has(c)))) ctx.claim(expose);
     }
     claimForFamilies(ctx);
+    // Xiaomi devices list remote clusters (On/Off, Level Control, Scenes) as
+    // clients in their descriptors and send no commands: without zhc's
+    // `action`, no generic one.
+    if (ctx.templates.some((t) => t.name === 'lumi') && !ctx.exposes.some((x) => x.expose?.name === 'action')) ctx.generic.exclude.add('action');
     for (const {expose} of ctx.exposes) {
         if (!ctx.claimed.has(expose) && !ctx.dropped.includes(propertyOf(expose))) ctx.dropped.push(propertyOf(expose));
     }

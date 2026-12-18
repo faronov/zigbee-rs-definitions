@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:2451
 zdef: 1
 id: aqara/mccgq11lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: MCCGQ11LM
 description: Door and window sensor
@@ -13,6 +13,7 @@ device:
   power: battery
   battery: {voltage_to_percent: [2850, 3000]}
   checkin_s: 3600
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

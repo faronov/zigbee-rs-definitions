@@ -3,13 +3,14 @@
 # Source: src/devices/keen_home.ts:34
 zdef: 1
 id: keen-home/rs-thp-mp-1.0
-revision: 2
+revision: 3
 vendor: Keen Home
 model: RS-THP-MP-1.0
 description: Temperature Sensor
 source: zhc devices/keen_home.ts
 match: [{model: RS-THP-MP-1.0}]
 device: {power: battery, battery: "3V_2100"}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

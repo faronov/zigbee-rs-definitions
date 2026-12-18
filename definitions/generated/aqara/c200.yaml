@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:3267
 zdef: 1
 id: aqara/c200
-revision: 1
+revision: 2
 vendor: Aqara
 model: C200
 description: Curtain motor
@@ -11,6 +11,7 @@ source: zhc devices/lumi.ts
 match: [{model: lumi.curtain.acn018}]
 device: {ota: true}
 generic:
+  exclude: [action]
   patch: {cover: {invert: true}}
 templates:
   - name: lumi

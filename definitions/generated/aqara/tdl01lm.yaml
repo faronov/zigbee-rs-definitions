@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:3744
 zdef: 1
 id: aqara/tdl01lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: TDL01LM
 description: Spotlight T3
@@ -14,6 +14,7 @@ white_label:
   - {vendor: Aqara, model: MZSD12LM}
   - {vendor: Aqara, model: MZTD11LM}
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

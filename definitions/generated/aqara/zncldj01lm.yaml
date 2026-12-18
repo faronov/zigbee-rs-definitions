@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:3236
 zdef: 1
 id: aqara/zncldj01lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNCLDJ01LM
 description: Curtain controller C3
@@ -11,6 +11,7 @@ source: zhc devices/lumi.ts
 match: [{model: lumi.curtain.acn04}]
 device: {ota: true}
 generic:
+  exclude: [action]
   patch: {cover: {invert: true}}
 templates:
   - name: lumi

@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:2150
 zdef: 1
 id: xiaomi/rtcgq01lm
-revision: 1
+revision: 2
 vendor: Xiaomi
 model: RTCGQ01LM
 description: Mi motion sensor
@@ -17,8 +17,17 @@ white_label:
 device:
   battery: {voltage_to_percent: [2850, 3000]}
   checkin_s: 3600
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:
       features: {lumi_basic: {}}
-x-partial: true
+      keys: [battery, power_outage_count, voltage]
+entities:
+  - key: occupancy
+    platform: binary_sensor
+    device_class: occupancy
+    zcl: {cluster: 0x0406, attr: 0x0000, type: map8}
+    from: "bit(x, 0)"
+    access: p
+    reset_after: "90"

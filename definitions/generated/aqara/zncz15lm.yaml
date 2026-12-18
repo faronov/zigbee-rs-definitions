@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:4371
 zdef: 1
 id: aqara/zncz15lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNCZ15LM
 description: "Smart plug T1, CN"
 source: zhc devices/lumi.ts
 match: [{model: lumi.plug.macn01}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

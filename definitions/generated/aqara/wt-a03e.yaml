@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:6489
 zdef: 1
 id: aqara/wt-a03e
-revision: 1
+revision: 2
 vendor: Aqara
 model: WT-A03E
 description: Radiator thermostat W600
 source: zhc devices/lumi.ts
 match: [{model: lumi.airrtc.aeu005}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:653
 zdef: 1
 id: aqara/znddmk11lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNDDMK11LM
 description: Smart lightstrip driver
 source: zhc devices/lumi.ts
 match: [{model: lumi.dimmer.rcbac1}]
 device: {ota: true}
+generic: {exclude: [action]}
 endpoints: {1: l1, 2: l2}
 templates:
   - name: lumi

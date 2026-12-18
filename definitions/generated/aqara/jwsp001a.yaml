@@ -3,12 +3,13 @@
 # Source: src/devices/lumi.ts:732
 zdef: 1
 id: aqara/jwsp001a
-revision: 1
+revision: 2
 vendor: Aqara
 model: JWSP001A
 description: Jiawen LED Driver & Dimmer
 source: zhc devices/lumi.ts
 match: [{model: lumi.light.cwjwcn01}]
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

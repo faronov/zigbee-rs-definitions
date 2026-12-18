@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:4042
 zdef: 1
 id: aqara/ssm-u02
-revision: 1
+revision: 2
 vendor: Aqara
 model: SSM-U02
 description: Single switch module T1 (no neutral)
 source: zhc devices/lumi.ts
 match: [{model: lumi.switch.l0agl1}]
 device: {power: mains}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

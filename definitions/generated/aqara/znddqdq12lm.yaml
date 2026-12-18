@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:3831
 zdef: 1
 id: aqara/znddqdq12lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNDDQDQ12LM
 description: T1 light strip controller
 source: zhc devices/lumi.ts
 match: [{model: lumi.dimmer.acn004}]
 device: {power: mains, ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

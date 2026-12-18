@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:2860
 zdef: 1
 id: aqara/jt-bz-01aq-a
-revision: 1
+revision: 2
 vendor: Aqara
 model: JT-BZ-01AQ/A
 description: Smart natural gas detector
@@ -11,6 +11,7 @@ source: zhc devices/lumi.ts
 match: [{model: lumi.sensor_gas.acn02}]
 white_label: [{vendor: Aqara, model: JT-BZ-03AQ/A}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

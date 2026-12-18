@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:2784
 zdef: 1
 id: xiaomi/jtqj-bf-01lm-bw
-revision: 1
+revision: 2
 vendor: Xiaomi
 model: JTQJ-BF-01LM/BW
 description: Mijia Honeywell gas leak detector
@@ -11,6 +11,7 @@ source: zhc devices/lumi.ts
 match: [{model: lumi.sensor_natgas}]
 white_label: [{vendor: Xiaomi, model: YTC4019RT}]
 device: {power: mains}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:3194
 zdef: 1
 id: aqara/zncldj12lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNCLDJ12LM
 description: Curtain controller B1
 source: zhc devices/lumi.ts
 match: [{model: lumi.curtain.hagl04}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:5717
 zdef: 1
 id: aqara/cl-l02d
-revision: 2
+revision: 3
 vendor: Aqara
 model: CL-L02D
 description: Ceiling light T1M
@@ -13,6 +13,7 @@ match:
 white_label:
   - {vendor: Aqara, model: HCXDD12LM, model_id: [lumi.light.acn031]}
 device: {power: mains, ota: true}
+generic: {exclude: [action]}
 endpoints: {1: white, 2: rgb}
 templates:
   - name: lumi

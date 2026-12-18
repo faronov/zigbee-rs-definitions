@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:4287
 zdef: 1
 id: aqara/vockqjk11lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: VOCKQJK11LM
 description: TVOC air quality monitor
@@ -14,6 +14,7 @@ device:
   battery: {voltage_to_percent: [2850, 3000]}
   checkin_s: 3600
   ota: true
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

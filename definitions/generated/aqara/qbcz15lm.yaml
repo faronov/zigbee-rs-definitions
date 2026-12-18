@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:4498
 zdef: 1
 id: aqara/qbcz15lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: QBCZ15LM
 description: Smart wall outlet H1 (USB)
 source: zhc devices/lumi.ts
 match: [{model: lumi.plug.sacn03}]
 device: {ota: true}
+generic: {exclude: [action]}
 endpoints: {1: relay, 2: usb}
 templates:
   - name: lumi

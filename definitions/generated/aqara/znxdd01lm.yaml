@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:668
 zdef: 1
 id: aqara/znxdd01lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNXDD01LM
 description: Ceiling light L1-350
 source: zhc devices/lumi.ts
 match: [{model: lumi.light.acn003}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:
