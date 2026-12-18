@@ -3,7 +3,7 @@
 # Source: src/devices/hobeian.ts:2038
 zdef: 1
 id: hobeian/zg-205zl
-revision: 2
+revision: 3
 vendor: HOBEIAN
 model: ZG-205ZL
 description: "24Ghz/5.8GHz human presence sensor"
@@ -14,7 +14,7 @@ match:
     manufacturer: {any: [_TZE200_hl0ss9oa, _TZE200_y4mdop0b]}
   - {model: CK-BL702-MWS-01(7016), manufacturer: ZGAF-205L}
   - {model: HS205ZL, manufacturer: HYSYIOT}
-  - {model: HS205ZL}
+  - {model: HS205ZL, x-fingerprint: true}
 white_label:
   - {vendor: HYSYIOT, model: HS205ZL, manufacturer: [HYSYIOT], model_id: [HS205ZL]}
 generic: {disable: true}

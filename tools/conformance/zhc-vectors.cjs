@@ -2,6 +2,10 @@
 // fingerprint of zigbee-herdsman-converters, the definition findByDevice picks
 // (with the white label), and for every white-label fingerprint with more than
 // names also the device without, or with another value of, each such field.
+// With ZHC_VECTORS_CASE=1 also each zigbeeModel and fingerprint model ID
+// lowercased, uppercased and with swapped case (zhc looks model IDs up
+// lowercased, compares zigbeeModel case-insensitively and fingerprints as
+// they are).
 const path = require('path');
 const fs = require('fs');
 const root = process.argv[2];
@@ -46,6 +50,15 @@ function device(fp) {
               delete without[k];
               fps.push(['whiteLabelVariant', without], ['whiteLabelVariant', {...b, [k]: other(b[k])}]);
             }
+          }
+        }
+      }
+      if (process.env.ZHC_VECTORS_CASE === '1') {
+        const swap = (m) => m.replace(/[a-zA-Z]/g, (c) => (c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase()));
+        for (const [kind, fp] of [...fps]) {
+          if ((kind !== 'fingerprint' && kind !== 'zigbeeModel') || typeof fp.modelID !== 'string') continue;
+          for (const m of new Set([fp.modelID.toLowerCase(), fp.modelID.toUpperCase(), swap(fp.modelID)])) {
+            if (m !== fp.modelID) fps.push(['modelCase', {...fp, modelID: m}]);
           }
         }
       }

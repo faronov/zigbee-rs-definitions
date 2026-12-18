@@ -3,7 +3,7 @@
 # Source: src/devices/hobeian.ts:296
 zdef: 1
 id: hobeian/zg-308z
-revision: 2
+revision: 3
 vendor: HOBEIAN
 model: ZG-308Z
 description: Water valve
@@ -12,7 +12,7 @@ match:
   - model: {any: [ZG-308Z, HS308Z]}
   - {model: TS0601, manufacturer: _TZD200_y0rvjm11}
   - {model: HS308Z, manufacturer: HYSYIOT}
-  - {model: HS308Z}
+  - {model: HS308Z, x-fingerprint: true}
 white_label:
   - {vendor: HYSYIOT, model: HS308Z, manufacturer: [_TZD200_y0rvjm11]}
   - {vendor: HYSYIOT, model: HS308Z, manufacturer: [HYSYIOT], model_id: [HS308Z]}

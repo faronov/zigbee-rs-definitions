@@ -3,12 +3,12 @@
 # Source: src/devices/candeo.ts:1056
 zdef: 1
 id: candeo/c-zb-dm201-2g
-revision: 1
+revision: 2
 vendor: Candeo
 model: C-ZB-DM201-2G
 description: Zigbee 2 gang dimmer module
 source: zhc devices/candeo.ts
-match: [{model: C-ZB-DM201-2G}]
+match: [{model: C-ZB-DM201-2G, x-fingerprint: true}]
 generic:
   patch:
     light:

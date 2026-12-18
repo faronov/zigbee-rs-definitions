@@ -38,6 +38,8 @@ export const SAMPLE: Record<string, string> = {
     '291.46': 'A',
     // partial: SONOFF motion sensor, white labels selected by type and endpoints
     'SNZB-03': 'P',
+    // tier A: a fingerprint of a model ID alone, x-fingerprint (compared as it is, not case-insensitively like zigbeeModel)
+    'C-RFZB-SM1': 'A',
     // partial: Tuya plug whose countdown needs a command-based number (v1 has none)
     TS011F_plug_1: 'P',
     // partial: IKEA remote (IKEA templates are not implemented yet)
