@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:5416
 zdef: 1
 id: aqara/wp-p01d
-revision: 1
+revision: 2
 vendor: Aqara
 model: WP-P01D
 description: Smart wall outlet H2 EU
 source: zhc devices/lumi.ts
 match: [{model: lumi.plug.aeu001}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

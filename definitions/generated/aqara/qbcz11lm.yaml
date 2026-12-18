@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:2715
 zdef: 1
 id: aqara/qbcz11lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: QBCZ11LM
 description: Smart wall outlet
@@ -11,6 +11,7 @@ source: zhc devices/lumi.ts
 match:
   - model: {any: [lumi.ctrl_86plug, lumi.ctrl_86plug.aq1]}
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

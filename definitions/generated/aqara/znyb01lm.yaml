@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:543
 zdef: 1
 id: aqara/znyb01lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNYB01LM
 description: Smart bathroom heater T1
@@ -11,7 +11,7 @@ source: zhc devices/lumi.ts
 match: [{model: lumi.bhf_light.acn001}]
 device: {ota: true}
 generic:
-  exclude: [power_on_behavior]
+  exclude: [action, power_on_behavior]
   patch:
     light:
       parts: {color_temp: {min: 153, max: 370}}

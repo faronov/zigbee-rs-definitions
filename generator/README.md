@@ -124,7 +124,16 @@ they should become explicit in the hub spec / `zdef-core`.
 6. **Battery**: `device.battery.curve` takes zhc's curve names
    (`3V_2100`, `3V_1500_2800`, `4LR6AA1_5v`, ...).
 7. **Light brightness parts** are in the ZCL level range 0–254, as in zhc.
-8. **Codecs** named by the generator: `tuya_schedule_day {day, transitions[,
+8. **Occupancy without its end** (`fz.occupancy_with_timeout`: the sensor
+   reports occupied only, e.g. Xiaomi RTCGQ01LM/RTCGQ11LM): an explicit
+   `occupancy` entity on 0x0406/0x0000 with `access: p` (from the reports
+   only; old Xiaomi descriptors omit the cluster) and `reset_after: "90"`
+   (zhc's default `occupancy_timeout`). zhc ignores a report of 0; the hub
+   applies it (off at once).
+9. **Lumi definitions without an `action` expose** exclude the generic
+   `action` (`generic.exclude`): Xiaomi descriptors list On/Off, Level
+   Control and Scenes as client clusters the devices send nothing from.
+10. **Codecs** named by the generator: `tuya_schedule_day {day, transitions[,
    variant]}`, `tuya_schedule_week {variant: multi_dp|single_dp|trv602z|trv603wz,
    transitions, scale, min, max}`, `utf16be_hex`.
 

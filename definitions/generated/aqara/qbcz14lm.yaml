@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:4540
 zdef: 1
 id: aqara/qbcz14lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: QBCZ14LM
 description: Smart wall outlet T1
 source: zhc devices/lumi.ts
 match: [{model: lumi.plug.sacn02}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

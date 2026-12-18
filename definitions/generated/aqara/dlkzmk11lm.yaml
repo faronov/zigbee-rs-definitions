@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:4032
 zdef: 1
 id: aqara/dlkzmk11lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: DLKZMK11LM
 description: "Single switch module T1 (with neutral), CN"
 source: zhc devices/lumi.ts
 match: [{model: lumi.switch.n0acn2}]
 device: {power: mains, ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

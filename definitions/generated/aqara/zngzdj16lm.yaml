@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:3173
 zdef: 1
 id: aqara/zngzdj16lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNGZDJ16LM
 description: Roller shade controller T1C
 source: zhc devices/lumi.ts
 match: [{model: lumi.curtain.vagl02}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

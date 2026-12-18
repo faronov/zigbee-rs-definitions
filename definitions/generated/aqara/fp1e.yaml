@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:2411
 zdef: 1
 id: aqara/fp1e
-revision: 1
+revision: 2
 vendor: Aqara
 model: FP1E
 description: Presence sensor
 source: zhc devices/lumi.ts
 match: [{model: lumi.sensor_occupy.agl1}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

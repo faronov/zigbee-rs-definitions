@@ -27,11 +27,11 @@ them.
 | Catalog (zhc 26.143.0) | Definitions |
 |---|---:|
 | Generated from zhc | 4 774 |
-| Fully translated | 3 255 (68.2 %) |
-| Of these, needing vendor code in the hub | 925 |
-| Partially translated | 1 519 |
+| Fully translated | 3 257 (68.2 %) |
+| Of these, needing vendor code in the hub | 927 |
+| Partially translated | 1 517 |
 | Hand-written | 15 |
-| In the offline bank (248 KiB) | 2 483 |
+| In the offline bank (249 KiB) | 2 485 |
 <!-- coverage:end -->
 
 - **Fully translated**: the generator converted everything zhc knows

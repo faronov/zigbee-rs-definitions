@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:4128
 zdef: 1
 id: aqara/zncjmb14lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNCJMB14LM
 description: Smart touch panel S1
 source: zhc devices/lumi.ts
 match: [{model: lumi.switch.n4acn4}]
 device: {ota: true}
+generic: {exclude: [action]}
 endpoints: {1: left, 2: center, 3: right}
 templates:
   - name: lumi

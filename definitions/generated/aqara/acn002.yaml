@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:6966
 zdef: 1
 id: aqara/acn002
-revision: 1
+revision: 2
 vendor: Aqara
 model: ACN002
 description: Smart Toilet T1
@@ -11,6 +11,7 @@ source: zhc devices/lumi.ts
 match:
   - model: {any: [aqara.toilet.acn002, lumi.sen_gas.hrcn01]}
 device: {power: mains, ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:2931
 zdef: 1
 id: aqara/jy-gz-01aq
-revision: 1
+revision: 2
 vendor: Aqara
 model: JY-GZ-01AQ
 description: Smart smoke detector
@@ -14,6 +14,7 @@ device:
   battery: {voltage_to_percent: [2475, 3000]}
   checkin_s: 3600
   ota: true
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

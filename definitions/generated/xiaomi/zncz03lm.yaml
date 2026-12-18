@@ -3,12 +3,13 @@
 # Source: src/devices/lumi.ts
 zdef: 1
 id: xiaomi/zncz03lm
-revision: 1
+revision: 2
 vendor: Xiaomi
 model: ZNCZ03LM
 description: Mi smart plug TW
 source: zhc devices/lumi.ts
 match: [{model: lumi.plug.mitw01}]
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

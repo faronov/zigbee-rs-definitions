@@ -7,13 +7,13 @@ Generated from zigbee-herdsman-converters **26.143.0** (4774 definitions). Regen
 |---|---:|---:|
 | A generic declarative (fully translated) | 1900 | 39.8 % |
 | B Tuya declarative (fully translated) | 430 | 9.0 % |
-| C vendor template (fully translated, needs a hub template) | 925 | 19.4 % |
-| P partial (some items untranslated; on demand only) | 1519 | 31.8 % |
-| **Fully translated (A + B + C)** | **3255** | **68.2 %** |
+| C vendor template (fully translated, needs a hub template) | 927 | 19.4 % |
+| P partial (some items untranslated; on demand only) | 1517 | 31.8 % |
+| **Fully translated (A + B + C)** | **3257** | **68.2 %** |
 | Fully translated without templates (A + B) | 2330 | 48.8 % |
 
 - Partial definitions whose only gap is an expose without a translated converter: 68.
-- Canonical YAML written: 4086 KiB in 4774 files.
+- Canonical YAML written: 4089 KiB in 4774 files.
 - Coordinator/adapter definitions (excluded from the popularity ranking): 13.
 
 ## Vendor templates used by tier C
@@ -22,7 +22,7 @@ Generated from zigbee-herdsman-converters **26.143.0** (4774 definitions). Regen
 |---|---:|
 | `hue_light` | 586 |
 | `tuya` | 175 |
-| `lumi` | 164 |
+| `lumi` | 166 |
 
 ## Top untranslated items
 
@@ -99,9 +99,9 @@ translated if only this item is implemented. Locations are zhc source lines from
 | `action` | 233 |
 | `light` | 192 |
 | `effect` | 179 |
-| `battery` | 113 |
+| `battery` | 111 |
 | `power_on_behavior` | 104 |
-| `voltage` | 75 |
+| `voltage` | 73 |
 | `battery_low` | 67 |
 | `climate` | 61 |
 | `switch` | 60 |
@@ -114,7 +114,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | `color_options` | 44 |
 | `action_source_name` | 39 |
 | `sound_volume` | 35 |
-| `occupancy` | 34 |
+| `occupancy` | 31 |
 | `lock` | 31 |
 | `auto_relock_time` | 30 |
 | `tamper` | 27 |
@@ -128,7 +128,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 |---|---:|---:|---:|---:|---:|
 | philips | 6 | 0 | 586 | 21 | 96.6 % |
 | tuya | 27 | 267 | 93 | 210 | 64.8 % |
-| lumi | 10 | 0 | 164 | 19 | 90.2 % |
+| lumi | 10 | 0 | 166 | 17 | 91.2 % |
 | innr | 119 | 0 | 0 | 1 | 99.2 % |
 | ikea | 11 | 0 | 0 | 90 | 10.9 % |
 | gledopto | 85 | 0 | 0 | 9 | 90.4 % |

@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:3930
 zdef: 1
 id: aqara/sswqd22lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: SSWQD22LM
 description: Spotlight T2 Pro
@@ -15,6 +15,7 @@ white_label:
   - {vendor: Aqara, model: ZNSD09LM}
   - {vendor: Aqara, model: ZNSD10LM}
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

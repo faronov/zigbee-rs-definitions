@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:592
 zdef: 1
 id: aqara/kqjcmb11lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: KQJCMB11LM
 description: Air monitoring panel S1
 source: zhc devices/lumi.ts
 match: [{model: lumi.airm.fhac01}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

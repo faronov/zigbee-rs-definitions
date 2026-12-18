@@ -34,6 +34,8 @@ export const SAMPLE: Record<string, string> = {
     '9290012573A': 'C',
     // tier C: Lumi template family
     WSDCGQ11LM: 'C',
+    // tier C: Xiaomi motion sensor, fz.occupancy_with_timeout (occupancy reset 90 s after the last report)
+    RTCGQ01LM: 'C',
     // tier A: Paulmann bulb, white labels selected by softwareBuildID
     '291.46': 'A',
     // partial: SONOFF motion sensor, white labels selected by type and endpoints

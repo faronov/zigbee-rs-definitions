@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:2734
 zdef: 1
 id: aqara/znqbcz11lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNQBCZ11LM
 description: Smart wall outlet H2 (USB)
 source: zhc devices/lumi.ts
 match: [{model: lumi.plug.acn005}]
 device: {ota: true}
+generic: {exclude: [action]}
 endpoints: {1: relay, 2: usb}
 templates:
   - name: lumi

@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:3887
 zdef: 1
 id: aqara/sswqdyh02
-revision: 1
+revision: 2
 vendor: Aqara
 model: SSWQDYH02
 description: Spotlight V1
@@ -14,6 +14,7 @@ white_label:
   - {vendor: Aqara, model: ZNSD02LM}
   - {vendor: Aqara, model: ZNSD03LM}
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

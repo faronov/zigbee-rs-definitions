@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:2595
 zdef: 1
 id: aqara/zncz12lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: ZNCZ12LM
 description: Smart plug US
 source: zhc devices/lumi.ts
 match: [{model: lumi.plug.maus01}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:6997
 zdef: 1
 id: aqara/fp310
-revision: 1
+revision: 2
 vendor: Aqara
 model: FP310
 description: Presence sensor FP310
 source: zhc devices/lumi.ts
 match: [{model: lumi.sensor_occupy.acn1}]
 device: {checkin_s: 3600, ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

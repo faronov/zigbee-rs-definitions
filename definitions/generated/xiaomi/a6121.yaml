@@ -3,12 +3,13 @@
 # Source: src/devices/lumi.ts
 zdef: 1
 id: xiaomi/a6121
-revision: 1
+revision: 2
 vendor: Xiaomi
 model: A6121
 description: Vima Smart Lock
 source: zhc devices/lumi.ts
 match: [{model: lumi.lock.v1}]
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

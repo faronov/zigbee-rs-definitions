@@ -3,7 +3,7 @@
 # Source: src/devices/lumi.ts:3866
 zdef: 1
 id: aqara/sswqd03lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: SSWQD03LM
 description: Spotlight T2
@@ -11,6 +11,7 @@ source: zhc devices/lumi.ts
 match:
   - model: {any: [lumi.light.acn026, lumi.light.acn024, lumi.light.acn025, lumi.light.acn023]}
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:

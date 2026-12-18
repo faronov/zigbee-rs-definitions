@@ -3,13 +3,14 @@
 # Source: src/devices/lumi.ts:3805
 zdef: 1
 id: aqara/sswqd02lm
-revision: 1
+revision: 2
 vendor: Aqara
 model: SSWQD02LM
 description: Smart dimmer controller T1 Pro
 source: zhc devices/lumi.ts
 match: [{model: lumi.light.acn004}]
 device: {ota: true}
+generic: {exclude: [action]}
 templates:
   - name: lumi
     params:
