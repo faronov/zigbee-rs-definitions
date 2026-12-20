@@ -583,7 +583,10 @@ export async function translate(zhc: Zhc, file: string, d: any): Promise<{doc: a
     if (isPartial) doc['x-partial'] = true;
     // A partial translation keeps the whole generic layer's configure.
     const xc = isPartial || ctx.generic.disable ? undefined : configureKeys(zhc, d);
-    if (xc) doc['x-configure'] = xc;
+    // The hub configures only what x-configure lists: a generic entity the
+    // definition gives a reporting configuration is listed too.
+    for (const [k, p] of Object.entries(ctx.generic.patch)) if (xc && (p as any)?.report !== undefined && (p as any).report !== 'off' && !xc.includes(k)) xc.push(k);
+    if (xc) doc['x-configure'] = xc.sort();
 
     const tier = isPartial ? 'P' : ctx.flags.has('template') ? 'C' : ctx.flags.has('tuya') || ctx.dpMode ? 'B' : 'A';
     const rec: Record_ = {
