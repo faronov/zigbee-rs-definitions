@@ -11,4 +11,4 @@ source: zhc devices/dawon_dns.ts
 match: [{model: PM-S150-ZB}]
 device: {power: mains}
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

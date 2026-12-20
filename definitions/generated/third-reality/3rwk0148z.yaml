@@ -38,4 +38,4 @@ entities:
     zcl: {cluster: 0xFFF2, attr: 0x0001, type: u8, mfr: 0x1407}
     min: 0
     max: 30
-x-configure: [battery, switch]
+x-configure: ["0001/0021", "0006/0000"]

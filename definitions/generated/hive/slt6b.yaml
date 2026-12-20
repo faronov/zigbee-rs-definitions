@@ -9,4 +9,4 @@ model: SLT6b
 description: Heating thermostat remote control
 source: zhc devices/hive.ts
 match: [{model: SLT6b}]
-x-configure: [battery, temperature]
+x-configure: ["0001/0021", "0402/0000"]

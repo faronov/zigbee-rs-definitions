@@ -10,4 +10,4 @@ description: Smart wall switch - 2 gang
 source: zhc devices/spotmau.ts
 match: [{model: "1719SP-PS2-02"}]
 endpoints: {16: left, 17: right}
-x-configure: [switch]
+x-configure: ["0006/0000"]

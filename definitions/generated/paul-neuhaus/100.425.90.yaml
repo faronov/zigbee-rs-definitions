@@ -9,4 +9,4 @@ model: "100.425.90"
 description: Q-PLUG adapter plug with night orientation light
 source: zhc devices/paul_neuhaus.ts
 match: [{model: NLG-plug}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

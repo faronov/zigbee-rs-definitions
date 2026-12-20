@@ -11,4 +11,4 @@ source: zhc devices/schneider_electric.ts
 match: [{model: "1GANG/SWITCH/1"}]
 device: {ota: true}
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

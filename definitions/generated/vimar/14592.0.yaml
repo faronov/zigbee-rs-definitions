@@ -11,4 +11,4 @@ source: zhc devices/vimar.ts
 match:
   - model: {any: ["2_Way_Switch_v1.0", On_Off_Switch_v1.0]}
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

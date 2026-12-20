@@ -10,4 +10,4 @@ description: Temperature and humidity sensor
 source: zhc devices/third_reality.ts
 match: [{model: "3RTHS24BZ"}]
 device: {power: battery, ota: true}
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

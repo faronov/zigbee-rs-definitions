@@ -10,4 +10,4 @@ description: Smart Double GPO
 source: zhc devices/nue_3a.ts
 match: [{model: FNB56-SKT1DHG1.4}]
 endpoints: {11: left, 12: right}
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -9,4 +9,4 @@ model: SBHT-203C
 description: Humidity & temperature sensor
 source: zhc devices/shelly.ts
 match: [{model: BLU H&T ZB, manufacturer: Shelly}]
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

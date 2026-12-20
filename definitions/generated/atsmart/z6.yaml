@@ -11,4 +11,4 @@ source: zhc devices/atsmart.ts
 match:
   - model: {any: [Z601, Z602, Z603, Z604]}
 endpoints: {1: left, 2: center, 3: right}
-x-configure: [switch]
+x-configure: ["0006/0000"]

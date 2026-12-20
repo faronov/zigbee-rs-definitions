@@ -11,4 +11,4 @@ source: zhc devices/muller_licht.ts
 match:
   - {model: tint Smart Switch, manufacturer: MLI}
   - {model: "switch01\u0000", manufacturer: "MLI\u0000"}
-x-configure: [switch]
+x-configure: ["0006/0000"]

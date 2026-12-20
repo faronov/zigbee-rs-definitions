@@ -10,4 +10,4 @@ description: IoT connected relay module
 source: zhc devices/vimar.ts
 match: [{model: On_Off_Switch_Module_v1.0}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

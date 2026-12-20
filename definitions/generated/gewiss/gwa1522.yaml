@@ -10,4 +10,4 @@ description: Switch actuator 2 channels with input
 source: zhc devices/gewiss.ts
 match: [{model: GWA1522_Actuator_2_CH}]
 endpoints: {1: l1, 2: l2}
-x-configure: [switch]
+x-configure: ["0006/0000"]

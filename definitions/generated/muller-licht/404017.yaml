@@ -9,4 +9,4 @@ model: "404017"
 description: Smart power strip
 source: zhc devices/muller_licht.ts
 match: [{model: Smart Socket}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

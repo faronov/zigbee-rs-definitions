@@ -11,4 +11,4 @@ source: zhc devices/sunricher.ts
 match: [{model: HK-SENSOR-4IN1-A}]
 generic:
   patch: {battery: {div: 1}}
-x-configure: [battery, humidity, illuminance, occupancy, temperature]
+x-configure: ["0001/0021", "0400/0000", "0402/0000", "0405/0000", "0406/0000"]

@@ -92,4 +92,4 @@ entities:
     zcl: {cluster: 0x0406, attr: 0x900A, type: u16}
     map: {0: clear}
     access: w
-x-configure: [occupancy]
+x-configure: ["0406/0000"]

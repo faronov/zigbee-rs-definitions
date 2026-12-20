@@ -12,4 +12,4 @@ match: [{model: openlumi.gw_router.zhwg11lm}]
 generic:
   patch:
     device_temperature: {report: [300, 3600, 1]}
-x-configure: [device_temperature]
+x-configure: ["0002/0000"]

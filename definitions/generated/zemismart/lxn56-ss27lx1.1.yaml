@@ -9,4 +9,4 @@ model: LXN56-SS27LX1.1
 description: Smart light switch - 2 gang with neutral wire
 source: zhc devices/zemismart.ts
 match: [{model: LXN56-SS27LX1.1}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

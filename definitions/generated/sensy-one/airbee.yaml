@@ -9,4 +9,4 @@ model: AirBee
 description: "Air quality sensor (CO2, temperature, humidity, pressure)"
 source: zhc devices/sensy_one.ts
 match: [{model: AirBee}]
-x-configure: [co2, humidity, pressure, temperature]
+x-configure: ["0402/0000", "0403/0000", "0405/0000", "040d/0000"]

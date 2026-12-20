@@ -9,4 +9,4 @@ model: CM001
 description: Circuit switch
 source: zhc devices/lellki.ts
 match: [{model: TS011F, manufacturer: _TZ3000_twqctvna}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

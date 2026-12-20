@@ -9,4 +9,4 @@ model: DG15A-1BW
 description: Indoor Decora smart Zigbee 3.0 certified plug-in outlet
 source: zhc devices/leviton.ts
 match: [{model: DG15A}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

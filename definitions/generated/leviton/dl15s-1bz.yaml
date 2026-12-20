@@ -9,4 +9,4 @@ model: DL15S-1BZ
 description: "Lumina RF 15A switch, 120/277V"
 source: zhc devices/leviton.ts
 match: [{model: DL15S}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

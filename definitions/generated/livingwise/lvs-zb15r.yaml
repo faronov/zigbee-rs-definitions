@@ -9,4 +9,4 @@ model: LVS-ZB15R
 description: Zigbee smart outlet
 source: zhc devices/livingwise.ts
 match: [{model: "55e0fa5cdb144ba3a91aefb87c068cff"}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

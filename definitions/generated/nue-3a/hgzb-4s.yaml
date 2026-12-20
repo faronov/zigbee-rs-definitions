@@ -10,4 +10,4 @@ description: Smart light switch - 4 gang v2.0
 source: zhc devices/nue_3a.ts
 match: [{model: LXN-4S27LX1.0}]
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4}
-x-configure: [switch]
+x-configure: ["0006/0000"]

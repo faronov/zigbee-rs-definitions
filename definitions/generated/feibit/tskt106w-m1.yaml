@@ -11,4 +11,4 @@ source: zhc devices/feibit.ts
 match: [{model: FB56+SKT06HM1.1}]
 generic: {exclude: [power_on_behavior]}
 endpoints: {16: holes, 17: usb}
-x-configure: [switch]
+x-configure: ["0006/0000"]

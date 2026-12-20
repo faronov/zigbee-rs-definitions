@@ -24,4 +24,4 @@ match:
         profile: 0xC05E
     logical_type: router
 endpoints: {1: left, 2: right}
-x-configure: [switch]
+x-configure: ["0006/0000"]

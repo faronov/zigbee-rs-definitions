@@ -12,4 +12,4 @@ match:
   - model: {any: [PRS3CH1_00.00.05.10TC, PRS3CH1_00.00.05.11TC]}
 device: {ota: true}
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

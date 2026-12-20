@@ -10,4 +10,4 @@ description: Zigbee smart curtain switch
 source: zhc devices/nue_3a.ts
 match: [{model: LXX60-CS27LX1.0}]
 device: {power: mains}
-x-configure: [switch]
+x-configure: ["0006/0000"]

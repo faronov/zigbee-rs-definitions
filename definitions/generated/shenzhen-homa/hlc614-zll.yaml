@@ -10,4 +10,4 @@ description: "3 channel relay module"
 source: zhc devices/shenzhen_homa.ts
 match: [{model: HOMA1005}]
 endpoints: {1: l1, 2: l2, 3: l3}
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -9,4 +9,4 @@ model: NAS-TH07B2
 description: Temperature & humidity sensor
 source: zhc devices/neo.ts
 match: [{model: SNZB-02, manufacturer: _TZ3000_utwgoauk}]
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

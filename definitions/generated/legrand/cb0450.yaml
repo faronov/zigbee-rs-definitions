@@ -12,4 +12,4 @@ match: [{model: " MGSI - Indoor Sensor"}]
 device: {battery: "3V_2100"}
 generic:
   patch: {battery_voltage: {enabled: true}, battery: {report: "off"}}
-x-configure: [humidity, temperature]
+x-configure: ["0402/0000", "0405/0000"]

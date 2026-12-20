@@ -10,4 +10,4 @@ description: On/Off lighting module
 source: zhc devices/chacon.ts
 match: [{model: ZB-PM-01}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

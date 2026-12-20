@@ -9,4 +9,4 @@ model: CSLC601-D-E
 description: Dry contact relay switch module in 220v AC for gas boiler
 source: zhc devices/casaia.ts
 match: [{model: CSLC601-D-E}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

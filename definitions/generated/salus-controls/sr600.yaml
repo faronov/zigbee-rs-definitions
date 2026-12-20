@@ -10,4 +10,4 @@ description: Relay switch
 source: zhc devices/salus_controls.ts
 match: [{model: SR600}]
 device: {ota: true}
-x-configure: [switch]
+x-configure: ["0006/0000"]

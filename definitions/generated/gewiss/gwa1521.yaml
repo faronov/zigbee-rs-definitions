@@ -9,4 +9,4 @@ model: GWA1521
 description: Switch actuator 1 channel with input
 source: zhc devices/gewiss.ts
 match: [{model: GWA1521_Actuator_1_CH_PF}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

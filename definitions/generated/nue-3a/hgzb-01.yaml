@@ -14,4 +14,4 @@ white_label:
   - {vendor: Moes, model: ZK-CH-2U}
 device: {power: mains}
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

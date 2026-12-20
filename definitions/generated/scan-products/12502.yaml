@@ -9,4 +9,4 @@ model: "12502"
 description: Zigbee 3.0 switch
 source: zhc devices/scanproducts.ts
 match: [{model: "12502"}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

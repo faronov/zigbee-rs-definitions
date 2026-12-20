@@ -27,4 +27,4 @@ entities:
     category: config
     zcl: {cluster: 0xFC04, attr: 0x0002, type: u8, mfr: 0x105E}
     map: {0: reverse_with_load, 1: consistent_with_load, 2: always_off, 3: always_on}
-x-configure: [switch]
+x-configure: ["0006/0000"]

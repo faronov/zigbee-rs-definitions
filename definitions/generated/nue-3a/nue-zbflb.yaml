@@ -12,4 +12,4 @@ match:
   - model: {any: [LXN56-1S27LX1.2, LXX60-FN27LX1.0]}
 device: {power: mains}
 endpoints: {1: button_light, 2: button_fan_high, 3: button_fan_med, 4: button_fan_low}
-x-configure: [switch]
+x-configure: ["0006/0000"]

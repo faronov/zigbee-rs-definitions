@@ -35,4 +35,4 @@ entities:
     zcl: {cluster: 0xFF01, attr: 0x0002, type: u8, mfr: 0x1407}
     value_on: 1
     value_off: 0
-x-configure: [battery, illuminance]
+x-configure: ["0001/0021", "0400/0000"]

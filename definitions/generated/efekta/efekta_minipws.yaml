@@ -22,4 +22,4 @@ entities:
     zcl: {cluster: 0x0001, attr: 0x0201, type: u16}
     min: 1
     max: 180
-x-configure: [battery, soil_moisture]
+x-configure: ["0001/0021", "0408/0000"]

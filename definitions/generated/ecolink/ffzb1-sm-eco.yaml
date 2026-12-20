@@ -19,4 +19,4 @@ entities:
     device_class: safety
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
-x-configure: [temperature]
+x-configure: ["0402/0000"]

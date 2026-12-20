@@ -9,4 +9,4 @@ model: "6717-84"
 description: Adaptor plug
 source: zhc devices/busch_jaeger.ts
 match: [{model: PU01}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

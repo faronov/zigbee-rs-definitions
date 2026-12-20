@@ -10,4 +10,4 @@ description: Smart plug
 source: zhc devices/iris.ts
 match: [{model: "1113-S"}]
 device: {power: mains}
-x-configure: [switch]
+x-configure: ["0006/0000"]

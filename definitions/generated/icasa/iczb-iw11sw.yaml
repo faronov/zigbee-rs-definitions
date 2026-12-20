@@ -9,4 +9,4 @@ model: ICZB-IW11SW
 description: Zigbee 3.0 AC switch
 source: zhc devices/icasa.ts
 match: [{model: ICZB-IW11SW}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -9,4 +9,4 @@ model: C-ZB-SETE
 description: Temperature & humidity sensor
 source: zhc devices/candeo.ts
 match: [{model: C-ZB-SETE, manufacturer: Candeo}]
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

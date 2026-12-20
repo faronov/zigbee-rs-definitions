@@ -9,4 +9,4 @@ model: C-RFZB-SM1
 description: Zigbee & RF Switch Module
 source: zhc devices/candeo.ts
 match: [{model: C-RFZB-SM1, x-fingerprint: true}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

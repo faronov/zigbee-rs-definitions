@@ -17,4 +17,4 @@ generic:
     illuminance: {report: [0, 21600, 0]}
     temperature: {report: [0, 21600, 0]}
     humidity: {report: [0, 21600, 0]}
-x-configure: [battery, humidity, illuminance, soil_moisture, temperature]
+x-configure: ["0001/0021", "0400/0000", "0402/0000", "0405/0000", "0408/0000"]

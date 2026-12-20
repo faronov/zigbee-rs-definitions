@@ -84,4 +84,4 @@ entities:
     category: config
     zcl: {cluster: 0x0000, attr: 0x0236, type: i8}
     map: {4: "4dbm", 19: "19dbm"}
-x-configure: [temperature]
+x-configure: ["0402/0000"]

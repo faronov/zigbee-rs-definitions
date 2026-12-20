@@ -35,4 +35,4 @@ entities:
     div: 100
     min: -200
     max: 200
-x-configure: [battery, soil_moisture, temperature]
+x-configure: ["0001/0021", "0402/0000", "0408/0000"]

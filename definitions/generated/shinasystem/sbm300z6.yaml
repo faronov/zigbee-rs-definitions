@@ -17,4 +17,4 @@ endpoints:
   4: top_right
   5: center_right
   6: bottom_right
-x-configure: [switch]
+x-configure: ["0006/0000"]

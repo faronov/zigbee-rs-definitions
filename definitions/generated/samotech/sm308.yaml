@@ -9,4 +9,4 @@ model: SM308
 description: Zigbee AC in wall switch
 source: zhc devices/samotech.ts
 match: [{model: SM308}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -9,4 +9,4 @@ model: KK-LP-Q01D
 description: Light years switch 1 gang
 source: zhc devices/konke.ts
 match: [{model: "3AFE292000068621"}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

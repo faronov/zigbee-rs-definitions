@@ -10,4 +10,4 @@ description: SiHAS Round Temperature/Humidity Sensor
 source: zhc devices/shinasystem.ts
 match: [{model: TQM-300Z}]
 device: {ota: true}
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

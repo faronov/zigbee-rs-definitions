@@ -10,4 +10,4 @@ description: IOT smart switch 1 gang without neutral wire
 source: zhc devices/dawon_dns.ts
 match: [{model: PM-S140-ZB}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

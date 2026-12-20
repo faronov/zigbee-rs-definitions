@@ -9,4 +9,4 @@ model: MIR-TE600
 description: Temperature sensor
 source: zhc devices/multir.ts
 match: [{model: MIR-TE600}]
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

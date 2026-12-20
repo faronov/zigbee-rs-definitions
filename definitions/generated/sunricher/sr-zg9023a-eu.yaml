@@ -11,4 +11,4 @@ source: zhc devices/sunricher.ts
 match:
   - model: {any: [SR-ZG9023A-EU, HK-LN-SOCKET-EU]}
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4, 5: l5}
-x-configure: [switch]
+x-configure: ["0006/0000"]

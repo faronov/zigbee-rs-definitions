@@ -10,4 +10,4 @@ description: SmartHome controller (Relay)
 source: zhc devices/paulmann.ts
 match: [{model: "500.43"}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

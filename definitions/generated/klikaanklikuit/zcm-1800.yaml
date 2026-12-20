@@ -9,4 +9,4 @@ model: ZCM-1800
 description: Zigbee switch module
 source: zhc devices/klikaanklikuit.ts
 match: [{model: Built-in Switch, manufacturer: KlikAanKlikUit}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

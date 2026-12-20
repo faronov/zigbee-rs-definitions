@@ -10,4 +10,4 @@ description: Temperature & humidity sensor
 source: zhc devices/orvibo.ts
 match:
   - model: {any: ["898ca74409a740b28d5841661e72268d", "50938c4c3c0b4049923cd5afbc151bde"]}
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

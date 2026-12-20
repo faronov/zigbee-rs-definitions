@@ -10,4 +10,4 @@ description: Zigbee 12-24V relay controller
 source: zhc devices/climax.ts
 match: [{model: PRL_00.00.03.04TC}]
 device: {power: mains}
-x-configure: [switch]
+x-configure: ["0006/0000"]

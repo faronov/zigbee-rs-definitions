@@ -10,4 +10,4 @@ description: tint Smart Socket Tower Outdoor
 source: zhc devices/muller_licht.ts
 match: [{model: Power Socket}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

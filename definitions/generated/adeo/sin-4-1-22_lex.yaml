@@ -9,4 +9,4 @@ model: SIN-4-1-22_LEX
 description: ENKI LEXMAN Access Control
 source: zhc devices/adeo.ts
 match: [{model: SIN-4-1-22_LEX}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

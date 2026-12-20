@@ -38,4 +38,4 @@ entities:
     category: diagnostic
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 11)"
-x-configure: [battery, battery_voltage, temperature]
+x-configure: ["0001/0020", "0001/0021", "0402/0000"]

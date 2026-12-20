@@ -9,4 +9,4 @@ model: "3RSS007Z"
 description: Smart light switch
 source: zhc devices/third_reality.ts
 match: [{model: "3RSS007Z"}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

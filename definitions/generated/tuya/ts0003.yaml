@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:10503
 zdef: 1
 id: tuya/ts0003
-revision: 3
+revision: 2
 vendor: Tuya
 model: TS0003
 description: "3 gang switch"
@@ -20,4 +20,3 @@ white_label:
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: left, 2: center, 3: right}
 tuya: {magic_packet: true}
-x-configure: [switch]

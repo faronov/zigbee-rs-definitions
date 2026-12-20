@@ -10,4 +10,4 @@ description: Smart outlet
 source: zhc devices/centralite.ts
 match: [{model: "4200-C"}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

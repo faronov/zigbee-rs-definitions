@@ -10,4 +10,4 @@ description: SiHAS big button switch 1 gang
 source: zhc devices/shinasystem.ts
 match: [{model: SQM300Z1}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

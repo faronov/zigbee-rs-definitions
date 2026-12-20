@@ -10,4 +10,4 @@ description: Smart socket
 source: zhc devices/orvibo.ts
 match:
   - model: {any: [ORVIBO Socket, "93e29b89b2ee45bea5bdbb7679d75d24"]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

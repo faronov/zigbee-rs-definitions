@@ -113,4 +113,4 @@ entities:
     ep: 2
     zcl: {cluster: 0x0007, attr: 0x0010, type: enum8}
     map: {0: wet, 1: dry}
-x-configure: [battery, battery_voltage, humidity, temperature]
+x-configure: ["0001/0020", "0001/0021", "0402/0000", "0405/0000"]

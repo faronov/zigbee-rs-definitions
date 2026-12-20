@@ -9,4 +9,4 @@ model: ROB_200-030-0
 description: Zigbee AC in wall switch 400W (2-wire) (push switch)
 source: zhc devices/robb.ts
 match: [{model: ROB_200-030-0}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

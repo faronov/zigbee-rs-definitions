@@ -11,4 +11,4 @@ source: zhc devices/lincukoo.ts
 match: [{model: SZT06, manufacturer: LINCUKOO}]
 generic:
   patch: {battery_voltage: {enabled: true}}
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

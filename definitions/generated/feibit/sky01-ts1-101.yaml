@@ -9,4 +9,4 @@ model: SKY01-TS1-101
 description: Smart light switch - 1 gang
 source: zhc devices/feibit.ts
 match: [{model: FB56+ZSW1GKJ2.3}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -9,4 +9,4 @@ model: CS-Z-CZ-2402
 description: Smart socket
 source: zhc devices/dnake.ts
 match: [{model: CS-Z-CZ-2402}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -10,4 +10,4 @@ description: Zigbee AC in wall switch (normal switch)
 source: zhc devices/robb.ts
 match: [{model: ROB_200-003-1}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

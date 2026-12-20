@@ -9,4 +9,4 @@ model: DNCKATSW001
 description: DNCKAT single key wired wall light switch
 source: zhc devices/custom_devices_diy.ts
 match: [{model: DNCKAT_S001}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

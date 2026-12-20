@@ -11,4 +11,4 @@ source: zhc devices/robb.ts
 match: [{model: ROB_200-050-0}]
 white_label: [{vendor: Sunricher, model: SR-ZG9023A(EU)}]
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4, 5: l5}
-x-configure: [switch]
+x-configure: ["0006/0000"]

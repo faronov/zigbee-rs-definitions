@@ -30,4 +30,4 @@ entities:
     min: -50
     max: 50
     step: 0.1
-x-configure: [battery, temperature]
+x-configure: ["0001/0021", "0402/0000"]

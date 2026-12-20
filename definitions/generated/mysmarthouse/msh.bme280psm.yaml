@@ -9,4 +9,4 @@ model: msh.bme280psm
 description: MSH outdoor thermometer with BME280
 source: zhc devices/msh.ts
 match: [{model: msh.bme280psm}]
-x-configure: [battery, humidity, pressure, temperature]
+x-configure: ["0001/0021", "0402/0000", "0403/0000", "0405/0000"]

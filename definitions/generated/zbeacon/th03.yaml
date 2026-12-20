@@ -9,4 +9,4 @@ model: TH03
 description: Temperature and humidity sensor
 source: zhc devices/zbeacon.ts
 match: [{model: TH03}]
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

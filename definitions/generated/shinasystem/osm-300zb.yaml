@@ -14,4 +14,4 @@ device:
   ota: true
 generic:
   patch: {battery_voltage: {enabled: true}, battery: {report: "off"}}
-x-configure: [battery_voltage, occupancy]
+x-configure: ["0001/0020", "0406/0000"]

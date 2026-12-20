@@ -10,4 +10,4 @@ description: US plug smart socket
 source: zhc devices/bouffalo_lab.ts
 match: [{model: Bouffalolab}]
 device: {power: mains}
-x-configure: [switch]
+x-configure: ["0006/0000"]

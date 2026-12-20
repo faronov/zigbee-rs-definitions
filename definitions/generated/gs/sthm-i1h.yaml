@@ -13,4 +13,4 @@ device:
   battery: {voltage_to_percent: [2500, 3000]}
 generic:
   patch: {battery_voltage: {enabled: true}}
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

@@ -23,4 +23,4 @@ entities:
     category: config
     zcl: {cluster: 0x0406, attr: 0xE003, type: u8, mfr: 0x105E}
     map: {50: Low, 75: Medium, 100: High}
-x-configure: [illuminance, occupancy, switch]
+x-configure: ["0006/0000", "0400/0000", "0406/0000"]

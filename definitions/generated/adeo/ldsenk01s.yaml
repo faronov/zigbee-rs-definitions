@@ -9,4 +9,4 @@ model: LDSENK01S
 description: "10A EU smart plug"
 source: zhc devices/adeo.ts
 match: [{model: LDSENK01S}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

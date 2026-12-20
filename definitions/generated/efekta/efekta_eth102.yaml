@@ -15,4 +15,4 @@ generic:
     battery: {report: [0, 21600, 0]}
     temperature: {report: [0, 21600, 0]}
     humidity: {report: [0, 21600, 0]}
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

@@ -10,4 +10,4 @@ description: Zigbee on/off controller
 source: zhc devices/ksentry.ts
 match: [{model: Lamp_01}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

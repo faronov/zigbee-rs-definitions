@@ -10,4 +10,4 @@ description: "Ulti 240V 9.1 A 2 gangs relay switch impress switch module, amber 
 source: zhc devices/schneider_electric.ts
 match: [{model: U202SRY2KWZB}]
 endpoints: {10: l1, 11: l2}
-x-configure: [switch]
+x-configure: ["0006/0000"]

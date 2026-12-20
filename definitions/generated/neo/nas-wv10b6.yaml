@@ -22,4 +22,4 @@ entities:
     zcl: {cluster: 0xFE01, attr: 0x0003, type: enum8, mfr: 0x137F}
     value_on: 1
     value_off: 0
-x-configure: [battery, switch, temperature]
+x-configure: ["0001/0021", "0006/0000", "0402/0000"]

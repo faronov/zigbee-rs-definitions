@@ -10,4 +10,4 @@ description: Zigbee on/off wall switch
 source: zhc devices/gledopto.ts
 match: [{model: GL-W-001Z}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

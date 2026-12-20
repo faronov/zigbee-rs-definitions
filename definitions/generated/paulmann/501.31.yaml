@@ -9,4 +9,4 @@ model: "501.31"
 description: Smart plug for Euro- and Schuko-sockets
 source: zhc devices/paulmann.ts
 match: [{model: "50131"}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

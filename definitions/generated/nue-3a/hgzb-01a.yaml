@@ -10,4 +10,4 @@ description: Smart in-wall switch
 source: zhc devices/nue_3a.ts
 match:
   - model: {any: [FNB56-ZSW23HG1.1, LXN56-LC27LX1.1, LXN56-LC27LX1.3]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

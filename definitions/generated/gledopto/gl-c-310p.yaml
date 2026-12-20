@@ -9,4 +9,4 @@ model: GL-C-310P
 description: Zigbee relay switch
 source: zhc devices/gledopto.ts
 match: [{model: GL-C-310P}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

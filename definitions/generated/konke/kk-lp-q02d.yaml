@@ -10,4 +10,4 @@ description: Light years switch 2 gangs
 source: zhc devices/konke.ts
 match: [{model: "3AFE292000068622"}]
 endpoints: {1: l1, 2: l2}
-x-configure: [switch]
+x-configure: ["0006/0000"]

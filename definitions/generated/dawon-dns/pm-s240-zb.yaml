@@ -11,4 +11,4 @@ source: zhc devices/dawon_dns.ts
 match: [{model: PM-S240-ZB}]
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: top, 2: bottom}
-x-configure: [switch]
+x-configure: ["0006/0000"]

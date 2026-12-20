@@ -10,4 +10,4 @@ description: Siren
 source: zhc devices/gs.ts
 match: [{model: SRHMP-I1}]
 ignore: [{cluster: 0x0000}]
-x-configure: [battery]
+x-configure: ["0001/0021"]

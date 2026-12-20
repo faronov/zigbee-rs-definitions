@@ -9,4 +9,4 @@ model: "SWITCH EDP RE:DY"
 description: "re:dy switch"
 source: zhc devices/edp.ts
 match: [{model: ZB-RelayControl-1.0.0}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

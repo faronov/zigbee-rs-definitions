@@ -58,4 +58,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0001, attr: 0x0216, type: bool}
-x-configure: [battery, temperature]
+x-configure: ["0001/0021", "0402/0000"]

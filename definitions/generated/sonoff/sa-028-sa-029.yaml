@@ -12,4 +12,4 @@ match:
   - model: {any: [SA-029-1, SA-028-1]}
 white_label: [{vendor: Woolley, model: SA-029-1}]
 device: {power: mains}
-x-configure: [switch]
+x-configure: ["0006/0000"]

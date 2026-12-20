@@ -15,4 +15,4 @@ entities:
     platform: sensor
     state_class: measurement
     zcl: {cluster: 0x042E, attr: 0x0100, type: u32, mfr: 0x1407}
-x-configure: [co2, humidity, temperature]
+x-configure: ["0402/0000", "0405/0000", "040d/0000"]

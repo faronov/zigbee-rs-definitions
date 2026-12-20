@@ -9,4 +9,4 @@ model: ZG302-BOX-RELAY
 description: Zigbee AC in wall switch
 source: zhc devices/envilar.ts
 match: [{model: ZG302-BOX-RELAY}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

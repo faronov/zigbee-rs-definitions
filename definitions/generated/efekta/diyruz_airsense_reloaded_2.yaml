@@ -133,4 +133,4 @@ entities:
     min: -100
     max: 100
     step: 1
-x-configure: [co2, humidity, temperature]
+x-configure: ["0402/0000", "0405/0000", "040d/0000"]

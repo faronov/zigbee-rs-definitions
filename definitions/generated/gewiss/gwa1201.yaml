@@ -21,4 +21,4 @@ entities:
     min: 0
     max: 100
     step: 1
-x-configure: [switch]
+x-configure: ["0006/0000"]

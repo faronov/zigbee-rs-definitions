@@ -30,4 +30,4 @@ entities:
     ep: 1
     zcl: {cluster: 0x0006, attr: 0x900F, type: u8}
     map: {0: disable, 1: enable}
-x-configure: [switch]
+x-configure: ["0006/0000"]

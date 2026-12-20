@@ -9,4 +9,4 @@ model: HS-SEOC00ZB-VNM
 description: Occupancy sensor
 source: zhc devices/vsmart.ts
 match: [{model: HS-SEOC00ZB-VNM}]
-x-configure: [battery, occupancy]
+x-configure: ["0001/0021", "0406/0000"]

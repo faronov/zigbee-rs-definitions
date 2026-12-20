@@ -10,4 +10,4 @@ description: Solar LED house number light
 source: zhc devices/paulmann.ts
 match: [{model: "371050043"}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

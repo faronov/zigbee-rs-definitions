@@ -10,4 +10,4 @@ description: DiY 4 Relays + 4 switches + 1 buzzer
 source: zhc devices/diyruz.ts
 match: [{model: DIYRuZ_R4_5}]
 endpoints: {1: bottom_left, 2: bottom_right, 3: top_left, 4: top_right, 5: center}
-x-configure: [switch]
+x-configure: ["0006/0000"]

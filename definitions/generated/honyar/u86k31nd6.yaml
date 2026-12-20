@@ -10,4 +10,4 @@ description: "3 gang switch "
 source: zhc devices/honyar.ts
 match: [{model: "00500c35"}]
 endpoints: {1: left, 2: center, 3: right}
-x-configure: [switch]
+x-configure: ["0006/0000"]

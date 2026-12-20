@@ -10,4 +10,4 @@ description: "2 gang touch switch"
 source: zhc devices/lellki.ts
 match: [{model: JZ-ZB-002}]
 endpoints: {1: l1, 2: l2}
-x-configure: [switch]
+x-configure: ["0006/0000"]

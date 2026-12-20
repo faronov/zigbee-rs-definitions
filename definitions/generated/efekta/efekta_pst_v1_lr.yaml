@@ -103,4 +103,4 @@ entities:
     device_class: enum
     zcl: {cluster: 0x0403, attr: 0x0020, type: bool}
     map: {0: "FALSE", 1: "TRUE"}
-x-configure: [battery, temperature]
+x-configure: ["0001/0021", "0402/0000"]

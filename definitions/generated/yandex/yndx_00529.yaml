@@ -12,4 +12,4 @@ match: [{model: YNDX-00529}]
 device: {ota: true}
 generic:
   patch: {battery_voltage: {enabled: true}}
-x-configure: [battery, humidity, pressure, temperature]
+x-configure: ["0001/0021", "0402/0000", "0403/0000", "0405/0000"]

@@ -9,4 +9,4 @@ model: ML-ST-R200
 description: Stitchy switchable wall module
 source: zhc devices/m_elec.ts
 match: [{model: ML-ST-R200}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

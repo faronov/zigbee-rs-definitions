@@ -9,4 +9,4 @@ model: BLU Inkbird - IAM-T1
 description: BLU Inkbird IAM-T1
 source: zhc devices/shelly.ts
 match: [{model: BLU Inkbird - IAM-T1, manufacturer: Shelly}]
-x-configure: [battery, co2, humidity, pressure, temperature]
+x-configure: ["0001/0021", "0402/0000", "0403/0000", "0405/0000", "040d/0000"]

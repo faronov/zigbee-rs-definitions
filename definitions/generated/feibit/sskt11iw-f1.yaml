@@ -10,4 +10,4 @@ description: Power plug
 source: zhc devices/feibit.ts
 match: [{model: FEB61-SKT1IFB1.2}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

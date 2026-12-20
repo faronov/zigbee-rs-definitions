@@ -9,4 +9,4 @@ model: "50043"
 description: SmartHome Zigbee Cephei Switch Controller
 source: zhc devices/paulmann.ts
 match: [{model: Switch Controller}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

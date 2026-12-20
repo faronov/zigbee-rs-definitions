@@ -10,4 +10,4 @@ description: Zigbee humidity and temperature Sensor
 source: zhc devices/namron.ts
 match: [{model: "4512765"}]
 device: {ota: true}
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

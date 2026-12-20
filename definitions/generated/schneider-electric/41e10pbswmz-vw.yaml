@@ -3,7 +3,7 @@
 # Source: src/devices/schneider_electric.ts:1116
 zdef: 1
 id: schneider-electric/41e10pbswmz-vw
-revision: 2
+revision: 1
 vendor: Schneider Electric
 model: "41E10PBSWMZ-VW"
 description: Wiser 40/300-Series module switch 10AX with ControlLink
@@ -24,4 +24,3 @@ entities:
       2: reverse_with_load
       3: always_off
       4: flash_on_click
-x-configure: [switch]

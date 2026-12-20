@@ -11,4 +11,4 @@ source: zhc devices/shinasystem.ts
 match: [{model: SQM300Z3}]
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: top, 2: center, 3: bottom}
-x-configure: [switch]
+x-configure: ["0006/0000"]

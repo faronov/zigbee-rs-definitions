@@ -9,4 +9,4 @@ model: "5120.1210"
 description: "Zigbee 3.0 switch mini 1x230V without neutral, 200W/400W"
 source: zhc devices/iluminize.ts
 match: [{model: "5120.1210"}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

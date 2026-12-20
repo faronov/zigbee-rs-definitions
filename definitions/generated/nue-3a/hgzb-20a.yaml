@@ -9,4 +9,4 @@ model: HGZB-20A
 description: Power plug
 source: zhc devices/nue_3a.ts
 match: [{model: FNB56-SKT1JXN1.0}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

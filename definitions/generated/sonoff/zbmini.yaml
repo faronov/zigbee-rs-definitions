@@ -11,4 +11,4 @@ source: zhc devices/sonoff.ts
 match: [{model: "01MINIZB"}]
 device: {power: mains}
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

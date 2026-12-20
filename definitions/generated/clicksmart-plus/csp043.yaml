@@ -10,4 +10,4 @@ description: "1 gang switch module with neutral wire"
 source: zhc devices/tuya.ts
 match: [{model: TS0003, manufacturer: _TYZB01_u9kkqh5o}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

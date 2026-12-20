@@ -9,4 +9,4 @@ model: POTLK-WH02
 description: Outlink smart remote outlet
 source: zhc devices/ge.ts
 match: [{model: ZHA Smart Plug}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -10,4 +10,4 @@ description: Boiler control relay module used in Enel Homix system
 source: zhc devices/sercomm.ts
 match: [{model: SE-RZ11}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

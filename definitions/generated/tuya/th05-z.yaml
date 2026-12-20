@@ -91,4 +91,4 @@ entities:
     zcl: {cluster: 0x0204, attr: 0x0107, type: u8}
     min: 3
     max: 255
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

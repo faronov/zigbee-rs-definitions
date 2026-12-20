@@ -9,4 +9,4 @@ model: ED2004-012
 description: Panda 1 - wall switch
 source: zhc devices/databyte.ts
 match: [{model: DTB-ED2004-012}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

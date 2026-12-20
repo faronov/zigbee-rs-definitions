@@ -9,4 +9,4 @@ model: SP-PS1-02
 description: Smart wall switch - 1 gang
 source: zhc devices/spotmau.ts
 match: [{model: "1719SP-PS1-02"}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

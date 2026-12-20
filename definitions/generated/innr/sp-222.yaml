@@ -10,4 +10,4 @@ description: Smart plug
 source: zhc devices/innr.ts
 match: [{model: SP 222}]
 device: {ota: true}
-x-configure: [switch]
+x-configure: ["0006/0000"]

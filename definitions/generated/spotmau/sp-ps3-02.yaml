@@ -10,4 +10,4 @@ description: Smart wall switch - 3 gang
 source: zhc devices/spotmau.ts
 match: [{model: "1719SP-PS3-02"}]
 endpoints: {16: left, 17: center, 18: right}
-x-configure: [switch]
+x-configure: ["0006/0000"]

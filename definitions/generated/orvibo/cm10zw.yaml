@@ -10,4 +10,4 @@ description: Multi-functional 3 gang relay
 source: zhc devices/orvibo.ts
 match: [{model: "396483ce8b3f4e0d8e9d79079a35a420"}]
 endpoints: {1: l1, 2: l2, 3: l3}
-x-configure: [switch]
+x-configure: ["0006/0000"]

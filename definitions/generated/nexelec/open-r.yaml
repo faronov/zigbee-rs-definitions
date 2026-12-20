@@ -9,4 +9,4 @@ model: "Open'R"
 description: "Open'R CO2, Temperature and Humidity sensor"
 source: zhc devices/nexelec.ts
 match: [{model: Air Quality Sensor Nexelec}]
-x-configure: [battery, co2, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000", "040d/0000"]

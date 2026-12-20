@@ -11,4 +11,4 @@ source: zhc devices/nue_3a.ts
 match: [{model: LXN59-2S7LX1.0}]
 white_label: [{vendor: Zemismart, model: ZW-EU-02}]
 endpoints: {1: left, 2: right}
-x-configure: [switch]
+x-configure: ["0006/0000"]

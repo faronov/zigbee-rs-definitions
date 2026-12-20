@@ -115,4 +115,4 @@ entities:
     zcl: {cluster: 0x000C, attr: 0x0222, type: u16}
     min: 0
     max: 500
-x-configure: [co2, humidity, temperature]
+x-configure: ["0402/0000", "0405/0000", "040d/0000"]

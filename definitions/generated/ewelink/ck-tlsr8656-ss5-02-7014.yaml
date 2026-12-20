@@ -9,4 +9,4 @@ model: CK-TLSR8656-SS5-02(7014)
 description: Temperature & humidity sensor
 source: zhc devices/ewelink.ts
 match: [{model: CK-TLSR8656-SS5-02(7014)}]
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

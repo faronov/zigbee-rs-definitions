@@ -10,4 +10,4 @@ description: Smart plug
 source: zhc devices/sengled.ts
 match: [{model: E1C-NB6}]
 device: {ota: true}
-x-configure: [switch]
+x-configure: ["0006/0000"]

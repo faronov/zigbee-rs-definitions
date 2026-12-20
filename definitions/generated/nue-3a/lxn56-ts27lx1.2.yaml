@@ -10,4 +10,4 @@ description: Smart double GPO
 source: zhc devices/nue_3a.ts
 match: [{model: LXN56-TS27LX1.2}]
 endpoints: {1: left, 2: right}
-x-configure: [switch]
+x-configure: ["0006/0000"]

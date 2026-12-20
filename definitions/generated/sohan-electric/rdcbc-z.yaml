@@ -9,4 +9,4 @@ model: RDCBC/Z
 description: DIN circuit breaker (1 pole / 2 poles)
 source: zhc devices/sohan_electric.ts
 match: [{model: TS0001, manufacturer: _TZ3000_bezfthwc}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

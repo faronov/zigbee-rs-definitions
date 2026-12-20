@@ -12,4 +12,4 @@ match: [{model: PUCK/SWITCH/1}]
 white_label: [{vendor: ELKO, model: EKO07144}]
 device: {ota: true}
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

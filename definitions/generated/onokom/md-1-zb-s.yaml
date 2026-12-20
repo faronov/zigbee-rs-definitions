@@ -3,7 +3,7 @@
 # Source: src/devices/onokom.ts:55
 zdef: 1
 id: onokom/md-1-zb-s
-revision: 2
+revision: 1
 vendor: ONOKOM
 model: MD-1-ZB-S
 description: Adapter for household MDV systems
@@ -154,4 +154,3 @@ entities:
     min: 0
     max: 100
     step: 1
-x-configure: [switch]

@@ -14,4 +14,4 @@ match:
 white_label:
   - {vendor: Hej, model: BDS03G2, manufacturer: [_TZ3000_tas0zemd]}
 endpoints: {1: l1, 2: l2}
-x-configure: [switch]
+x-configure: ["0006/0000"]

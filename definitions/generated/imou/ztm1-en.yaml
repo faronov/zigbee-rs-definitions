@@ -10,4 +10,4 @@ description: Temperature and humidity sensor
 source: zhc devices/imou.ts
 match:
   - model: {any: [ZTM1-EN, ZTM2-EN]}
-x-configure: [battery, humidity, temperature]
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

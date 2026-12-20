@@ -10,4 +10,4 @@ description: Control outlet
 source: zhc devices/linkind.ts
 match:
   - model: {any: [ZBT-OnOffPlug-D0011, ZBT-OnOffPlug-D0001]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -9,4 +9,4 @@ model: HGZB-20-DE
 description: Power plug
 source: zhc devices/smart_home_pty.ts
 match: [{model: FNB56-SKT1EHG1.2}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

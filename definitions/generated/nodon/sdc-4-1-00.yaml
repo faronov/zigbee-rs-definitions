@@ -15,4 +15,4 @@ entities:
     platform: binary_sensor
     zcl: {cluster: 0x000F, attr: 0x0055, type: bool}
     report: [0, 3600, 1]
-x-configure: [battery]
+x-configure: ["0001/0020", "0001/0021"]

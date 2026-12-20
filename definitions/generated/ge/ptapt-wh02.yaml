@@ -9,4 +9,4 @@ model: PTAPT-WH02
 description: Quirky smart switch
 source: zhc devices/ge.ts
 match: [{model: Smart Switch}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

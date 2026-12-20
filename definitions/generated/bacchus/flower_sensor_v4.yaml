@@ -3,7 +3,7 @@
 # Source: src/devices/bacchus.ts:774
 zdef: 1
 id: bacchus/flower_sensor_v4
-revision: 2
+revision: 1
 vendor: Bacchus
 model: Flower_Sensor_v4
 description: Flower soil moisture sensor
@@ -44,4 +44,3 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0408, attr: 0x0206, type: bool}
-x-configure: [battery, illuminance, soil_moisture, temperature]

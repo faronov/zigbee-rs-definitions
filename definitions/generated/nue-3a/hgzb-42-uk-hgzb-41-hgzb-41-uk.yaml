@@ -9,4 +9,4 @@ model: HGZB-42-UK / HGZB-41 / HGZB-41-UK
 description: Smart switch 1 or 2 gang
 source: zhc devices/nue_3a.ts
 match: [{model: FNB56-ZSW01LX2.0}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -11,4 +11,4 @@ source: zhc devices/feibit.ts
 match:
   - model: {any: [FB56+SKT14AL2.1, FTB56+SKT1BCW1.0]}
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

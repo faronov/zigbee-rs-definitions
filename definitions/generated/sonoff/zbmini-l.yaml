@@ -3,11 +3,10 @@
 # Source: src/devices/sonoff.ts:9776
 zdef: 1
 id: sonoff/zbmini-l
-revision: 2
+revision: 1
 vendor: SONOFF
 model: ZBMINI-L
 description: Zigbee smart switch (no neutral)
 source: zhc devices/sonoff.ts
 match: [{model: ZBMINI-L}]
 device: {ota: true}
-x-configure: [switch]

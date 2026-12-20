@@ -3,7 +3,7 @@
 # Source: src/devices/heiman.ts:2611
 zdef: 1
 id: heiman/hs2wl
-revision: 2
+revision: 1
 vendor: Heiman
 model: HS2WL
 description: Water leakage sensor
@@ -21,4 +21,3 @@ entities:
     category: diagnostic
     zcl: {cluster: 0x0001, attr: 0x003E, type: map32}
     from: (x & 0xF03C0F) != 0
-x-configure: [battery, temperature]

@@ -20,4 +20,4 @@ entities:
     device_class: safety
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 1)"
-x-configure: [battery, humidity, illuminance, occupancy, temperature]
+x-configure: ["0001/0021", "0400/0000", "0402/0000", "0405/0000", "0406/0000"]

@@ -48,4 +48,4 @@ entities:
     zcl: {cluster: 0x0010, attr: 0x0055, type: bool}
     map: {1: RESET}
     access: w
-x-configure: [pressure, temperature]
+x-configure: ["0402/0000", "0403/0000"]

@@ -15,4 +15,4 @@ match:
     endpoints: {1: {}, 2: {}, 242: {}, 3: {}, 4: {}, 5: {}}
     x-priority: 1
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4, 5: l5}
-x-configure: [switch]
+x-configure: ["0006/0000"]

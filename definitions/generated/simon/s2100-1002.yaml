@@ -3,7 +3,7 @@
 # Source: src/devices/simon.ts:62
 zdef: 1
 id: simon/s2100-1002
-revision: 2
+revision: 1
 vendor: SIMON
 model: S2100-1002
 description: i7 2-gang smart switch (pairing)
@@ -13,4 +13,3 @@ generic:
   exclude: [power_on_behavior]
   patch: {switch: {report: "off"}}
 endpoints: {1: left, 2: right}
-x-configure: []

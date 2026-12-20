@@ -10,4 +10,4 @@ description: Zigbee switch 400W
 source: zhc devices/nordtronic.ts
 match:
   - model: {any: [BoxRelay2 98423051, "98423051", BoxRelayZ 98423051]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -25,4 +25,4 @@ entities:
     zcl: {cluster: 0x0403, attr: 0x0000, type: i16}
     div: 10
     report: [0, 21600, 0]
-x-configure: [battery, humidity, illuminance, temperature]
+x-configure: ["0001/0021", "0400/0000", "0402/0000", "0405/0000"]

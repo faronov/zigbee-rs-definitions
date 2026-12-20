@@ -11,4 +11,4 @@ source: zhc devices/dqsmart.ts
 match: [{model: dqhome.re4}]
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4}
-x-configure: [switch]
+x-configure: ["0006/0000"]

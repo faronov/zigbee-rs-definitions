@@ -9,4 +9,4 @@ model: CSAC451-WTC-E
 description: Dry contact relay switch module in 6-24v AC
 source: zhc devices/casaia.ts
 match: [{model: CSAC451-WTC-E}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

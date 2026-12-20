@@ -9,4 +9,4 @@ model: ZCC-3500
 description: Zigbee socket switch
 source: zhc devices/klikaanklikuit.ts
 match: [{model: Socket Switch}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

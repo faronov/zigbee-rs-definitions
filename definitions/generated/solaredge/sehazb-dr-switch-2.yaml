@@ -9,4 +9,4 @@ model: SEHAZB-DR-SWITCH-2
 description: Smart energy switch
 source: zhc devices/solaredge.ts
 match: [{model: SE-SW}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

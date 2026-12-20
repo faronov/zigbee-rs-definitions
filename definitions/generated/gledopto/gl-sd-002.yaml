@@ -10,4 +10,4 @@ description: Zigbee 3.0 smart home switch
 source: zhc devices/gledopto.ts
 match: [{model: GL-SD-002}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

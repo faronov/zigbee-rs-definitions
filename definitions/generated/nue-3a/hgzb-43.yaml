@@ -11,4 +11,4 @@ source: zhc devices/nue_3a.ts
 match:
   - model: {any: [FNB56-ZSW03LX2.0, LXN-3S27LX1.0]}
 endpoints: {1: top, 2: center, 3: bottom}
-x-configure: [switch]
+x-configure: ["0006/0000"]

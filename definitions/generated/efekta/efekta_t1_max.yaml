@@ -81,4 +81,4 @@ entities:
     zcl: {cluster: 0x0402, attr: 0x0222, type: i16}
     min: -40
     max: 90
-x-configure: [battery, temperature]
+x-configure: ["0001/0021", "0402/0000"]

@@ -10,4 +10,4 @@ description: "3 gang switch"
 source: zhc devices/lellki.ts
 match: [{model: JZ-ZB-003}]
 endpoints: {1: l1, 2: l2, 3: l3}
-x-configure: [switch]
+x-configure: ["0006/0000"]

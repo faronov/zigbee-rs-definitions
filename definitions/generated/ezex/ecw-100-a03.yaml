@@ -10,4 +10,4 @@ description: Zigbee switch 3 gang
 source: zhc devices/ezex.ts
 match: [{model: E220-KR3N0Z0-HA}]
 endpoints: {1: top, 2: center, 3: bottom}
-x-configure: [switch]
+x-configure: ["0006/0000"]

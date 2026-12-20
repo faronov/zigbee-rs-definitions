@@ -16,4 +16,4 @@ entities:
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
     reset_after: "90"
-x-configure: [battery]
+x-configure: ["0001/0021"]

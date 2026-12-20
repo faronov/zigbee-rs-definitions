@@ -11,4 +11,4 @@ source: zhc devices/ikea.ts
 match:
   - model: {any: ["GRILLPLATS Plug\u0000", GRILLPLATS Plug]}
 white_label: [{vendor: IKEA, model: E2435}, {vendor: IKEA, model: E2491}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

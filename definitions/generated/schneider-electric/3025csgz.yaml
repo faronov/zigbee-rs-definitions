@@ -11,4 +11,4 @@ source: zhc devices/schneider_electric.ts
 match: [{model: CH/Socket/2}]
 device: {ota: true}
 endpoints: {1: l1, 2: l2}
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -10,4 +10,4 @@ description: SiHAS IOT smart switch 1 gang
 source: zhc devices/shinasystem.ts
 match: [{model: SBM300Z1}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

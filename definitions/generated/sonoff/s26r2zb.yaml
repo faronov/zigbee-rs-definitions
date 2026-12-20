@@ -10,4 +10,4 @@ description: Zigbee smart plug
 source: zhc devices/sonoff.ts
 match: [{model: S26R2ZB}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

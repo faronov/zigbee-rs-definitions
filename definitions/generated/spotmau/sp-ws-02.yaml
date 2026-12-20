@@ -9,4 +9,4 @@ model: SP-WS-02
 description: Smart wall switch - Socket
 source: zhc devices/spotmau.ts
 match: [{model: "1719SP-WS-02"}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

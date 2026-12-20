@@ -11,4 +11,4 @@ source: zhc devices/feibit.ts
 match:
   - model: {any: [FB56+ZSW1HKJ2.2, FB56+ZSW1HKJ1.1]}
 endpoints: {16: left, 17: right}
-x-configure: [switch]
+x-configure: ["0006/0000"]

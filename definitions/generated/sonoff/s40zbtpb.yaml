@@ -11,4 +11,4 @@ source: zhc devices/sonoff.ts
 match: [{model: S40LITE}]
 device: {ota: true}
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

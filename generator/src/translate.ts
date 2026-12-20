@@ -582,11 +582,8 @@ export async function translate(zhc: Zhc, file: string, d: any): Promise<{doc: a
     const isPartial = ctx.untranslated.length > 0 || ctx.dropped.length > 0;
     if (isPartial) doc['x-partial'] = true;
     // A partial translation keeps the whole generic layer's configure.
-    const xc = isPartial || ctx.generic.disable ? undefined : configureKeys(zhc, d);
-    // The hub configures only what x-configure lists: a generic entity the
-    // definition gives a reporting configuration is listed too.
-    for (const [k, p] of Object.entries(ctx.generic.patch)) if (xc && (p as any)?.report !== undefined && (p as any).report !== 'off' && !xc.includes(k)) xc.push(k);
-    if (xc) doc['x-configure'] = xc.sort();
+    const xc = isPartial || ctx.generic.disable ? undefined : configureKeys(zhc, d, ctx.generic.patch);
+    if (xc) doc['x-configure'] = xc;
 
     const tier = isPartial ? 'P' : ctx.flags.has('template') ? 'C' : ctx.flags.has('tuya') || ctx.dpMode ? 'B' : 'A';
     const rec: Record_ = {
@@ -598,61 +595,83 @@ export async function translate(zhc: Zhc, file: string, d: any): Promise<{doc: a
 }
 
 // zhc configures what a definition's extends (and its `configure`) ask for,
-// nothing else. The generic entities whose reporting and binds those extends
-// ask for, by the extend's zhc defaults; extends that configure no generic
-// entity map to []. A definition with an extend outside this table, its own
-// fromZigbee converters, or none, gets no `x-configure` (the hub then
-// configures its whole generic layer, as before).
-const GENERIC_SENSOR_KEYS: Record<string, {key: string; cluster: string; attribute: string; scale?: number; reporting: boolean}> = {
-    'm.temperature': {key: 'temperature', cluster: 'msTemperatureMeasurement', attribute: 'measuredValue', scale: 100, reporting: true},
-    'm.humidity': {key: 'humidity', cluster: 'msRelativeHumidity', attribute: 'measuredValue', scale: 100, reporting: true},
-    'm.pressure': {key: 'pressure', cluster: 'msPressureMeasurement', attribute: 'measuredValue', reporting: true},
-    'm.illuminance': {key: 'illuminance', cluster: 'msIlluminanceMeasurement', attribute: 'measuredValue', reporting: true},
-    'm.co2': {key: 'co2', cluster: 'msCO2', attribute: 'measuredValue', reporting: true},
-    'm.pm25': {key: 'pm25', cluster: 'pm25Measurement', attribute: 'measuredValue', reporting: true},
-    'm.soilMoisture': {key: 'soil_moisture', cluster: 'msSoilMoisture', attribute: 'measuredValue', scale: 100, reporting: true},
+// nothing else. `x-configure` lists the ZCL attributes (`cluster/attribute`,
+// hex) whose reporting (and the cluster's bind) the extends ask for, by the
+// extend's zhc reporting flags and defaults; extends that configure none map
+// to []. The hub then configures its generic entities for those attributes
+// only, whatever it names or classifies them (`switch` or `light`). Given
+// only when that is all zhc does: a definition with its own `configure`
+// (whose binds and reporting the generic layer stands for), an extend
+// outside this table, its own fromZigbee converters, or no extends, gets no
+// `x-configure` (the hub then configures its whole generic layer).
+const GENERIC_SENSORS: Record<string, {key: string; cluster: string; attribute: string; scale?: number; reporting: boolean; zcl: string}> = {
+    'm.temperature': {key: 'temperature', cluster: 'msTemperatureMeasurement', attribute: 'measuredValue', scale: 100, reporting: true, zcl: '0402/0000'},
+    'm.humidity': {key: 'humidity', cluster: 'msRelativeHumidity', attribute: 'measuredValue', scale: 100, reporting: true, zcl: '0405/0000'},
+    'm.pressure': {key: 'pressure', cluster: 'msPressureMeasurement', attribute: 'measuredValue', reporting: true, zcl: '0403/0000'},
+    'm.illuminance': {key: 'illuminance', cluster: 'msIlluminanceMeasurement', attribute: 'measuredValue', reporting: true, zcl: '0400/0000'},
+    'm.co2': {key: 'co2', cluster: 'msCO2', attribute: 'measuredValue', reporting: true, zcl: '040d/0000'},
+    'm.pm25': {key: 'pm25', cluster: 'pm25Measurement', attribute: 'measuredValue', reporting: true, zcl: '042a/0000'},
+    'm.soilMoisture': {key: 'soil_moisture', cluster: 'msSoilMoisture', attribute: 'measuredValue', scale: 100, reporting: true, zcl: '0408/0000'},
     // zhc: "Attribute does not support reporting according to the spec".
-    'm.deviceTemperature': {key: 'device_temperature', cluster: 'genDeviceTempCfg', attribute: 'currentTemperature', reporting: false},
+    'm.deviceTemperature': {key: 'device_temperature', cluster: 'genDeviceTempCfg', attribute: 'currentTemperature', reporting: false, zcl: '0002/0000'},
+};
+/** The attributes of the generic entities a `generic.patch` may give a `report`. */
+const PATCHABLE: Record<string, string> = {
+    ...Object.fromEntries(Object.values(GENERIC_SENSORS).map((g) => [g.key, g.zcl])),
+    battery: '0001/0021',
+    battery_voltage: '0001/0020',
+    occupancy: '0406/0000',
 };
 const CONFIGURES_NO_GENERIC = new Set(['m.numeric', 'm.enumLookup', 'm.binary', 'm.text', 'm.deviceAddCustomCluster', 'm.deviceEndpoints',
     'm.identify', 'm.linkQuality', 'm.iasZoneAlarm', 'm.iasWarning', 'm.quirkCheckinInterval', 'm.forcePowerSource', 'm.forceDeviceType',
     'm.bindCluster', 'm.pollControl', 'm.ignoreClusterReport', 'm.customLocalTemperatureCalibrationRange']);
 
+/** The attributes an extend's configure reports, or undefined (not known). */
 function extendConfigures(fn: string, a: any): string[] | undefined {
     if (CONFIGURES_NO_GENERIC.has(fn)) return [];
-    const g = GENERIC_SENSOR_KEYS[fn];
+    const g = GENERIC_SENSORS[fn];
     if (g) {
         const custom = (a.cluster && a.cluster !== g.cluster) || (a.attribute && a.attribute !== g.attribute)
             || (a.scale !== undefined && a.scale !== g.scale) || (a.name && a.name !== g.key);
         if (custom) return []; // an m.numeric entity of the definition
         const reporting = a.reporting === undefined ? g.reporting : !!a.reporting;
-        return reporting ? [g.key] : [];
+        return reporting ? [g.zcl] : [];
     }
     if (fn === 'm.battery') {
-        const keys: string[] = [];
-        if (a.percentage !== false && a.percentageReporting !== false && a.percentageReportingConfig !== false) keys.push('battery');
-        if (a.voltage && a.voltageReporting && a.voltageReportingConfig !== false) keys.push('battery_voltage');
-        return keys;
+        // By the reporting flags, whatever the entities exposed.
+        const zcl: string[] = [];
+        if (a.percentageReporting !== false && a.percentageReportingConfig !== false) zcl.push('0001/0021');
+        if (a.voltageReporting && a.voltageReportingConfig !== false) zcl.push('0001/0020');
+        if (a.lowStatusReportingConfig) zcl.push('0001/003e');
+        return zcl;
     }
-    if (fn === 'm.onOff') return a.configureReporting === false ? [] : ['switch'];
-    if (fn === 'm.occupancy') return a.reporting === false ? [] : ['occupancy'];
+    if (fn === 'm.onOff') return a.configureReporting === false ? [] : ['0006/0000'];
+    if (fn === 'm.occupancy') return a.reporting === false ? [] : ['0406/0000'];
     return undefined;
 }
 
 /** The definition's `x-configure`, or undefined (see above). */
-export function configureKeys(zhc: Zhc, d: any): string[] | undefined {
+export function configureKeys(zhc: Zhc, d: any, patch: Record<string, any> = {}): string[] | undefined {
     const extends_: any[] = [].concat(d.extend || []).filter(Boolean);
-    if (!extends_.length || [].concat(d.fromZigbee || []).length) return undefined;
-    const keys = new Set<string>();
+    if (!extends_.length || [].concat(d.fromZigbee || []).length || d.configure) return undefined;
+    const zcl = new Set<string>();
     for (const e of extends_) {
         const chain = chainOf(zhc, e);
         const outer = chain[chain.length - 1];
         if (!outer) return undefined;
         const k = extendConfigures(outer.fn, outer.args?.[0] || {});
         if (!k) return undefined;
-        for (const x of k) keys.add(x);
+        for (const x of k) zcl.add(x);
     }
-    return [...keys].sort();
+    // The hub configures only what x-configure lists: an attribute a patch
+    // gives a reporting configuration is listed too.
+    for (const [key, p] of Object.entries(patch)) {
+        const r = (p as any)?.report;
+        if (r === undefined || r === 'off') continue;
+        if (!PATCHABLE[key]) return undefined;
+        zcl.add(PATCHABLE[key]);
+    }
+    return [...zcl].sort();
 }
 
 function dedupe(ops: any[]): any[] {

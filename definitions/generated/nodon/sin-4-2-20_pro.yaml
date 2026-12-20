@@ -24,4 +24,4 @@ entities:
     ep: 2
     zcl: {cluster: 0x0006, attr: 0x1001, type: enum8, mfr: 0x128B}
     map: {0: bistable, 1: monostable, 2: auto_detect}
-x-configure: [switch]
+x-configure: ["0006/0000"]

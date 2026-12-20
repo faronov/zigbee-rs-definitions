@@ -11,4 +11,4 @@ source: zhc devices/vrey.ts
 match:
   - model: TS0001
     manufacturer: {any: [_TYZB01_reyozfcg, _TYZB01_4vgantdz]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

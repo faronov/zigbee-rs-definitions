@@ -10,4 +10,4 @@ description: Decora smart Zigbee 3.0 certified 15A switch
 source: zhc devices/leviton.ts
 match: [{model: DG15S}]
 generic: {exclude: [power_on_behavior]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -24,4 +24,4 @@ entities:
     device_class: tamper
     category: diagnostic
     zcl: {cluster: 0xFC11, attr: 0x2000, type: u8, mfr: 0x1286}
-x-configure: [battery]
+x-configure: ["0001/0021"]

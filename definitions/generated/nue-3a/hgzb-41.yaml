@@ -10,4 +10,4 @@ description: Smart one gang wall switch
 source: zhc devices/nue_3a.ts
 match:
   - model: {any: [FB56+ZSW1GKJ2.5, LXN-1S27LX1.0, FB56+ZSW1GKJ2.7]}
-x-configure: [switch]
+x-configure: ["0006/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/sprut.ts:34
 zdef: 1
 id: sprut.device/bed.box
-revision: 2
+revision: 1
 vendor: Sprut.device
 model: Bed.box
 description: Sprut bed.box ergomotion controller
@@ -79,4 +79,3 @@ entities:
     ep: 6
     zcl: {cluster: 0x0012, attr: 0x0055, type: u16}
     map: {0: "off", 1: ten_min, 2: twenty_min, 3: thirty_min}
-x-configure: [switch]

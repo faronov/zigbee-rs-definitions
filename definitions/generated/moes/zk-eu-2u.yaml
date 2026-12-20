@@ -10,4 +10,4 @@ description: Zigbee 3.0 dual USB wireless socket plug
 source: zhc devices/moes.ts
 match: [{model: TS0112}]
 endpoints: {1: l1, 2: l2}
-x-configure: [switch]
+x-configure: ["0006/0000"]

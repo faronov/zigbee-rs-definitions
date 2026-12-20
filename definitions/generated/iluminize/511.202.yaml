@@ -9,4 +9,4 @@ model: "511.202"
 description: "Zigbee 3.0 switch mini 1x230V, 200W/400W"
 source: zhc devices/iluminize.ts
 match: [{model: "511.202"}]
-x-configure: [switch]
+x-configure: ["0006/0000"]

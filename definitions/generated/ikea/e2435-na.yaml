@@ -10,4 +10,4 @@ description: TOFSMYGGA 2-gang outdoor plug (Matter)
 source: zhc devices/ikea.ts
 match: [{model: TOFSMYGGA plug outdoor}]
 endpoints: {1: "1", 2: "2"}
-x-configure: [switch]
+x-configure: ["0006/0000"]
