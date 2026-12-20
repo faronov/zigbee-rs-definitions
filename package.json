@@ -6,7 +6,7 @@
     "node": ">=22.2"
   },
   "dependencies": {
-    "zigbee-herdsman-converters": "26.143.0"
+    "zigbee-herdsman-converters": "26.144.0"
   },
   "devDependencies": {
     "@types/node": "22.19.1",

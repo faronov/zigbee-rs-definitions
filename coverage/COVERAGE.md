@@ -1,26 +1,26 @@
 # Coverage of zigbee-herdsman-converters by herdsman-gen
 
-Generated from zigbee-herdsman-converters **26.143.0** (4774 definitions). Regenerate with
+Generated from zigbee-herdsman-converters **26.144.0** (4786 definitions). Regenerate with
 `npm run generate`; method in [`generator/README.md`](../generator/README.md).
 
 | Tier | Definitions | Share |
 |---|---:|---:|
-| A generic declarative (fully translated) | 1900 | 39.8 % |
-| B Tuya declarative (fully translated) | 430 | 9.0 % |
-| C vendor template (fully translated, needs a hub template) | 927 | 19.4 % |
-| P partial (some items untranslated; on demand only) | 1517 | 31.8 % |
-| **Fully translated (A + B + C)** | **3257** | **68.2 %** |
-| Fully translated without templates (A + B) | 2330 | 48.8 % |
+| A generic declarative (fully translated) | 1904 | 39.8 % |
+| B Tuya declarative (fully translated) | 428 | 8.9 % |
+| C vendor template (fully translated, needs a hub template) | 928 | 19.4 % |
+| P partial (some items untranslated; on demand only) | 1526 | 31.9 % |
+| **Fully translated (A + B + C)** | **3260** | **68.1 %** |
+| Fully translated without templates (A + B) | 2332 | 48.7 % |
 
 - Partial definitions whose only gap is an expose without a translated converter: 68.
-- Canonical YAML written: 4089 KiB in 4774 files.
+- Canonical YAML written: 4111 KiB in 4786 files.
 - Coordinator/adapter definitions (excluded from the popularity ranking): 13.
 
 ## Vendor templates used by tier C
 
 | Template | Definitions |
 |---|---:|
-| `hue_light` | 586 |
+| `hue_light` | 587 |
 | `tuya` | 175 |
 | `lumi` | 166 |
 
@@ -31,9 +31,9 @@ translated if only this item is implemented. Locations are zhc source lines from
 
 | # | Item | Blocks | Sole | Example locations |
 |---:|---|---:|---:|---|
-| 1 | inline fromZigbee (custom code) | 449 | 20 | `src/devices/third_reality.ts:344`, `src/devices/acova.ts:18`, `src/devices/adeo.ts:17` |
-| 2 | inline toZigbee (custom code) | 281 | 9 | `src/devices/acova.ts:36`, `src/devices/adeo.ts:57`, `src/devices/amina.ts:156` |
-| 3 | inline extend (custom code) | 271 | 21 | `src/lib/nodon.ts:49`, `src/lib/adurosmart.ts:104`, `src/devices/ariston.ts:13` |
+| 1 | inline fromZigbee (custom code) | 457 | 20 | `src/devices/third_reality.ts:344`, `src/devices/acova.ts:18`, `src/devices/adeo.ts:17` |
+| 2 | inline toZigbee (custom code) | 288 | 9 | `src/devices/acova.ts:36`, `src/devices/adeo.ts:57`, `src/devices/amina.ts:156` |
+| 3 | inline extend (custom code) | 272 | 21 | `src/lib/nodon.ts:49`, `src/lib/adurosmart.ts:104`, `src/devices/ariston.ts:13` |
 | 4 | Tuya value converter: inline Tuya value converter | 113 | 2 | `src/devices/avatto.ts:319`, `src/devices/avatto.ts:567`, `src/devices/avatto.ts:800` |
 | 5 | ledvance.ledvanceLight | 107 | 0 | `src/devices/ledvance.ts:46`, `src/devices/ledvance.ts:60`, `src/devices/ledvance.ts:67` |
 | 6 | ikea.ikeaLight | 66 | 0 | `src/devices/ikea.ts:58`, `src/devices/ikea.ts:70`, `src/devices/ikea.ts:77` |
@@ -53,29 +53,29 @@ translated if only this item is implemented. Locations are zhc source lines from
 | 20 | namron.toZigbee.namron_thermostat_child_lock | 19 | 0 | `src/lib/namron.ts:409` |
 | 21 | sunricher.extend.externalSwitchType | 19 | 0 | `src/devices/iluminize.ts:17`, `src/devices/iluminize.ts:24`, `src/devices/nordtronic.ts:51` |
 | 22 | tz.ballast_config | 19 | 0 | `src/converters/toZigbee.ts:894` |
-| 23 | tuya.modernExtend.tuyaOnOff | 17 | 0 | `src/devices/tuya.ts:5615`, `src/devices/tuya.ts:10120`, `src/devices/tuya.ts:10234` |
+| 23 | tuya.modernExtend.tuyaOnOff | 17 | 0 | `src/devices/tuya.ts:5617`, `src/devices/tuya.ts:10125`, `src/devices/tuya.ts:10239` |
 | 24 | tz.thermostat_outdoor_temperature | 16 | 0 | `src/converters/toZigbee.ts:1825` |
 | 25 | tz.thermostat_programming_operation_mode | 16 | 0 | `src/converters/toZigbee.ts:1735` |
 | 26 | fingerprint | 15 | 2 |  |
 | 27 | sunricher.extend.minimumPWM | 14 | 0 | `src/devices/icasa.ts:22`, `src/devices/iluminize.ts:17`, `src/devices/iluminize.ts:24` |
 | 28 | fz.ias_occupancy_alarm_1_with_timeout | 13 | 0 | `src/converters/fromZigbee.ts:1290` |
-| 29 | m.actionEnumLookup | 13 | 0 | `src/devices/coselig.ts:38`, `src/devices/lumi.ts:3102`, `src/devices/moes.ts:2104` |
+| 29 | m.actionEnumLookup | 13 | 0 | `src/devices/coselig.ts:38`, `src/devices/lumi.ts:3102`, `src/devices/moes.ts:2133` |
 | 30 | tz.pincode_lock | 13 | 0 | `src/converters/toZigbee.ts:441` |
-| 31 | fz.cover_position_via_brightness | 12 | 0 | `src/converters/fromZigbee.ts:1824` |
-| 32 | fz.lock_programming_event | 12 | 0 | `src/converters/fromZigbee.ts:297` |
-| 33 | ikea.ikeaBattery | 12 | 0 | `src/devices/ikea.ts:930`, `src/devices/ikea.ts:944`, `src/devices/ikea.ts:958` |
-| 34 | tz.cover_via_brightness | 12 | 0 | `src/converters/toZigbee.ts:543` |
-| 35 | tz.thermostat_temperature_setpoint_hold | 12 | 0 | `src/converters/toZigbee.ts:1773` |
-| 36 | meta.omitOptionalLevelAndColorParams | 11 | 10 |  |
-| 37 | m.skipDefaultResponse | 11 | 9 | `src/devices/ewelink.ts:159`, `src/devices/ewelink.ts:174`, `src/devices/ewelink.ts:190` |
-| 38 | fz.lock_pin_code_response | 11 | 0 | `src/converters/fromZigbee.ts:384` |
-| 39 | m.thermostat (louver/hold duration/running mode) | 11 | 0 | `src/devices/lumi.ts:6595`, `src/devices/lytko.ts:969`, `src/devices/lytko.ts:1017` |
-| 40 | adurosmart.extend.onOffReporting | 10 | 9 | `src/devices/adurosmart.ts:11`, `src/devices/adurosmart.ts:14` |
-| 41 | sonoff.withConditionalExpose | 10 | 1 | `src/devices/sonoff.ts:9796`, `src/devices/sonoff.ts:10239`, `src/devices/sonoff.ts:10256` |
+| 31 | sonoff.withConditionalExpose | 12 | 1 | `src/devices/sonoff.ts:9799`, `src/devices/sonoff.ts:10242`, `src/devices/sonoff.ts:10259` |
+| 32 | fz.cover_position_via_brightness | 12 | 0 | `src/converters/fromZigbee.ts:1824` |
+| 33 | fz.lock_programming_event | 12 | 0 | `src/converters/fromZigbee.ts:297` |
+| 34 | ikea.ikeaBattery | 12 | 0 | `src/devices/ikea.ts:930`, `src/devices/ikea.ts:944`, `src/devices/ikea.ts:958` |
+| 35 | tz.cover_via_brightness | 12 | 0 | `src/converters/toZigbee.ts:543` |
+| 36 | tz.thermostat_temperature_setpoint_hold | 12 | 0 | `src/converters/toZigbee.ts:1773` |
+| 37 | meta.omitOptionalLevelAndColorParams | 11 | 10 |  |
+| 38 | m.skipDefaultResponse | 11 | 9 | `src/devices/ewelink.ts:159`, `src/devices/ewelink.ts:174`, `src/devices/ewelink.ts:190` |
+| 39 | fz.lock_pin_code_response | 11 | 0 | `src/converters/fromZigbee.ts:384` |
+| 40 | m.thermostat (louver/hold duration/running mode) | 11 | 0 | `src/devices/lumi.ts:6606`, `src/devices/lytko.ts:969`, `src/devices/lytko.ts:1017` |
+| 41 | adurosmart.extend.onOffReporting | 10 | 9 | `src/devices/adurosmart.ts:11`, `src/devices/adurosmart.ts:14` |
 | 42 | ewelink.modernExtend.ewelinkBattery | 10 | 0 | `src/devices/ewelink.ts:409`, `src/devices/ewelink.ts:457`, `src/devices/ewelink.ts:502` |
 | 43 | fz.lighting_ballast_configuration | 10 | 0 | `src/converters/fromZigbee.ts:1854` |
 | 44 | m.enumLookup (argument … is code) | 10 | 0 | `src/devices/custom_devices_diy.ts:820`, `src/devices/custom_devices_diy.ts:932`, `src/devices/danfoss.ts:454` |
-| 45 | philips.m.onOff | 10 | 0 | `src/devices/philips.ts:3326`, `src/devices/philips.ts:3333`, `src/devices/philips.ts:3340` |
+| 45 | philips.m.onOff | 10 | 0 | `src/devices/philips.ts:3338`, `src/devices/philips.ts:3345`, `src/devices/philips.ts:3352` |
 | 46 | tz.thermostat_temperature_setpoint_hold_duration | 10 | 0 | `src/converters/toZigbee.ts:1782` |
 | 47 | fz.cover_state_via_onoff | 9 | 0 | `src/converters/fromZigbee.ts:1835` |
 | 48 | ledvance.ledvanceOnOff | 9 | 0 | `src/devices/ledvance.ts:53`, `src/devices/ledvance.ts:89`, `src/devices/ledvance.ts:97` |
@@ -126,14 +126,14 @@ translated if only this item is implemented. Locations are zhc source lines from
 
 | File | A | B | C | P | Full |
 |---|---:|---:|---:|---:|---:|
-| philips | 6 | 0 | 586 | 21 | 96.6 % |
-| tuya | 27 | 267 | 93 | 210 | 64.8 % |
+| philips | 6 | 0 | 587 | 21 | 96.6 % |
+| tuya | 27 | 265 | 93 | 212 | 64.5 % |
 | lumi | 10 | 0 | 166 | 17 | 91.2 % |
 | innr | 119 | 0 | 0 | 1 | 99.2 % |
 | ikea | 11 | 0 | 0 | 90 | 10.9 % |
 | gledopto | 85 | 0 | 0 | 9 | 90.4 % |
-| efekta | 86 | 0 | 0 | 0 | 100.0 % |
-| heiman | 43 | 0 | 1 | 40 | 52.4 % |
+| efekta | 88 | 0 | 0 | 0 | 100.0 % |
+| heiman | 43 | 0 | 1 | 41 | 51.8 % |
 | schneider_electric | 37 | 0 | 0 | 40 | 48.1 % |
 | sunricher | 40 | 0 | 0 | 37 | 51.9 % |
 | sonoff | 25 | 0 | 0 | 45 | 35.7 % |
@@ -166,7 +166,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | qa | 0 | 16 | 6 | 5 | 81.5 % |
 | zemismart | 3 | 4 | 5 | 15 | 44.4 % |
 | lincukoo | 5 | 18 | 2 | 1 | 96.2 % |
-| shelly | 4 | 0 | 0 | 21 | 16.0 % |
+| shelly | 5 | 0 | 0 | 21 | 19.2 % |
 | owon | 11 | 0 | 0 | 13 | 45.8 % |
 | aurora_lighting | 19 | 0 | 0 | 4 | 82.6 % |
 | sinope | 6 | 0 | 0 | 17 | 26.1 % |
@@ -247,6 +247,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | kwikset | 0 | 0 | 0 | 7 | 0.0 % |
 | leviton | 4 | 0 | 0 | 3 | 57.1 % |
 | msh | 3 | 0 | 0 | 4 | 42.9 % |
+| ozsmartthings | 0 | 0 | 1 | 6 | 14.3 % |
 | schwaiger | 7 | 0 | 0 | 0 | 100.0 % |
 | the_light_group | 7 | 0 | 0 | 0 | 100.0 % |
 | ynoa | 7 | 0 | 0 | 0 | 100.0 % |
@@ -363,6 +364,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | rtx | 1 | 0 | 0 | 1 | 50.0 % |
 | scanproducts | 2 | 0 | 0 | 0 | 100.0 % |
 | securifi | 1 | 0 | 0 | 1 | 50.0 % |
+| senoro | 1 | 1 | 0 | 0 | 100.0 % |
 | siglis | 0 | 0 | 0 | 2 | 0.0 % |
 | smart_home_pty | 2 | 0 | 0 | 0 | 100.0 % |
 | smartenit | 2 | 0 | 0 | 0 | 100.0 % |
@@ -478,7 +480,6 @@ translated if only this item is implemented. Locations are zhc source lines from
 | novo | 0 | 0 | 1 | 0 | 100.0 % |
 | onenuo | 0 | 0 | 0 | 1 | 0.0 % |
 | oujiabao | 0 | 0 | 0 | 1 | 0.0 % |
-| ozsmartthings | 0 | 0 | 1 | 0 | 100.0 % |
 | peq | 1 | 0 | 0 | 0 | 100.0 % |
 | philio | 1 | 0 | 0 | 0 | 100.0 % |
 | pirogovx | 0 | 0 | 0 | 1 | 0.0 % |
@@ -495,7 +496,6 @@ translated if only this item is implemented. Locations are zhc source lines from
 | schlage | 0 | 0 | 0 | 1 | 0.0 % |
 | seastar_intelligence | 1 | 0 | 0 | 0 | 100.0 % |
 | selena | 1 | 0 | 0 | 0 | 100.0 % |
-| senoro | 0 | 1 | 0 | 0 | 100.0 % |
 | sensy_one | 1 | 0 | 0 | 0 | 100.0 % |
 | shada | 1 | 0 | 0 | 0 | 100.0 % |
 | shade_control | 1 | 0 | 0 | 0 | 100.0 % |
