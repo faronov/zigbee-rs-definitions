@@ -3,7 +3,7 @@
 # Source: src/devices/sber.ts:1392
 zdef: 1
 id: sber/sbdv-00030
-revision: 1
+revision: 2
 vendor: Sber
 model: SBDV-00030
 description: Smart opening sensor
@@ -18,3 +18,4 @@ entities:
     device_class: door
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery, battery_voltage]

@@ -16,6 +16,9 @@ const GOLDEN = path.join(ROOT, 'generator', 'test', 'golden');
 export const SAMPLE: Record<string, string> = {
     // tier A: m.numeric / m.binary settings on standard clusters
     EFEKTA_CO2_Smart_Monitor: 'A',
+    // tier A: extends that configure nothing (m.co2 and m.battery reporting
+    // off): `x-configure: []`, no generic binds or reporting
+    EFEKTA_eAir_Monitor: 'A',
     // tier A: generic tier with fixed divisors (spec example innr-sp120.yaml)
     'SP 120': 'A',
     // tier A: Philips motion sensor, manufacturer-specific attributes

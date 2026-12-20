@@ -3,9 +3,10 @@
 # Source: src/devices/adeo.ts:287
 zdef: 1
 id: adeo/ldsenk01f
-revision: 1
+revision: 2
 vendor: ADEO
 model: LDSENK01F
 description: "10A EU smart plug"
 source: zhc devices/adeo.ts
 match: [{model: LDSENK01F}]
+x-configure: [switch]

@@ -3,9 +3,10 @@
 # Source: src/devices/msh.ts:51
 zdef: 1
 id: mysmarthouse/msh.bme280psm
-revision: 1
+revision: 2
 vendor: MySmartHouse
 model: msh.bme280psm
 description: MSH outdoor thermometer with BME280
 source: zhc devices/msh.ts
 match: [{model: msh.bme280psm}]
+x-configure: [battery, humidity, pressure, temperature]

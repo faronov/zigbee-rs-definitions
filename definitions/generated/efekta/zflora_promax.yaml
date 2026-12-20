@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:5481
 zdef: 1
 id: efekta/zflora_promax
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: zFlora_ProMax
 description: Plant watering sensor zFlora_ProMax with signal amplifier
@@ -78,3 +78,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0402, attr: 0x0504, type: bool}
+x-configure: [battery, battery_voltage, humidity, illuminance, soil_moisture, temperature]

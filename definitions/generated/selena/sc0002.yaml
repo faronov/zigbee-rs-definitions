@@ -3,9 +3,10 @@
 # Source: src/devices/selena.ts:11
 zdef: 1
 id: selena/sc0002
-revision: 1
+revision: 2
 vendor: Selena
 model: SC0002
 description: Desktop environmental monitoring station
 source: zhc devices/selena.ts
 match: [{model: SC0002}]
+x-configure: [co2, humidity, illuminance, pressure, temperature]

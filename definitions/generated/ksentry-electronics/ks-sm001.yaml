@@ -3,10 +3,11 @@
 # Source: src/devices/ksentry.ts:10
 zdef: 1
 id: ksentry-electronics/ks-sm001
-revision: 1
+revision: 2
 vendor: Ksentry Electronics
 model: KS-SM001
 description: Zigbee on/off controller
 source: zhc devices/ksentry.ts
 match: [{model: Lamp_01}]
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

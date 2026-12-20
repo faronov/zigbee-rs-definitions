@@ -3,9 +3,10 @@
 # Source: src/devices/klikaanklikuit.ts:17
 zdef: 1
 id: klikaanklikuit/zcm-1800
-revision: 1
+revision: 2
 vendor: KlikAanKlikUit
 model: ZCM-1800
 description: Zigbee switch module
 source: zhc devices/klikaanklikuit.ts
 match: [{model: Built-in Switch, manufacturer: KlikAanKlikUit}]
+x-configure: [switch]

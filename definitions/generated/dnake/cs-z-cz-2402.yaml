@@ -3,9 +3,10 @@
 # Source: src/devices/dnake.ts:10
 zdef: 1
 id: dnake/cs-z-cz-2402
-revision: 1
+revision: 2
 vendor: DNAKE
 model: CS-Z-CZ-2402
 description: Smart socket
 source: zhc devices/dnake.ts
 match: [{model: CS-Z-CZ-2402}]
+x-configure: [switch]

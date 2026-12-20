@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:337
 zdef: 1
 id: efekta/efekta_minipws
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_miniPWS
 description: Mini plant watering sensor
@@ -22,3 +22,4 @@ entities:
     zcl: {cluster: 0x0001, attr: 0x0201, type: u16}
     min: 1
     max: 180
+x-configure: [battery, soil_moisture]

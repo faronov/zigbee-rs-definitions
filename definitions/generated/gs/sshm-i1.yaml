@@ -3,7 +3,7 @@
 # Source: src/devices/gs.ts:70
 zdef: 1
 id: gs/sshm-i1
-revision: 1
+revision: 2
 vendor: GS
 model: SSHM-I1
 description: Smoke detector
@@ -15,3 +15,4 @@ entities:
     device_class: smoke
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery]

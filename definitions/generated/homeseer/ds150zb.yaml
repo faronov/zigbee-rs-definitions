@@ -3,7 +3,7 @@
 # Source: src/devices/homeseer.ts:10
 zdef: 1
 id: homeseer/ds150zb
-revision: 1
+revision: 2
 vendor: HomeSeer
 model: DS150ZB
 description: Door sensor
@@ -15,3 +15,4 @@ entities:
     device_class: door
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery]

@@ -3,9 +3,10 @@
 # Source: src/devices/smart_home_pty.ts:17
 zdef: 1
 id: smart-home-pty/hgzb-20-de
-revision: 1
+revision: 2
 vendor: Smart Home Pty
 model: HGZB-20-DE
 description: Power plug
 source: zhc devices/smart_home_pty.ts
 match: [{model: FNB56-SKT1EHG1.2}]
+x-configure: [switch]

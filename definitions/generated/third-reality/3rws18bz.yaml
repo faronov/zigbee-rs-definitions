@@ -3,7 +3,7 @@
 # Source: src/devices/third_reality.ts:450
 zdef: 1
 id: third-reality/3rws18bz
-revision: 1
+revision: 2
 vendor: Third Reality
 model: "3RWS18BZ"
 description: Water sensor
@@ -30,3 +30,4 @@ entities:
     zcl: {cluster: 0xFF01, attr: 0x0011, type: u8, mfr: 0x1233}
     min: 0
     max: 255
+x-configure: [battery, switch]

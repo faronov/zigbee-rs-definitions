@@ -3,7 +3,7 @@
 # Source: src/devices/legrand.ts:969
 zdef: 1
 id: legrand/069502l
-revision: 1
+revision: 2
 vendor: Legrand
 model: "069502L"
 description: "Outdoor illuminance sensor with solar panel, with Netatmo"
@@ -13,3 +13,4 @@ match:
 generic:
   exclude: [battery]
   patch: {illuminance: {report: "off"}, battery_voltage: {enabled: true}, battery: {report: "off"}}
+x-configure: []

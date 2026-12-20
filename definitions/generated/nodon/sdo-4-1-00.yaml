@@ -3,7 +3,7 @@
 # Source: src/devices/nodon.ts:527
 zdef: 1
 id: nodon/sdo-4-1-00
-revision: 1
+revision: 2
 vendor: NodOn
 model: SDO-4-1-00
 description: Door & window opening sensor
@@ -18,3 +18,4 @@ entities:
     device_class: door
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery]

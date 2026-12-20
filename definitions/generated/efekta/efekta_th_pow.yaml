@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:7193
 zdef: 1
 id: efekta/efekta_th_pow
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_TH_POW
 description: Temperature and humidity smart monitor with voltage detector
@@ -123,3 +123,4 @@ entities:
     zcl: {cluster: 0x0405, attr: 0x0222, type: u16}
     min: 0
     max: 99
+x-configure: [battery, humidity, temperature]

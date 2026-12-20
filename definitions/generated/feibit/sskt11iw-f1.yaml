@@ -3,10 +3,11 @@
 # Source: src/devices/feibit.ts:299
 zdef: 1
 id: feibit/sskt11iw-f1
-revision: 1
+revision: 2
 vendor: Feibit
 model: SSKT11IW-F1
 description: Power plug
 source: zhc devices/feibit.ts
 match: [{model: FEB61-SKT1IFB1.2}]
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

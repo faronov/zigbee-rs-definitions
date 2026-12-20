@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:10046
 zdef: 1
 id: efekta/efekta_iaq2_r2
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_iAQ2_R2
 description: "CO2 and atmospheric pressure мonitor with IPS TFT Display, outdoor temperature and humidity"
@@ -107,3 +107,4 @@ entities:
     zcl: {cluster: 0x040D, attr: 0x0222, type: u16}
     min: 400
     max: 5000
+x-configure: []

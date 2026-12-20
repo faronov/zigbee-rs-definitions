@@ -3,10 +3,11 @@
 # Source: src/devices/third_reality.ts:868
 zdef: 1
 id: third-reality/3rsp019bz
-revision: 1
+revision: 2
 vendor: Third Reality
 model: "3RSP019BZ"
 description: Zigbee / BLE smart plug
 source: zhc devices/third_reality.ts
 match: [{model: "3RSP019BZ"}]
 device: {ota: true}
+x-configure: [switch]

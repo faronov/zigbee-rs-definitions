@@ -3,7 +3,7 @@
 # Source: src/devices/lupus.ts:90
 zdef: 1
 id: lupus/12127
-revision: 1
+revision: 2
 vendor: Lupus
 model: "12127"
 description: "2 channel relay"
@@ -13,3 +13,4 @@ match:
 device: {ota: true}
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2}
+x-configure: [switch]

@@ -3,7 +3,7 @@
 # Source: src/devices/pushok.ts:381
 zdef: 1
 id: pushok-hardware/pok002_pok007
-revision: 1
+revision: 2
 vendor: PushOk Hardware
 model: POK002_POK007
 description: Soil moisture and temperature sensor
@@ -22,3 +22,4 @@ entities:
     min: 1
     max: 100
     step: 1
+x-configure: []

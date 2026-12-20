@@ -3,7 +3,7 @@
 # Source: src/devices/bacchus.ts:849
 zdef: 1
 id: bacchus/bacchus-water-level-meter
-revision: 1
+revision: 2
 vendor: Bacchus
 model: Bacchus Water level meter
 description: Bacchus tank water level sensor
@@ -66,3 +66,4 @@ entities:
     zcl: {cluster: 0x000C, attr: 0xF007, type: u16}
     min: 0
     max: 3600
+x-configure: [battery, temperature]

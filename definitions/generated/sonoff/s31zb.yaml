@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:9836
 zdef: 1
 id: sonoff/s31zb
-revision: 1
+revision: 2
 vendor: SONOFF
 model: S31ZB
 description: Zigbee smart plug (US version)
@@ -12,3 +12,4 @@ match: [{model: S31 Lite zb}]
 generic:
   exclude: [power_on_behavior]
   patch: {switch: {report: "off"}}
+x-configure: []

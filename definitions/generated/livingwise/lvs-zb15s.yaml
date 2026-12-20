@@ -3,9 +3,10 @@
 # Source: src/devices/livingwise.ts:22
 zdef: 1
 id: livingwise/lvs-zb15s
-revision: 1
+revision: 2
 vendor: LivingWise
 model: LVS-ZB15S
 description: Zigbee smart in-wall switch
 source: zhc devices/livingwise.ts
 match: [{model: "545df2981b704114945f6df1c780515a"}]
+x-configure: [switch]

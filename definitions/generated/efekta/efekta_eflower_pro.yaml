@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:455
 zdef: 1
 id: efekta/efekta_eflower_pro
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_eFlower_Pro
 description: Plant Watering Sensor with e-ink display 2.13
@@ -17,3 +17,4 @@ generic:
     illuminance: {report: [0, 21600, 0]}
     temperature: {report: [0, 21600, 0]}
     humidity: {report: [0, 21600, 0]}
+x-configure: [battery, humidity, illuminance, soil_moisture, temperature]

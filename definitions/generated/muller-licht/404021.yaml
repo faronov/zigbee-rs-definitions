@@ -3,7 +3,7 @@
 # Source: src/devices/muller_licht.ts:253
 zdef: 1
 id: muller-licht/404021
-revision: 1
+revision: 2
 vendor: Müller Licht
 model: "404021"
 description: Tint smart switch
@@ -11,3 +11,4 @@ source: zhc devices/muller_licht.ts
 match:
   - {model: tint Smart Switch, manufacturer: MLI}
   - {model: "switch01\u0000", manufacturer: "MLI\u0000"}
+x-configure: [switch]

@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:7382
 zdef: 1
 id: efekta/efekta_t1_max
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_T1_MAX
 description: Temperatureb mart monitor with voltage detector
@@ -81,3 +81,4 @@ entities:
     zcl: {cluster: 0x0402, attr: 0x0222, type: i16}
     min: -40
     max: 90
+x-configure: [battery, temperature]

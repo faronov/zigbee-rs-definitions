@@ -3,7 +3,7 @@
 # Source: src/devices/hej.ts:32
 zdef: 1
 id: hej/glsk3zb-1713
-revision: 1
+revision: 2
 vendor: Hej
 model: GLSK3ZB-1713
 description: Goqual 3 gang Switch
@@ -13,3 +13,4 @@ generic:
   exclude: [power_on_behavior]
   patch: {switch: {report: "off"}}
 endpoints: {1: top, 2: center, 3: bottom}
+x-configure: []

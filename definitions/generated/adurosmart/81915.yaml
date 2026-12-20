@@ -3,7 +3,7 @@
 # Source: src/devices/adurosmart.ts:141
 zdef: 1
 id: adurosmart/81915
-revision: 1
+revision: 2
 vendor: AduroSmart
 model: "81915"
 description: ERIA 4-in-1 Multi Motion Sensor
@@ -18,3 +18,4 @@ generic:
     temperature: {report: [10, 3600, 100]}
     humidity: {report: [10, 3600, 100]}
     illuminance: {report: [5, 3600, 100]}
+x-configure: [battery, humidity, illuminance, occupancy, temperature]

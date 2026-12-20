@@ -3,7 +3,7 @@
 # Source: src/devices/owon.ts:1401
 zdef: 1
 id: owon/wls316
-revision: 1
+revision: 2
 vendor: OWON
 model: WLS316
 description: Water leak sensor
@@ -16,3 +16,4 @@ entities:
     device_class: moisture
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: []

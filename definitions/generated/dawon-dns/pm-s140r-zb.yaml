@@ -3,10 +3,11 @@
 # Source: src/devices/dawon_dns.ts:150
 zdef: 1
 id: dawon-dns/pm-s140r-zb
-revision: 1
+revision: 2
 vendor: Dawon DNS
 model: PM-S140R-ZB
 description: IOT smart switch 1 gang router without neutral wire
 source: zhc devices/dawon_dns.ts
 match: [{model: PM-S140R-ZB}]
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

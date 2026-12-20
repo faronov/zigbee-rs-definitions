@@ -3,7 +3,7 @@
 # Source: src/devices/sunricher.ts:1983
 zdef: 1
 id: sunricher/hk-sensor-4in1-a
-revision: 1
+revision: 2
 vendor: Sunricher
 model: HK-SENSOR-4IN1-A
 description: "4IN1 Sensor"
@@ -11,3 +11,4 @@ source: zhc devices/sunricher.ts
 match: [{model: HK-SENSOR-4IN1-A}]
 generic:
   patch: {battery: {div: 1}}
+x-configure: [battery, humidity, illuminance, occupancy, temperature]

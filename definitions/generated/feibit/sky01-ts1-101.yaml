@@ -3,9 +3,10 @@
 # Source: src/devices/feibit.ts:30
 zdef: 1
 id: feibit/sky01-ts1-101
-revision: 1
+revision: 2
 vendor: Feibit
 model: SKY01-TS1-101
 description: Smart light switch - 1 gang
 source: zhc devices/feibit.ts
 match: [{model: FB56+ZSW1GKJ2.3}]
+x-configure: [switch]

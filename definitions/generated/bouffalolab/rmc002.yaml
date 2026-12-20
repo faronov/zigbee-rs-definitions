@@ -3,10 +3,11 @@
 # Source: src/devices/bouffalo_lab.ts:10
 zdef: 1
 id: bouffalolab/rmc002
-revision: 1
+revision: 2
 vendor: Bouffalolab
 model: RMC002
 description: US plug smart socket
 source: zhc devices/bouffalo_lab.ts
 match: [{model: Bouffalolab}]
 device: {power: mains}
+x-configure: [switch]

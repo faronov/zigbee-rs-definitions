@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:417
 zdef: 1
 id: efekta/efekta_pws_maxpro
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_PWS_MaxPro
 description: "Plant watering sensor EFEKTA PWS Max Pro,  long battery life"
@@ -17,3 +17,4 @@ generic:
     illuminance: {report: [0, 21600, 0]}
     temperature: {report: [0, 21600, 0]}
     humidity: {report: [0, 21600, 0]}
+x-configure: [battery, humidity, illuminance, soil_moisture, temperature]

@@ -3,7 +3,7 @@
 # Source: src/devices/yandex.ts:760
 zdef: 1
 id: yandex/yndx_00527
-revision: 1
+revision: 2
 vendor: Yandex
 model: YNDX_00527
 description: Leak sensor
@@ -18,3 +18,4 @@ entities:
     device_class: moisture
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery]

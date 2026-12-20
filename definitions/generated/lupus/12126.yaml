@@ -3,7 +3,7 @@
 # Source: src/devices/lupus.ts:83
 zdef: 1
 id: lupus/12126
-revision: 1
+revision: 2
 vendor: Lupus
 model: "12126"
 description: "1 channel relay"
@@ -12,3 +12,4 @@ match:
   - model: {any: [PRS3CH1_00.00.05.10TC, PRS3CH1_00.00.05.11TC]}
 device: {ota: true}
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

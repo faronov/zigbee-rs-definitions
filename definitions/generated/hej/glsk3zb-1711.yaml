@@ -3,7 +3,7 @@
 # Source: src/devices/hej.ts:14
 zdef: 1
 id: hej/glsk3zb-1711
-revision: 1
+revision: 2
 vendor: Hej
 model: GLSK3ZB-1711
 description: Goqual 1 gang Switch
@@ -12,3 +12,4 @@ match: [{model: HejSW01}]
 generic:
   exclude: [power_on_behavior]
   patch: {switch: {report: "off"}}
+x-configure: []

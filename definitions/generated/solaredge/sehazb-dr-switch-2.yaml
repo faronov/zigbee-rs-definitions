@@ -3,9 +3,10 @@
 # Source: src/devices/solaredge.ts:10
 zdef: 1
 id: solaredge/sehazb-dr-switch-2
-revision: 1
+revision: 2
 vendor: SolarEdge
 model: SEHAZB-DR-SWITCH-2
 description: Smart energy switch
 source: zhc devices/solaredge.ts
 match: [{model: SE-SW}]
+x-configure: [switch]

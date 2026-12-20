@@ -3,7 +3,7 @@
 # Source: src/devices/sber.ts:1420
 zdef: 1
 id: sber/sbdv-00079
-revision: 1
+revision: 2
 vendor: Sber
 model: SBDV-00079
 description: Smart temperature and humidity sensor
@@ -11,3 +11,4 @@ source: zhc devices/sber.ts
 match: [{model: TS0201, manufacturer: _TZ3000_zfirri2d}]
 generic:
   patch: {battery_voltage: {enabled: true}}
+x-configure: [battery, battery_voltage, humidity, temperature]

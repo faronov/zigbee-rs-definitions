@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:1046
 zdef: 1
 id: efekta/snzb-02_efekta
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: SNZB-02_EFEKTA
 description: "Alternative firmware for the SONOFF SNZB-02 sensor from EfektaLab, DIY"
@@ -68,3 +68,4 @@ entities:
     zcl: {cluster: 0x0405, attr: 0x0222, type: u16}
     min: 0
     max: 99
+x-configure: [battery, humidity, temperature]

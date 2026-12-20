@@ -3,7 +3,7 @@
 # Source: src/devices/nue_3a.ts:156
 zdef: 1
 id: nue-3a/hgzb-42
-revision: 2
+revision: 3
 vendor: Nue / 3A
 model: HGZB-42
 description: Smart light switch - 2 gang v2.0
@@ -27,3 +27,4 @@ match:
 generic:
   patch: {switch: {report: "off"}}
 endpoints: {11: top, 12: bottom}
+x-configure: []

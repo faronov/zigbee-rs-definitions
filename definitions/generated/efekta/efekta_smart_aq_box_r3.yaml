@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:4411
 zdef: 1
 id: efekta/efekta_smart_aq_box_r3
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_Smart_AQ_Box_R3
 description: "EFEKTA Smart Air Quality Box, can control the relay, binding on some other devices"
@@ -185,3 +185,4 @@ entities:
     zcl: {cluster: 0x000C, attr: 0x0222, type: u16}
     min: 0
     max: 500
+x-configure: [co2, humidity, pm25, temperature]

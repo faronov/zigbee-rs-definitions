@@ -3,7 +3,7 @@
 # Source: src/devices/besisglas.ts:35
 zdef: 1
 id: besisglas/wl01
-revision: 1
+revision: 2
 vendor: Besisglas
 model: WL01
 description: Zigbee water leak sensor with wired probe
@@ -16,3 +16,4 @@ entities:
     device_class: moisture
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery]

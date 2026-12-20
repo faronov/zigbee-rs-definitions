@@ -3,7 +3,7 @@
 # Source: src/devices/senoro.ts:63
 zdef: 1
 id: senoro/vitrum
-revision: 1
+revision: 2
 vendor: Senoro
 model: Vitrum
 description: Window sensor with break-in and vibration alarm
@@ -97,3 +97,4 @@ entities:
     zcl: {cluster: 0xFC03, attr: 0x0000, type: bool}
     map: {1: ack}
     access: w
+x-configure: [battery, battery_voltage]

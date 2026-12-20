@@ -3,9 +3,10 @@
 # Source: src/devices/paulmann.ts:123
 zdef: 1
 id: paulmann/50043
-revision: 1
+revision: 2
 vendor: Paulmann
 model: "50043"
 description: SmartHome Zigbee Cephei Switch Controller
 source: zhc devices/paulmann.ts
 match: [{model: Switch Controller}]
+x-configure: [switch]

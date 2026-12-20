@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:5806
 zdef: 1
 id: efekta/efekta_eflora_max_pro
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_eFlora_Max_Pro
 description: Plant Watering Sensor with e-ink display 2.13 with signal amplifier
@@ -78,3 +78,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0408, attr: 0x0505, type: bool}
+x-configure: [battery, battery_voltage, humidity, illuminance, soil_moisture, temperature]

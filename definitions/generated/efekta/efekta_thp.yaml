@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:380
 zdef: 1
 id: efekta/efekta_thp
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_THP
 description: "DIY temperature, humidity and atmospheric pressure sensor, long battery life"
@@ -24,3 +24,4 @@ entities:
     zcl: {cluster: 0x0403, attr: 0x0000, type: i16}
     div: 10
     report: [0, 21600, 0]
+x-configure: [battery, humidity, temperature]

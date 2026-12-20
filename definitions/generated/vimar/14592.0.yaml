@@ -3,7 +3,7 @@
 # Source: src/devices/vimar.ts:33
 zdef: 1
 id: vimar/14592.0
-revision: 1
+revision: 2
 vendor: Vimar
 model: "14592.0"
 description: "2-way switch IoT connected mechanism"
@@ -11,3 +11,4 @@ source: zhc devices/vimar.ts
 match:
   - model: {any: ["2_Way_Switch_v1.0", On_Off_Switch_v1.0]}
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

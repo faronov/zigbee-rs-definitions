@@ -3,10 +3,11 @@
 # Source: src/devices/feibit.ts:292
 zdef: 1
 id: feibit/tskt113w-h4
-revision: 1
+revision: 2
 vendor: Feibit
 model: TSKT113W-H4
 description: In-wall Power plug
 source: zhc devices/feibit.ts
 match: [{model: FEB56-STK2AYS1.1}]
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

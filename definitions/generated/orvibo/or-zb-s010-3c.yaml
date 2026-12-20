@@ -3,10 +3,11 @@
 # Source: src/devices/orvibo.ts:435
 zdef: 1
 id: orvibo/or-zb-s010-3c
-revision: 1
+revision: 2
 vendor: ORVIBO
 model: OR-ZB-S010-3C
 description: Smart socket
 source: zhc devices/orvibo.ts
 match:
   - model: {any: [ORVIBO Socket, "93e29b89b2ee45bea5bdbb7679d75d24"]}
+x-configure: [switch]

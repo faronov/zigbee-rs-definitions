@@ -3,7 +3,7 @@
 # Source: src/devices/shinasystem.ts:1177
 zdef: 1
 id: shinasystem/sqm300z4
-revision: 1
+revision: 2
 vendor: ShinaSystem
 model: SQM300Z4
 description: SiHAS big button switch 4 gang
@@ -11,3 +11,4 @@ source: zhc devices/shinasystem.ts
 match: [{model: SQM300Z4}]
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: top_left, 2: bottom_left, 3: top_right, 4: bottom_right}
+x-configure: [switch]

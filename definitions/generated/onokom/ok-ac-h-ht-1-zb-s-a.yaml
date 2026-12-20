@@ -3,7 +3,7 @@
 # Source: src/devices/onokom.ts:55
 zdef: 1
 id: onokom/ok-ac-h-ht-1-zb-s-a
-revision: 1
+revision: 2
 vendor: ONOKOM
 model: OK-AC-H-HT-1-ZB-S-A
 description: Adapter for household Hitachi systems
@@ -74,3 +74,4 @@ entities:
       3: always_disabled
       8: green_untill_reboot
       9: red_untill_reboot
+x-configure: [switch]

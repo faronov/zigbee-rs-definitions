@@ -3,7 +3,7 @@
 # Source: src/devices/pushok.ts:445
 zdef: 1
 id: pushok-hardware/pok005
-revision: 1
+revision: 2
 vendor: PushOk Hardware
 model: POK005
 description: Temperature and Humidity sensor
@@ -12,3 +12,4 @@ match: [{model: POK005}]
 device: {ota: true}
 generic:
   patch: {battery_voltage: {enabled: true}, battery: {report: "off"}}
+x-configure: []

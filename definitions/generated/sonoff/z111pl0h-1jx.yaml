@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:10550
 zdef: 1
 id: sonoff/z111pl0h-1jx
-revision: 1
+revision: 2
 vendor: SONOFF
 model: Z111PL0H-1JX
 description: Smart Plug
@@ -12,3 +12,4 @@ match: [{model: Z111PL0H-1JX}]
 white_label: [{vendor: Woolley, model: SA-028-1}]
 device: {power: mains}
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

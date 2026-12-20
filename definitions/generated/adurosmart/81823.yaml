@@ -3,7 +3,7 @@
 # Source: src/devices/adurosmart.ts:127
 zdef: 1
 id: adurosmart/81823
-revision: 1
+revision: 2
 vendor: AduroSmart
 model: "81823"
 description: ERIA Wireless Motion Sensor
@@ -20,3 +20,4 @@ entities:
     device_class: occupancy
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 1)"
+x-configure: [battery]

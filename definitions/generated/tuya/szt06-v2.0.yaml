@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:23397
 zdef: 1
 id: tuya/szt06-v2.0
-revision: 1
+revision: 2
 vendor: Tuya
 model: SZT06 V2.0
 description: Smart mini temperature and humidity sensor
@@ -11,3 +11,4 @@ source: zhc devices/tuya.ts
 match: [{model: TS0601, manufacturer: _TZ3000_kkerjand}]
 generic:
   patch: {battery_voltage: {enabled: true}}
+x-configure: [battery, humidity, temperature]

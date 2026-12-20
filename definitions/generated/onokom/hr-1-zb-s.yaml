@@ -3,7 +3,7 @@
 # Source: src/devices/onokom.ts:55
 zdef: 1
 id: onokom/hr-1-zb-s
-revision: 1
+revision: 2
 vendor: ONOKOM
 model: HR-1-ZB-S
 description: Adapter for household and semi-industrial Haier systems
@@ -151,3 +151,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0201, attr: 0x4730, type: bool, mfr: 0x4703}
+x-configure: [switch]

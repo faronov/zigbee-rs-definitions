@@ -3,7 +3,7 @@
 # Source: src/devices/dawon_dns.ts:193
 zdef: 1
 id: dawon-dns/pm-s350-zb
-revision: 1
+revision: 2
 vendor: Dawon DNS
 model: PM-S350-ZB
 description: IOT smart switch 3 gang without neutral wire
@@ -12,3 +12,4 @@ match: [{model: PM-S350-ZB}]
 device: {power: mains}
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: top, 2: center, 3: bottom}
+x-configure: [switch]

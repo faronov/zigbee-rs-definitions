@@ -3,10 +3,11 @@
 # Source: src/devices/gledopto.ts:354
 zdef: 1
 id: gledopto/gl-sd-002
-revision: 1
+revision: 2
 vendor: Gledopto
 model: GL-SD-002
 description: Zigbee 3.0 smart home switch
 source: zhc devices/gledopto.ts
 match: [{model: GL-SD-002}]
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:701
 zdef: 1
 id: efekta/efekta_co2_smart_monitor
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_CO2_Smart_Monitor
 description: "EFEKTA CO2 Smart Monitor, rgb indicator, can control the relay, binding"
@@ -98,3 +98,4 @@ entities:
     zcl: {cluster: 0x040D, attr: 0x0222, type: u16}
     min: 400
     max: 5000
+x-configure: [co2, humidity, temperature]

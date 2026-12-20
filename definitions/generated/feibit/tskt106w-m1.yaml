@@ -3,7 +3,7 @@
 # Source: src/devices/feibit.ts:158
 zdef: 1
 id: feibit/tskt106w-m1
-revision: 1
+revision: 2
 vendor: Feibit
 model: TSKT106W-M1
 description: Portable Smart Socket
@@ -11,3 +11,4 @@ source: zhc devices/feibit.ts
 match: [{model: FB56+SKT06HM1.1}]
 generic: {exclude: [power_on_behavior]}
 endpoints: {16: holes, 17: usb}
+x-configure: [switch]

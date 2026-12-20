@@ -3,7 +3,7 @@
 # Source: src/devices/onokom.ts:55
 zdef: 1
 id: onokom/md-3-zb-s
-revision: 1
+revision: 2
 vendor: ONOKOM
 model: MD-3-ZB-S
 description: Adapter for semi-industrial MDV systems
@@ -125,3 +125,4 @@ entities:
     unit: °C
     state_class: measurement
     zcl: {cluster: 0x0201, attr: 0x4741, type: u16, mfr: 0x4703}
+x-configure: [switch]

@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:263
 zdef: 1
 id: efekta/efekta_pws
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_PWS
 description: "[Plant Watering Sensor, CR2450, CR2477 batteries, temperature ]"
@@ -23,3 +23,4 @@ entities:
     zcl: {cluster: 0x0001, attr: 0x0201, type: u16}
     min: 1
     max: 240
+x-configure: [battery, soil_moisture, temperature]

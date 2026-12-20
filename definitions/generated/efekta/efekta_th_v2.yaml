@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:2449
 zdef: 1
 id: efekta/efekta_th_v2
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_TH_v2
 description: Temperature and humidity sensors. Simple Thermostat.
@@ -93,3 +93,4 @@ entities:
     zcl: {cluster: 0x0405, attr: 0x0222, type: u16}
     min: 0
     max: 99
+x-configure: [battery, battery_voltage, humidity, temperature]

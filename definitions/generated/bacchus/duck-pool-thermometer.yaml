@@ -3,7 +3,7 @@
 # Source: src/devices/bacchus.ts:948
 zdef: 1
 id: bacchus/duck-pool-thermometer
-revision: 1
+revision: 2
 vendor: Bacchus
 model: Duck Pool Thermometer
 description: Bacchus Duck pool thermomemeter
@@ -31,3 +31,4 @@ entities:
     zcl: {cluster: 0x0402, attr: 0xF001, type: u16}
     min: 0
     max: 30
+x-configure: [battery, temperature]

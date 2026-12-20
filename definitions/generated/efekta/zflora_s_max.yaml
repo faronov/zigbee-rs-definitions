@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:5243
 zdef: 1
 id: efekta/zflora_s_max
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: zFlora_S_Max
 description: Plant watering sensor zFlora_S Max
@@ -78,3 +78,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0402, attr: 0x0504, type: bool}
+x-configure: [battery, battery_voltage, humidity, illuminance, soil_moisture, temperature]

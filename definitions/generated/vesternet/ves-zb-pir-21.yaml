@@ -3,7 +3,7 @@
 # Source: src/devices/vesternet.ts:326
 zdef: 1
 id: vesternet/ves-zb-pir-21
-revision: 1
+revision: 2
 vendor: Vesternet
 model: VES-ZB-PIR-21
 description: Zigbee motion sensor
@@ -20,3 +20,4 @@ entities:
     device_class: occupancy
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 1)"
+x-configure: [battery]

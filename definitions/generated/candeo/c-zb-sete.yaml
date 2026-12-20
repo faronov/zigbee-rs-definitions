@@ -3,9 +3,10 @@
 # Source: src/devices/candeo.ts:990
 zdef: 1
 id: candeo/c-zb-sete
-revision: 1
+revision: 2
 vendor: Candeo
 model: C-ZB-SETE
 description: Temperature & humidity sensor
 source: zhc devices/candeo.ts
 match: [{model: C-ZB-SETE, manufacturer: Candeo}]
+x-configure: [battery, humidity, temperature]

@@ -3,10 +3,11 @@
 # Source: src/devices/gledopto.ts:354
 zdef: 1
 id: gledopto/gl-w-001z
-revision: 1
+revision: 2
 vendor: Gledopto
 model: GL-W-001Z
 description: Zigbee on/off wall switch
 source: zhc devices/gledopto.ts
 match: [{model: GL-W-001Z}]
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

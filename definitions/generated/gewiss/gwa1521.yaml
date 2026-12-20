@@ -3,9 +3,10 @@
 # Source: src/devices/gewiss.ts:101
 zdef: 1
 id: gewiss/gwa1521
-revision: 1
+revision: 2
 vendor: Gewiss
 model: GWA1521
 description: Switch actuator 1 channel with input
 source: zhc devices/gewiss.ts
 match: [{model: GWA1521_Actuator_1_CH_PF}]
+x-configure: [switch]

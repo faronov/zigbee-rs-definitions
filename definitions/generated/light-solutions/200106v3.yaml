@@ -3,9 +3,10 @@
 # Source: src/devices/lightsolutions.ts:31
 zdef: 1
 id: light-solutions/200106v3
-revision: 1
+revision: 2
 vendor: Light Solutions
 model: "200106V3"
 description: Zigbee switch 200W
 source: zhc devices/lightsolutions.ts
 match: [{model: "91-948"}]
+x-configure: [switch]

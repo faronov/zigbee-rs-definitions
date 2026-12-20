@@ -3,7 +3,7 @@
 # Source: src/devices/onokom.ts:55
 zdef: 1
 id: onokom/ok-ac-h-gr-1-zb-s-a
-revision: 1
+revision: 2
 vendor: ONOKOM
 model: OK-AC-H-GR-1-ZB-S-A
 description: Adapter for household GREE systems
@@ -130,3 +130,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0201, attr: 0x4732, type: bool, mfr: 0x4703}
+x-configure: [switch]

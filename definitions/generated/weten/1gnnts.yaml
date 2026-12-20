@@ -3,9 +3,10 @@
 # Source: src/devices/weten.ts:15
 zdef: 1
 id: weten/1gnnts
-revision: 1
+revision: 2
 vendor: WETEN
 model: "1GNNTS"
 description: "1 gang no neutral touch wall switch"
 source: zhc devices/weten.ts
 match: [{model: TS0001, manufacturer: _TZ3000_wrhhi5h2}]
+x-configure: [switch]

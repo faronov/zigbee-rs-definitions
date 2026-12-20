@@ -3,7 +3,7 @@
 # Source: src/devices/third_reality.ts:543
 zdef: 1
 id: third-reality/3rsmr01067z
-revision: 1
+revision: 2
 vendor: Third Reality
 model: "3RSMR01067Z"
 description: Smart motion sensor R1
@@ -18,3 +18,4 @@ entities:
     device_class: occupancy
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: []

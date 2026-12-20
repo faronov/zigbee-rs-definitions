@@ -3,10 +3,11 @@
 # Source: src/devices/konke.ts:181
 zdef: 1
 id: konke/kk-lp-q02d
-revision: 1
+revision: 2
 vendor: Konke
 model: KK-LP-Q02D
 description: Light years switch 2 gangs
 source: zhc devices/konke.ts
 match: [{model: "3AFE292000068622"}]
 endpoints: {1: l1, 2: l2}
+x-configure: [switch]

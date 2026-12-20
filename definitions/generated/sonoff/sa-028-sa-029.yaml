@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:10542
 zdef: 1
 id: sonoff/sa-028-sa-029
-revision: 1
+revision: 2
 vendor: SONOFF
 model: SA-028/SA-029
 description: Smart Plug
@@ -12,3 +12,4 @@ match:
   - model: {any: [SA-029-1, SA-028-1]}
 white_label: [{vendor: Woolley, model: SA-029-1}]
 device: {power: mains}
+x-configure: [switch]

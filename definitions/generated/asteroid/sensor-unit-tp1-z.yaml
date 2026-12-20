@@ -3,7 +3,7 @@
 # Source: src/devices/asteroid.ts:88
 zdef: 1
 id: asteroid/sensor-unit-tp1-z
-revision: 1
+revision: 2
 vendor: AsteroID
 model: Sensor Unit TP1 Z
 description: Temperature and pressure sensor with display
@@ -48,3 +48,4 @@ entities:
     zcl: {cluster: 0x0010, attr: 0x0055, type: bool}
     map: {1: RESET}
     access: w
+x-configure: [pressure, temperature]

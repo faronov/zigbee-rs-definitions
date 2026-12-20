@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:1602
 zdef: 1
 id: efekta/efekta_t1_y
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_T1_Y
 description: "Temperature sensor DS18B20, AAA bsttery, works in Tuya"
@@ -18,3 +18,4 @@ entities:
     category: diagnostic
     zcl: {cluster: 0x0001, attr: 0x003E, type: map32}
     from: (x & 0xF03C0F) != 0
+x-configure: []

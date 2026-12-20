@@ -3,10 +3,11 @@
 # Source: src/devices/tuya.ts:16670
 zdef: 1
 id: tuya/ts0222_solar_light
-revision: 1
+revision: 2
 vendor: Tuya
 model: TS0222_solar_light
 description: Solar light sensor
 source: zhc devices/tuya.ts
 match: [{model: TS0222, manufacturer: _TZ3000_j6adk9id}]
 tuya: {magic_packet: true}
+x-configure: [battery, illuminance]

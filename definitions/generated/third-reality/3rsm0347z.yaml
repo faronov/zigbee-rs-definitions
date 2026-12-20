@@ -3,7 +3,7 @@
 # Source: src/devices/third_reality.ts:1193
 zdef: 1
 id: third-reality/3rsm0347z
-revision: 1
+revision: 2
 vendor: Third Reality
 model: "3RSM0347Z"
 description: Smart Soil Moisture Sensor Gen2
@@ -35,3 +35,4 @@ entities:
     div: 100
     min: -200
     max: 200
+x-configure: [battery, soil_moisture, temperature]

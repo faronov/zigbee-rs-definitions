@@ -3,10 +3,11 @@
 # Source: src/devices/lellki.ts:51
 zdef: 1
 id: lellki/jz-zb-002
-revision: 1
+revision: 2
 vendor: LELLKI
 model: JZ-ZB-002
 description: "2 gang touch switch"
 source: zhc devices/lellki.ts
 match: [{model: JZ-ZB-002}]
 endpoints: {1: l1, 2: l2}
+x-configure: [switch]

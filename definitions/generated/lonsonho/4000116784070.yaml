@@ -3,9 +3,10 @@
 # Source: src/devices/lonsonho.ts:283
 zdef: 1
 id: lonsonho/4000116784070
-revision: 1
+revision: 2
 vendor: Lonsonho
 model: "4000116784070"
 description: Smart plug EU
 source: zhc devices/lonsonho.ts
 match: [{model: Plug_01}]
+x-configure: [switch]

@@ -3,7 +3,7 @@
 # Source: src/devices/dqsmart.ts:11
 zdef: 1
 id: dqhome/dqhome.re4
-revision: 1
+revision: 2
 vendor: DQHOME
 model: dqhome.re4
 description: DQSmart Switch 4 Gang
@@ -11,3 +11,4 @@ source: zhc devices/dqsmart.ts
 match: [{model: dqhome.re4}]
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4}
+x-configure: [switch]

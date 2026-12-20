@@ -3,7 +3,7 @@
 # Source: src/devices/slacky_diy.ts:3229
 zdef: 1
 id: slacky-diy/ts0201-lcd-sld
-revision: 1
+revision: 2
 vendor: Slacky-DIY
 model: TS0201-LCD-SlD
 description: Tuya temperature and humidity sensor with LCD display and custom firmware
@@ -103,3 +103,4 @@ entities:
     ep: 2
     zcl: {cluster: 0x0007, attr: 0x0010, type: enum8}
     map: {0: wet, 1: dry}
+x-configure: [battery, battery_voltage, humidity, temperature]

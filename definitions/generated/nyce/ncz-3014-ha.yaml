@@ -3,7 +3,7 @@
 # Source: src/devices/nyce.ts:84
 zdef: 1
 id: nyce/ncz-3014-ha
-revision: 1
+revision: 2
 vendor: Nyce
 model: NCZ-3014-HA
 description: Garage door tilt sensor
@@ -15,3 +15,4 @@ entities:
     device_class: door
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery]

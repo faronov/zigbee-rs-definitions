@@ -3,9 +3,10 @@
 # Source: src/devices/muller_licht.ts:118
 zdef: 1
 id: muller-licht/45391
-revision: 1
+revision: 2
 vendor: Müller Licht
 model: "45391"
 description: Smart power strip
 source: zhc devices/muller_licht.ts
 match: [{model: tint smart power strip}]
+x-configure: [switch]

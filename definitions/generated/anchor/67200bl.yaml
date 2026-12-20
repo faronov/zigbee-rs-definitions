@@ -3,9 +3,10 @@
 # Source: src/devices/anchor.ts:10
 zdef: 1
 id: anchor/67200bl
-revision: 1
+revision: 2
 vendor: Anchor
 model: "67200BL"
 description: Vetaar smart plug
 source: zhc devices/anchor.ts
 match: [{model: FB56-SKT17AC1.4}]
+x-configure: [switch]

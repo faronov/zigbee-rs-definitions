@@ -3,7 +3,7 @@
 # Source: src/devices/owon.ts:1276
 zdef: 1
 id: owon/pir313-p
-revision: 1
+revision: 2
 vendor: OWON
 model: PIR313-P
 description: Motion sensor
@@ -15,3 +15,4 @@ entities:
     device_class: occupancy
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery]

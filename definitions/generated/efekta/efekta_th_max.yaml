@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:10219
 zdef: 1
 id: efekta/efekta_th_max
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_TH_Max
 description: "Smart device with internal temperature and humidity sensor, АА batteries"
@@ -121,3 +121,4 @@ entities:
     zcl: {cluster: 0x0405, attr: 0x0222, type: i16}
     min: 0
     max: 99
+x-configure: [battery, battery_voltage, humidity, temperature]

@@ -3,10 +3,11 @@
 # Source: src/devices/shinasystem.ts:1246
 zdef: 1
 id: shinasystem/tqm-300zb
-revision: 1
+revision: 2
 vendor: ShinaSystem
 model: TQM-300ZB
 description: SiHAS Round Temperature/Humidity Sensor
 source: zhc devices/shinasystem.ts
 match: [{model: TQM-300Z}]
 device: {ota: true}
+x-configure: [battery, humidity, temperature]

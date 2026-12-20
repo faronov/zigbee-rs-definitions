@@ -3,9 +3,10 @@
 # Source: src/devices/xinghuoyuan.ts:10
 zdef: 1
 id: xinghuoyuan/x2sk11
-revision: 1
+revision: 2
 vendor: XingHuoYuan
 model: X2SK11
 description: Smart socket
 source: zhc devices/xinghuoyuan.ts
 match: [{model: X2SK11}]
+x-configure: [switch]

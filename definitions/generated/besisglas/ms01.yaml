@@ -3,7 +3,7 @@
 # Source: src/devices/besisglas.ts:16
 zdef: 1
 id: besisglas/ms01
-revision: 1
+revision: 2
 vendor: Besisglas
 model: MS01
 description: Battery-powered 24GHz radar presence sensor
@@ -15,3 +15,4 @@ entities:
     device_class: occupancy
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery]

@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:322
 zdef: 1
 id: efekta/efekta_eon213z
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_eON213z
 description: Temperature and humidity sensor with e-ink2.13
@@ -15,3 +15,4 @@ generic:
     battery: {report: [0, 21600, 0]}
     temperature: {report: [0, 21600, 0]}
     humidity: {report: [0, 21600, 0]}
+x-configure: [battery, humidity, temperature]

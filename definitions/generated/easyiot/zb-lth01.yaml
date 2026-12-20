@@ -3,9 +3,10 @@
 # Source: src/devices/easyiot.ts:1709
 zdef: 1
 id: easyiot/zb-lth01
-revision: 1
+revision: 2
 vendor: easyiot
 model: ZB-LTH01
 description: Zigbee light and temperature sensor
 source: zhc devices/easyiot.ts
 match: [{model: ZB-LTH01, manufacturer: easyiot}]
+x-configure: [battery, humidity, illuminance, temperature]

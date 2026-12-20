@@ -3,7 +3,7 @@
 # Source: src/devices/gewiss.ts:189
 zdef: 1
 id: gewiss/gwa1502
-revision: 1
+revision: 2
 vendor: Gewiss
 model: GWA1502
 description: Contact interface - 2 channels - 230V
@@ -21,3 +21,4 @@ entities:
     ep: 2
     zcl: {cluster: 0x000F, attr: 0x0055, type: bool}
     report: [0, 3600, 1]
+x-configure: []

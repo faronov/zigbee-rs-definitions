@@ -3,7 +3,7 @@
 # Source: src/devices/shyugj.ts:11
 zdef: 1
 id: shyugj/s901d-zg
-revision: 1
+revision: 2
 vendor: Shyugj
 model: S901D-ZG
 description: Door sensor
@@ -20,3 +20,4 @@ entities:
     device_class: safety
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 1)"
+x-configure: [battery]

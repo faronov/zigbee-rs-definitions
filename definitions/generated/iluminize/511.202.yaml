@@ -3,9 +3,10 @@
 # Source: src/devices/iluminize.ts:139
 zdef: 1
 id: iluminize/511.202
-revision: 1
+revision: 2
 vendor: Iluminize
 model: "511.202"
 description: "Zigbee 3.0 switch mini 1x230V, 200W/400W"
 source: zhc devices/iluminize.ts
 match: [{model: "511.202"}]
+x-configure: [switch]

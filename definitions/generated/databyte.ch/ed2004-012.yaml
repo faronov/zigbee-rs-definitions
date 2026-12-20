@@ -3,9 +3,10 @@
 # Source: src/devices/databyte.ts:86
 zdef: 1
 id: databyte.ch/ed2004-012
-revision: 1
+revision: 2
 vendor: databyte.ch
 model: ED2004-012
 description: Panda 1 - wall switch
 source: zhc devices/databyte.ts
 match: [{model: DTB-ED2004-012}]
+x-configure: [switch]

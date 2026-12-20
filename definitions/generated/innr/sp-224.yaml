@@ -3,10 +3,11 @@
 # Source: src/devices/innr.ts:907
 zdef: 1
 id: innr/sp-224
-revision: 1
+revision: 2
 vendor: Innr
 model: SP 224
 description: Smart plug
 source: zhc devices/innr.ts
 match: [{model: SP 224}]
 device: {ota: true}
+x-configure: [switch]

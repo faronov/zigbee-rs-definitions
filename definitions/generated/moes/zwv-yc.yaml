@@ -3,7 +3,7 @@
 # Source: src/devices/moes.ts:1951
 zdef: 1
 id: moes/zwv-yc
-revision: 1
+revision: 2
 vendor: Moes
 model: ZWV-YC
 description: Water valve
@@ -12,3 +12,4 @@ match:
   - model: TS0049
     manufacturer: {any: [_TZ3000_cjfmu5he, _TZ3000_mq4wujmp, _TZ3000_5af5r192, _TZ3000_ogjpfoyn]}
 generic: {exclude: [power_on_behavior]}
+x-configure: [battery, switch]

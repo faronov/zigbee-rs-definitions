@@ -3,10 +3,11 @@
 # Source: src/devices/shinasystem.ts:469
 zdef: 1
 id: shinasystem/sbm300z1
-revision: 1
+revision: 2
 vendor: ShinaSystem
 model: SBM300Z1
 description: SiHAS IOT smart switch 1 gang
 source: zhc devices/shinasystem.ts
 match: [{model: SBM300Z1}]
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

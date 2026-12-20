@@ -3,7 +3,7 @@
 # Source: src/devices/heiman.ts:527
 zdef: 1
 id: heiman/hs1rm-e
-revision: 1
+revision: 2
 vendor: Heiman
 model: HS1RM-E
 description: Smart relay module - 2 gang with neutral wire
@@ -50,3 +50,4 @@ entities:
     ep: 2
     zcl: {cluster: 0x0007, attr: 0x0010, type: enum8}
     map: {0: on_off, 1: off_on, 2: toggle}
+x-configure: [switch]

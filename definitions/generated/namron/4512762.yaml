@@ -3,7 +3,7 @@
 # Source: src/devices/namron.ts:2902
 zdef: 1
 id: namron/4512762
-revision: 2
+revision: 3
 vendor: Namron
 model: "4512762"
 description: Zigbee Door Sensor
@@ -18,3 +18,4 @@ entities:
     device_class: door
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery, battery_voltage]

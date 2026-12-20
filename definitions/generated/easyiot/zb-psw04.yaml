@@ -3,7 +3,7 @@
 # Source: src/devices/easyiot.ts:1596
 zdef: 1
 id: easyiot/zb-psw04
-revision: 2
+revision: 3
 vendor: easyiot
 model: ZB-PSW04
 description: Zigbee 4-channel relay
@@ -14,3 +14,4 @@ generic:
   exclude: [power_on_behavior]
   patch: {switch: {report: "off"}}
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4}
+x-configure: []

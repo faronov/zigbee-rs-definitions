@@ -3,9 +3,10 @@
 # Source: src/devices/edp.ts:34
 zdef: 1
 id: edp/switch-edp-re-dy
-revision: 1
+revision: 2
 vendor: EDP
 model: "SWITCH EDP RE:DY"
 description: "re:dy switch"
 source: zhc devices/edp.ts
 match: [{model: ZB-RelayControl-1.0.0}]
+x-configure: [switch]

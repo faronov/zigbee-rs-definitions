@@ -3,7 +3,7 @@
 # Source: src/devices/gs.ts:77
 zdef: 1
 id: gs/sthm-i1h
-revision: 1
+revision: 2
 vendor: GS
 model: STHM-I1H
 description: Temperature and humidity sensor
@@ -13,3 +13,4 @@ device:
   battery: {voltage_to_percent: [2500, 3000]}
 generic:
   patch: {battery_voltage: {enabled: true}}
+x-configure: [battery, humidity, temperature]

@@ -3,9 +3,10 @@
 # Source: src/devices/iluminize.ts:59
 zdef: 1
 id: iluminize/5120.2210
-revision: 1
+revision: 2
 vendor: Iluminize
 model: "5120.2210"
 description: Zigbee 3.0 actuator mini 1x 230V
 source: zhc devices/iluminize.ts
 match: [{model: "5120.2210"}]
+x-configure: [switch]

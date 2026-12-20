@@ -3,7 +3,7 @@
 # Source: src/devices/third_reality.ts:1952
 zdef: 1
 id: third-reality/3rfs1108z
-revision: 1
+revision: 2
 vendor: Third Reality
 model: "3RFS1108Z"
 description: Smart Stove Sensor SZ20
@@ -16,3 +16,4 @@ entities:
     device_class: safety
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery, occupancy, temperature]

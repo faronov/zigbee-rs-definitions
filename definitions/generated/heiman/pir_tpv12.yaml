@@ -3,7 +3,7 @@
 # Source: src/devices/heiman.ts:3914
 zdef: 1
 id: heiman/pir_tpv12
-revision: 1
+revision: 2
 vendor: Heiman
 model: PIR_TPV12
 description: Motion sensor
@@ -19,3 +19,4 @@ entities:
     device_class: occupancy
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery]

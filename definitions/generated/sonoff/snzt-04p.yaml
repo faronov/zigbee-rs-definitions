@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:15335
 zdef: 1
 id: sonoff/snzt-04p
-revision: 1
+revision: 2
 vendor: SONOFF
 model: SNZT-04P
 description: Smart Door/Window Sensor
@@ -24,3 +24,4 @@ entities:
     device_class: tamper
     category: diagnostic
     zcl: {cluster: 0xFC11, attr: 0x2000, type: u8, mfr: 0x1286}
+x-configure: [battery]

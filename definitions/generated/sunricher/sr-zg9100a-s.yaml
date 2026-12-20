@@ -3,10 +3,11 @@
 # Source: src/devices/sunricher.ts:2307
 zdef: 1
 id: sunricher/sr-zg9100a-s
-revision: 1
+revision: 2
 vendor: Sunricher
 model: SR-ZG9100A-S
 description: Zigbee AC in wall switch single-line
 source: zhc devices/sunricher.ts
 match:
   - model: {any: [Micro Smart OnOff, HK-SL-RELAY-A]}
+x-configure: [switch]

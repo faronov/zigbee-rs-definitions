@@ -3,10 +3,11 @@
 # Source: src/devices/chacon.ts:20
 zdef: 1
 id: chacon/zb-pm-01
-revision: 1
+revision: 2
 vendor: Chacon
 model: ZB-PM-01
 description: On/Off lighting module
 source: zhc devices/chacon.ts
 match: [{model: ZB-PM-01}]
 generic: {exclude: [power_on_behavior]}
+x-configure: [switch]

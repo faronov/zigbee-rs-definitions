@@ -3,9 +3,10 @@
 # Source: src/devices/heiman.ts:3246
 zdef: 1
 id: heiman/hs1zt-e
-revision: 1
+revision: 2
 vendor: Heiman
 model: HS1ZT-E
 description: Smart repeater
 source: zhc devices/heiman.ts
 match: [{model: HS1ZT-E}]
+x-configure: [switch]

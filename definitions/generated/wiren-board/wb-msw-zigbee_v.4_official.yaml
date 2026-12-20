@@ -3,7 +3,7 @@
 # Source: src/devices/wirenboard.ts:783
 zdef: 1
 id: wiren-board/wb-msw-zigbee_v.4_official
-revision: 1
+revision: 2
 vendor: Wiren Board
 model: WB-MSW-ZIGBEE_v.4_official
 description: Wall-mounted multi sensor with official Wiren Board firmware
@@ -141,3 +141,4 @@ entities:
     ep: 6
     zcl: {cluster: 0x0013, attr: 0x0055, type: u16}
     map: {0: stop, 1: learn_ram, 2: learn_rom, 3: play_ram, 4: play_rom, 5: clear_all_rom}
+x-configure: [switch]

@@ -3,9 +3,10 @@
 # Source: src/devices/sohan_electric.ts:11
 zdef: 1
 id: sohan-electric/rdcbc-z
-revision: 1
+revision: 2
 vendor: SOHAN Electric
 model: RDCBC/Z
 description: DIN circuit breaker (1 pole / 2 poles)
 source: zhc devices/sohan_electric.ts
 match: [{model: TS0001, manufacturer: _TZ3000_bezfthwc}]
+x-configure: [switch]

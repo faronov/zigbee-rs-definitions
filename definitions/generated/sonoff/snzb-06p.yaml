@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:10750
 zdef: 1
 id: sonoff/snzb-06p
-revision: 1
+revision: 2
 vendor: SONOFF
 model: SNZB-06P
 description: Zigbee occupancy sensor
@@ -29,3 +29,4 @@ entities:
     device_class: enum
     zcl: {cluster: 0xFC11, attr: 0x2001, type: u8, mfr: 0x1286}
     map: {0: dim, 1: bright}
+x-configure: []

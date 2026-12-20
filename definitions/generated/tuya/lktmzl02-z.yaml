@@ -3,7 +3,7 @@
 # Source: src/devices/zigbeetlc.ts:489
 zdef: 1
 id: tuya/lktmzl02-z
-revision: 1
+revision: 2
 vendor: Tuya
 model: LKTMZL02-z
 description: Temperature & Humidity Sensor (pvvx/ZigbeeTLc)
@@ -51,3 +51,4 @@ entities:
     zcl: {cluster: 0x0204, attr: 0x0107, type: u8}
     min: 3
     max: 255
+x-configure: [battery, humidity, temperature]

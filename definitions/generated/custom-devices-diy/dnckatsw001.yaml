@@ -3,9 +3,10 @@
 # Source: src/devices/custom_devices_diy.ts:2048
 zdef: 1
 id: custom-devices-diy/dnckatsw001
-revision: 1
+revision: 2
 vendor: Custom devices (DiY)
 model: DNCKATSW001
 description: DNCKAT single key wired wall light switch
 source: zhc devices/custom_devices_diy.ts
 match: [{model: DNCKAT_S001}]
+x-configure: [switch]

@@ -3,10 +3,11 @@
 # Source: src/devices/third_reality.ts:1060
 zdef: 1
 id: third-reality/3rths24bz
-revision: 1
+revision: 2
 vendor: Third Reality
 model: "3RTHS24BZ"
 description: Temperature and humidity sensor
 source: zhc devices/third_reality.ts
 match: [{model: "3RTHS24BZ"}]
 device: {power: battery, ota: true}
+x-configure: [battery, humidity, temperature]

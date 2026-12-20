@@ -3,9 +3,10 @@
 # Source: src/devices/shelly.ts:3760
 zdef: 1
 id: shelly/sbht-203c
-revision: 1
+revision: 2
 vendor: Shelly
 model: SBHT-203C
 description: Humidity & temperature sensor
 source: zhc devices/shelly.ts
 match: [{model: BLU H&T ZB, manufacturer: Shelly}]
+x-configure: [battery, humidity, temperature]

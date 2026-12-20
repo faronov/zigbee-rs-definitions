@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:434
 zdef: 1
 id: efekta/efekta_eon29wz
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_eON29wz
 description: "Mini weather station, barometer, forecast, charts, temperature, humidity, light"
@@ -25,3 +25,4 @@ entities:
     zcl: {cluster: 0x0403, attr: 0x0000, type: i16}
     div: 10
     report: [0, 21600, 0]
+x-configure: [battery, humidity, illuminance, temperature]

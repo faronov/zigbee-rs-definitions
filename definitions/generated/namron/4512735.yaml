@@ -3,7 +3,7 @@
 # Source: src/devices/namron.ts:2357
 zdef: 1
 id: namron/4512735
-revision: 2
+revision: 3
 vendor: Namron
 model: "4512735"
 description: Multiprise with 4 AC outlets and 2 USB super charging ports (16A)
@@ -12,3 +12,4 @@ match: [{model: "4512735"}]
 device: {power: mains, ota: true}
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4, 5: l5}
+x-configure: [switch]

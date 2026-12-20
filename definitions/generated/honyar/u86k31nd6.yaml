@@ -3,10 +3,11 @@
 # Source: src/devices/honyar.ts:17
 zdef: 1
 id: honyar/u86k31nd6
-revision: 1
+revision: 2
 vendor: Honyar
 model: U86K31ND6
 description: "3 gang switch "
 source: zhc devices/honyar.ts
 match: [{model: "00500c35"}]
 endpoints: {1: left, 2: center, 3: right}
+x-configure: [switch]

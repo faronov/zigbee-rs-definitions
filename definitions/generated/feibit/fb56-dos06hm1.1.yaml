@@ -3,7 +3,7 @@
 # Source: src/devices/feibit.ts:16
 zdef: 1
 id: feibit/fb56-dos06hm1.1
-revision: 1
+revision: 2
 vendor: Feibit
 model: FB56-DOS06HM1.1
 description: "3A / Nue Zigbee door sensor"
@@ -20,3 +20,4 @@ entities:
     device_class: safety
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 1)"
+x-configure: []

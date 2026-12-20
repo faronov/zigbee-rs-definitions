@@ -3,7 +3,7 @@
 # Source: src/devices/legrand.ts:924
 zdef: 1
 id: legrand/cb0450
-revision: 1
+revision: 2
 vendor: Legrand
 model: CB0450
 description: Céliane with Netatmo indoor temperature and humidity sensor
@@ -12,3 +12,4 @@ match: [{model: " MGSI - Indoor Sensor"}]
 device: {battery: "3V_2100"}
 generic:
   patch: {battery_voltage: {enabled: true}, battery: {report: "off"}}
+x-configure: [humidity, temperature]

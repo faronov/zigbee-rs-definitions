@@ -3,7 +3,7 @@
 # Source: src/devices/sengled.ts:255
 zdef: 1
 id: sengled/e2d-g73
-revision: 1
+revision: 2
 vendor: Sengled
 model: E2D-G73
 description: Smart window and door sensor G2
@@ -18,3 +18,4 @@ entities:
     device_class: door
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: [battery, battery_voltage]

@@ -3,9 +3,10 @@
 # Source: src/devices/multir.ts:260
 zdef: 1
 id: multir/mir-te600
-revision: 1
+revision: 2
 vendor: MultIR
 model: MIR-TE600
 description: Temperature sensor
 source: zhc devices/multir.ts
 match: [{model: MIR-TE600}]
+x-configure: [battery, humidity, temperature]
