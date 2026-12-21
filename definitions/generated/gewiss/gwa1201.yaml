@@ -3,7 +3,7 @@
 # Source: src/devices/gewiss.ts:40
 zdef: 1
 id: gewiss/gwa1201
-revision: 1
+revision: 2
 vendor: Gewiss
 model: GWA1201
 description: Chorus on/off switch
@@ -21,3 +21,4 @@ entities:
     min: 0
     max: 100
     step: 1
+x-configure: ["0006/0000"]

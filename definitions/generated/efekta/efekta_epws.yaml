@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:307
 zdef: 1
 id: efekta/efekta_epws
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_ePWS
 description: Plant watering sensor with e-ink display
@@ -15,3 +15,4 @@ generic:
     battery: {report: [0, 21600, 0]}
     soil_moisture: {report: [0, 21600, 0]}
     temperature: {report: [0, 21600, 0]}
+x-configure: ["0001/0021", "0402/0000", "0408/0000"]

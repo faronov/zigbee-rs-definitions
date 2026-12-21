@@ -3,7 +3,7 @@
 # Source: src/devices/nodon.ts:812
 zdef: 1
 id: nodon/sin-4-2-20_pro
-revision: 1
+revision: 2
 vendor: NodOn
 model: SIN-4-2-20_PRO
 description: Lighting relay switch
@@ -24,3 +24,4 @@ entities:
     ep: 2
     zcl: {cluster: 0x0006, attr: 0x1001, type: enum8, mfr: 0x128B}
     map: {0: bistable, 1: monostable, 2: auto_detect}
+x-configure: ["0006/0000"]

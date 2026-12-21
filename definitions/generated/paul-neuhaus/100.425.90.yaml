@@ -3,9 +3,10 @@
 # Source: src/devices/paul_neuhaus.ts:98
 zdef: 1
 id: paul-neuhaus/100.425.90
-revision: 1
+revision: 2
 vendor: Paul Neuhaus
 model: "100.425.90"
 description: Q-PLUG adapter plug with night orientation light
 source: zhc devices/paul_neuhaus.ts
 match: [{model: NLG-plug}]
+x-configure: ["0006/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/atsmart.ts:10
 zdef: 1
 id: atsmart/z6
-revision: 1
+revision: 2
 vendor: Atsmart
 model: Z6
 description: "3 gang smart wall switch (no neutral wire)"
@@ -11,3 +11,4 @@ source: zhc devices/atsmart.ts
 match:
   - model: {any: [Z601, Z602, Z603, Z604]}
 endpoints: {1: left, 2: center, 3: right}
+x-configure: ["0006/0000"]

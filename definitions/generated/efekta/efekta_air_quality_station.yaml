@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:1144
 zdef: 1
 id: efekta/efekta_air_quality_station
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_Air_Quality_Station
 description: Air quality station
@@ -132,3 +132,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x040D, attr: 0x0206, type: bool}
+x-configure: []

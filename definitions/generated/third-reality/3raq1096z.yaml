@@ -3,7 +3,7 @@
 # Source: src/devices/third_reality.ts:618
 zdef: 1
 id: third-reality/3raq1096z
-revision: 1
+revision: 2
 vendor: Third Reality
 model: "3RAQ1096Z"
 description: Smart air quality sensor
@@ -15,3 +15,4 @@ entities:
     platform: sensor
     state_class: measurement
     zcl: {cluster: 0x042E, attr: 0x0100, type: u32, mfr: 0x1407}
+x-configure: ["0402/0000", "0405/0000", "040d/0000"]

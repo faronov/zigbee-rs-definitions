@@ -3,9 +3,10 @@
 # Source: src/devices/samotech.ts:11
 zdef: 1
 id: samotech/sm308
-revision: 1
+revision: 2
 vendor: Samotech
 model: SM308
 description: Zigbee AC in wall switch
 source: zhc devices/samotech.ts
 match: [{model: SM308}]
+x-configure: ["0006/0000"]

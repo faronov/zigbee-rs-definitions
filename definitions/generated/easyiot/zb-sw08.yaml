@@ -3,7 +3,7 @@
 # Source: src/devices/easyiot.ts:1606
 zdef: 1
 id: easyiot/zb-sw08
-revision: 2
+revision: 3
 vendor: easyiot
 model: ZB-SW08
 description: Zigbee 8-channel relay
@@ -14,3 +14,4 @@ generic:
   exclude: [power_on_behavior]
   patch: {switch: {report: "off"}}
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4, 5: l5, 6: l6, 7: l7, 8: l8}
+x-configure: []

@@ -3,7 +3,7 @@
 # Source: src/devices/sunricher.ts:1519
 zdef: 1
 id: sunricher/sr-zg9050b-ws
-revision: 1
+revision: 2
 vendor: Sunricher
 model: SR-ZG9050B-WS
 description: Water leakage alarm
@@ -20,3 +20,4 @@ entities:
     device_class: moisture
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 1)"
+x-configure: ["0001/0021", "0402/0000"]

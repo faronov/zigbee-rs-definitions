@@ -3,10 +3,11 @@
 # Source: src/devices/nue_3a.ts:253
 zdef: 1
 id: nue-3a/zw-ec-01
-revision: 1
+revision: 2
 vendor: Nue / 3A
 model: ZW-EC-01
 description: Zigbee smart curtain switch
 source: zhc devices/nue_3a.ts
 match: [{model: LXX60-CS27LX1.0}]
 device: {power: mains}
+x-configure: ["0006/0000"]

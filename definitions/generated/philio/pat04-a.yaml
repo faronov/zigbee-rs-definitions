@@ -3,7 +3,7 @@
 # Source: src/devices/philio.ts:10
 zdef: 1
 id: philio/pat04-a
-revision: 1
+revision: 2
 vendor: Philio
 model: PAT04-A
 description: Water leak detector
@@ -16,3 +16,4 @@ entities:
     device_class: moisture
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: ["0001/0021"]

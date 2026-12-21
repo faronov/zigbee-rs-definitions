@@ -3,9 +3,10 @@
 # Source: src/devices/paulmann.ts:130
 zdef: 1
 id: paulmann/501.31
-revision: 1
+revision: 2
 vendor: Paulmann
 model: "501.31"
 description: Smart plug for Euro- and Schuko-sockets
 source: zhc devices/paulmann.ts
 match: [{model: "50131"}]
+x-configure: ["0006/0000"]

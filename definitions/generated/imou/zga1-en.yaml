@@ -3,7 +3,7 @@
 # Source: src/devices/imou.ts:58
 zdef: 1
 id: imou/zga1-en
-revision: 1
+revision: 2
 vendor: IMOU
 model: ZGA1-EN
 description: Smart gas detector
@@ -27,3 +27,4 @@ entities:
     category: diagnostic
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 8)"
+x-configure: []

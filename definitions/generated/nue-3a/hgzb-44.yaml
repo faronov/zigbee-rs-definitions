@@ -3,10 +3,11 @@
 # Source: src/devices/nue_3a.ts:121
 zdef: 1
 id: nue-3a/hgzb-44
-revision: 1
+revision: 2
 vendor: Nue / 3A
 model: HGZB-44
 description: Smart light switch - 4 gang v2.0
 source: zhc devices/nue_3a.ts
 match: [{model: FB56+ZSW1JKJ2.7}]
 endpoints: {16: top_left, 17: top_right, 18: bottom_right, 19: bottom_left}
+x-configure: ["0006/0000"]

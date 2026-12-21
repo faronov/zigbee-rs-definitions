@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:14065
 zdef: 1
 id: tuya/sm0212
-revision: 1
+revision: 2
 vendor: Tuya
 model: SM0212
 description: Gas sensor
@@ -20,3 +20,4 @@ entities:
     device_class: gas
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 1)"
+x-configure: []

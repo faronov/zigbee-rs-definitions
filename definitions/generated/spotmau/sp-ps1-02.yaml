@@ -3,9 +3,10 @@
 # Source: src/devices/spotmau.ts:10
 zdef: 1
 id: spotmau/sp-ps1-02
-revision: 1
+revision: 2
 vendor: Spotmau
 model: SP-PS1-02
 description: Smart wall switch - 1 gang
 source: zhc devices/spotmau.ts
 match: [{model: "1719SP-PS1-02"}]
+x-configure: ["0006/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/ikea.ts:909
 zdef: 1
 id: ikea/e2435-e2491
-revision: 1
+revision: 2
 vendor: IKEA
 model: E2435/E2491
 description: TOFSMYGGA/GRILLPLATS smart plug (Matter)
@@ -11,3 +11,4 @@ source: zhc devices/ikea.ts
 match:
   - model: {any: ["GRILLPLATS Plug\u0000", GRILLPLATS Plug]}
 white_label: [{vendor: IKEA, model: E2435}, {vendor: IKEA, model: E2491}]
+x-configure: ["0006/0000"]

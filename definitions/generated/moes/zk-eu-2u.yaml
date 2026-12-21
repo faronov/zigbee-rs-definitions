@@ -3,10 +3,11 @@
 # Source: src/devices/moes.ts:1491
 zdef: 1
 id: moes/zk-eu-2u
-revision: 1
+revision: 2
 vendor: Moes
 model: ZK-EU-2U
 description: Zigbee 3.0 dual USB wireless socket plug
 source: zhc devices/moes.ts
 match: [{model: TS0112}]
 endpoints: {1: l1, 2: l2}
+x-configure: ["0006/0000"]

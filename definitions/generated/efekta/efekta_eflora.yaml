@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:5600
 zdef: 1
 id: efekta/efekta_eflora
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_eFlora
 description: Plant Watering Sensor with e-ink display 1.02
@@ -68,3 +68,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0408, attr: 0x0505, type: bool}
+x-configure: ["0001/0020", "0001/0021", "0400/0000", "0402/0000", "0405/0000", "0408/0000"]

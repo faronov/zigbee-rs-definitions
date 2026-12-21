@@ -3,7 +3,7 @@
 # Source: src/devices/nue_3a.ts:57
 zdef: 1
 id: nue-3a/lxn59-2s7lx1.0
-revision: 1
+revision: 2
 vendor: Nue / 3A
 model: LXN59-2S7LX1.0
 description: Smart light relay - 2 gang
@@ -11,3 +11,4 @@ source: zhc devices/nue_3a.ts
 match: [{model: LXN59-2S7LX1.0}]
 white_label: [{vendor: Zemismart, model: ZW-EU-02}]
 endpoints: {1: left, 2: right}
+x-configure: ["0006/0000"]

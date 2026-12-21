@@ -3,7 +3,7 @@
 # Source: src/devices/yandex.ts:800
 zdef: 1
 id: yandex/yndx_00529
-revision: 1
+revision: 2
 vendor: Yandex
 model: YNDX_00529
 description: Temperature and humidity and pressure sensor
@@ -12,3 +12,4 @@ match: [{model: YNDX-00529}]
 device: {ota: true}
 generic:
   patch: {battery_voltage: {enabled: true}}
+x-configure: ["0001/0021", "0402/0000", "0403/0000", "0405/0000"]

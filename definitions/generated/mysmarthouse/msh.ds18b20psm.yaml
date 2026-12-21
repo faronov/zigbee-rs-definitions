@@ -3,9 +3,10 @@
 # Source: src/devices/msh.ts:58
 zdef: 1
 id: mysmarthouse/msh.ds18b20psm
-revision: 1
+revision: 2
 vendor: MySmartHouse
 model: msh.ds18b20psm
 description: MSH outdoor thermometer with DS18B20
 source: zhc devices/msh.ts
 match: [{model: msh.ds18b20psm}]
+x-configure: ["0001/0021", "0402/0000"]

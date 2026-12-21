@@ -3,10 +3,11 @@
 # Source: src/devices/leviton.ts:122
 zdef: 1
 id: leviton/dg15s-1bw
-revision: 1
+revision: 2
 vendor: Leviton
 model: DG15S-1BW
 description: Decora smart Zigbee 3.0 certified 15A switch
 source: zhc devices/leviton.ts
 match: [{model: DG15S}]
 generic: {exclude: [power_on_behavior]}
+x-configure: ["0006/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/neo.ts:23
 zdef: 1
 id: neo/nas-wv11b6
-revision: 1
+revision: 2
 vendor: NEO
 model: NAS-WV11B6
 description: Smart water valve
@@ -22,3 +22,4 @@ entities:
     zcl: {cluster: 0xFE01, attr: 0x0003, type: enum8, mfr: 0x137F}
     value_on: 1
     value_off: 0
+x-configure: ["0001/0021", "0006/0000"]

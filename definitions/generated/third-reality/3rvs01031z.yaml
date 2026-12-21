@@ -3,7 +3,7 @@
 # Source: src/devices/third_reality.ts:1690
 zdef: 1
 id: third-reality/3rvs01031z
-revision: 2
+revision: 3
 vendor: Third Reality
 model: "3RVS01031Z"
 description: Zigbee vibration sensor
@@ -37,3 +37,4 @@ entities:
     platform: sensor
     state_class: measurement
     zcl: {cluster: 0xFFF1, attr: 0x0003, type: i16, mfr: 0x1233}
+x-configure: []

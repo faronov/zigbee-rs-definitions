@@ -3,9 +3,10 @@
 # Source: src/devices/busch_jaeger.ts:18
 zdef: 1
 id: busch-jaeger/6717-84
-revision: 1
+revision: 2
 vendor: Busch-Jaeger
 model: "6717-84"
 description: Adaptor plug
 source: zhc devices/busch_jaeger.ts
 match: [{model: PU01}]
+x-configure: ["0006/0000"]

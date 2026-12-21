@@ -3,10 +3,11 @@
 # Source: src/devices/namron.ts:1682
 zdef: 1
 id: namron/4512704
-revision: 1
+revision: 2
 vendor: Namron
 model: "4512704"
 description: Zigbee switch 400W
 source: zhc devices/namron.ts
 match: [{model: "4512704"}]
 device: {ota: true}
+x-configure: ["0006/0000"]

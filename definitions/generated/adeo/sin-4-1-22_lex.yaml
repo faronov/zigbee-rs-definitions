@@ -3,9 +3,10 @@
 # Source: src/devices/adeo.ts:454
 zdef: 1
 id: adeo/sin-4-1-22_lex
-revision: 1
+revision: 2
 vendor: ADEO
 model: SIN-4-1-22_LEX
 description: ENKI LEXMAN Access Control
 source: zhc devices/adeo.ts
 match: [{model: SIN-4-1-22_LEX}]
+x-configure: ["0006/0000"]

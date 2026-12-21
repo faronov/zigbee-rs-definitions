@@ -3,7 +3,7 @@
 # Source: src/devices/heiman.ts:3923
 zdef: 1
 id: heiman/hs15a-m
-revision: 1
+revision: 2
 vendor: Heiman
 model: HS15A-M
 description: Smart smoke alarm relabeled for zipato
@@ -15,3 +15,4 @@ entities:
     device_class: smoke
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: ["0001/0021"]

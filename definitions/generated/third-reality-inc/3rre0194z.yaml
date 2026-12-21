@@ -3,10 +3,11 @@
 # Source: src/devices/third_reality.ts:1090
 zdef: 1
 id: third-reality-inc/3rre0194z
-revision: 1
+revision: 2
 vendor: "Third Reality, Inc"
 model: "3RRE0194Z"
 description: Smart Outdoor Repeater
 source: zhc devices/third_reality.ts
 match: [{model: "3RRE0194Z"}]
 device: {ota: true}
+x-configure: ["0001/0021", "0006/0000"]

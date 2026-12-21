@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:35
 zdef: 1
 id: efekta/efekta_iaq3
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_iAQ3
 description: "CO2 Monitor with IPS TFT Display, outdoor temperature and humidity, date and time"
@@ -127,3 +127,4 @@ entities:
     zcl: {cluster: 0x040D, attr: 0x0222, type: u16}
     min: 400
     max: 5000
+x-configure: ["0400/0000", "0402/0000", "0405/0000", "040d/0000"]

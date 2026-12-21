@@ -3,10 +3,11 @@
 # Source: src/devices/bitron.ts:253
 zdef: 1
 id: smabit-bitron-video/av2010-28
-revision: 1
+revision: 2
 vendor: SMaBiT (Bitron Video)
 model: AV2010/28
 description: Wireless socket
 source: zhc devices/bitron.ts
 match:
   - model: {any: [AV2010/28, "902010/28"]}
+x-configure: ["0006/0000"]

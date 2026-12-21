@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:3400
 zdef: 1
 id: efekta/efekta_pst_v1
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_PST_V1
 description: "Water, gas smart pressure monitor"
@@ -98,3 +98,4 @@ entities:
     device_class: enum
     zcl: {cluster: 0x0403, attr: 0x0020, type: bool}
     map: {0: "FALSE", 1: "TRUE"}
+x-configure: ["0001/0021", "0402/0000"]

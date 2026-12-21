@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:3261
 zdef: 1
 id: efekta/efekta_pst_pow_v2_lr
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_PST_POW_V2_LR
 description: "Water, gas smart pressure monitor with two types of power supply V2"
@@ -100,3 +100,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0001, attr: 0x0205, type: bool}
+x-configure: ["0001/0021", "0402/0000"]

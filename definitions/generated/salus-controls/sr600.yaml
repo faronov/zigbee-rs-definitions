@@ -3,10 +3,11 @@
 # Source: src/devices/salus_controls.ts:462
 zdef: 1
 id: salus-controls/sr600
-revision: 1
+revision: 2
 vendor: Salus Controls
 model: SR600
 description: Relay switch
 source: zhc devices/salus_controls.ts
 match: [{model: SR600}]
 device: {ota: true}
+x-configure: ["0006/0000"]

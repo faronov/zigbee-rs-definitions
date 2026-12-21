@@ -16,6 +16,9 @@ const GOLDEN = path.join(ROOT, 'generator', 'test', 'golden');
 export const SAMPLE: Record<string, string> = {
     // tier A: m.numeric / m.binary settings on standard clusters
     EFEKTA_CO2_Smart_Monitor: 'A',
+    // tier A: extends that configure nothing (m.co2 and m.battery reporting
+    // off): `x-configure: []`, no generic binds or reporting
+    EFEKTA_eAir_Monitor: 'A',
     // tier A: generic tier with fixed divisors (spec example innr-sp120.yaml)
     'SP 120': 'A',
     // tier A: Philips motion sensor, manufacturer-specific attributes
@@ -48,13 +51,36 @@ export const SAMPLE: Record<string, string> = {
     E1743: 'P',
 };
 
+// x-configure lists the ZCL attributes whose reporting zhc's configure asks
+// for, only when the extends are all it does (zhc 26.144.0).
+const X_CONFIGURE: Record<string, string[] | undefined> = {
+    // m.co2 and m.battery with reporting off: configures nothing
+    EFEKTA_eAir_Monitor: [],
+    // own configure (temperature and humidity binds the generic layer stands for)
+    'H1-E': undefined,
+    // own configure (illuminance and voltage reporting, without which illuminance stays 0)
+    '069502L': undefined,
+    // own configure (an On/Off bind without reporting)
+    S31ZB: undefined,
+    // m.onOff on two endpoints the hub may classify as lights: by attribute, not entity key
+    'NUE-AUWZO2': ['0006/0000'],
+    // m.battery({voltageReporting: true}) without voltage exposed: by the reporting flags
+    'SDC-4-1-00': ['0001/0020', '0001/0021'],
+    'SDO-4-1-00': ['0001/0020', '0001/0021'],
+};
+
 const file = (model: string) => path.join(GOLDEN, `${model.replace(/[^A-Za-z0-9_.-]/g, '_')}.yaml`);
 
-test('golden definitions', async () => {
-    const {zhc, out} = await generate(ROOT, new Set(Object.keys(SAMPLE)));
-    assert.strictEqual(out.length, Object.keys(SAMPLE).length, 'every sample model exists in zhc');
+// One generation for both (zhc's definitions are prepared once per process).
+test('golden definitions; x-configure only what zhc configures', async () => {
+    const models = new Set([...Object.keys(SAMPLE), ...Object.keys(X_CONFIGURE)]);
+    const {zhc, out} = await generate(ROOT, models);
+    assert.strictEqual(out.length, models.size, 'every sample model exists in zhc');
     const update = process.env.GOLDEN_UPDATE === '1';
-    for (const o of out) {
+    for (const o of out.filter((o) => o.rec.model in X_CONFIGURE)) {
+        assert.deepStrictEqual(o.doc['x-configure'], X_CONFIGURE[o.rec.model], `${o.rec.model}: x-configure`);
+    }
+    for (const o of out.filter((o) => o.rec.model in SAMPLE)) {
         const yaml = toYaml(o.doc, header(zhc.version));
         if (update) fs.writeFileSync(file(o.rec.model), yaml);
         const expected = fs.readFileSync(file(o.rec.model), 'utf8');

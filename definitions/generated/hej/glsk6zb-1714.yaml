@@ -3,7 +3,7 @@
 # Source: src/devices/hej.ts:42
 zdef: 1
 id: hej/glsk6zb-1714
-revision: 1
+revision: 2
 vendor: Hej
 model: GLSK6ZB-1714
 description: Goqual 4 gang Switch
@@ -13,3 +13,4 @@ generic:
   exclude: [power_on_behavior]
   patch: {switch: {report: "off"}}
 endpoints: {1: top_left, 2: bottom_left, 3: top_right, 4: bottom_right}
+x-configure: []

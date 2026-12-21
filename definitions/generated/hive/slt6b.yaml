@@ -3,9 +3,10 @@
 # Source: src/devices/hive.ts:819
 zdef: 1
 id: hive/slt6b
-revision: 1
+revision: 2
 vendor: Hive
 model: SLT6b
 description: Heating thermostat remote control
 source: zhc devices/hive.ts
 match: [{model: SLT6b}]
+x-configure: ["0001/0021", "0402/0000"]

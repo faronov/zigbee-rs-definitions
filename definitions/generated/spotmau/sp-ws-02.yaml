@@ -3,9 +3,10 @@
 # Source: src/devices/spotmau.ts:34
 zdef: 1
 id: spotmau/sp-ws-02
-revision: 1
+revision: 2
 vendor: Spotmau
 model: SP-WS-02
 description: Smart wall switch - Socket
 source: zhc devices/spotmau.ts
 match: [{model: "1719SP-WS-02"}]
+x-configure: ["0006/0000"]

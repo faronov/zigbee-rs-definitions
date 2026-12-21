@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:4707
 zdef: 1
 id: efekta/efekta_iaq_s_iii
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_iAQ_S_III
 description: "Air Quality Monitor, CO2, VOC, outdoor temperature and humidity, date and time"
@@ -143,3 +143,4 @@ entities:
     zcl: {cluster: 0x000C, attr: 0x0222, type: u16}
     min: 0
     max: 500
+x-configure: ["0400/0000", "0402/0000", "0405/0000", "040d/0000"]

@@ -3,9 +3,10 @@
 # Source: src/devices/lellki.ts:58
 zdef: 1
 id: lellki/cm001
-revision: 1
+revision: 2
 vendor: LELLKI
 model: CM001
 description: Circuit switch
 source: zhc devices/lellki.ts
 match: [{model: TS011F, manufacturer: _TZ3000_twqctvna}]
+x-configure: ["0006/0000"]

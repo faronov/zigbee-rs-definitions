@@ -3,10 +3,11 @@
 # Source: src/devices/shinasystem.ts:1152
 zdef: 1
 id: shinasystem/sqm300z1
-revision: 1
+revision: 2
 vendor: ShinaSystem
 model: SQM300Z1
 description: SiHAS big button switch 1 gang
 source: zhc devices/shinasystem.ts
 match: [{model: SQM300Z1}]
 generic: {exclude: [power_on_behavior]}
+x-configure: ["0006/0000"]

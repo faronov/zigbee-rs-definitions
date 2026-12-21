@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:1992
 zdef: 1
 id: efekta/efekta_th_v1_lr
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_TH_v1_LR
 description: Temperature and humidity sensors with a signal amplifier. Simple Thermostat.
@@ -98,3 +98,4 @@ entities:
     zcl: {cluster: 0x0405, attr: 0x0222, type: u16}
     min: 0
     max: 99
+x-configure: ["0001/0020", "0001/0021", "0402/0000", "0405/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/manhot.ts:789
 zdef: 1
 id: manhot/zbc-zb1gsp
-revision: 1
+revision: 2
 vendor: Manhot
 model: ZBC-ZB1GSP
 description: DIN rail smart switch with power monitoring
@@ -122,3 +122,4 @@ entities:
     min: 10
     max: 13860
     step: 1
+x-configure: []

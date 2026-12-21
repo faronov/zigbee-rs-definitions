@@ -3,10 +3,11 @@
 # Source: src/devices/sercomm.ts:179
 zdef: 1
 id: sercomm/se-rz11
-revision: 1
+revision: 2
 vendor: Sercomm
 model: SE-RZ11
 description: Boiler control relay module used in Enel Homix system
 source: zhc devices/sercomm.ts
 match: [{model: SE-RZ11}]
 generic: {exclude: [power_on_behavior]}
+x-configure: ["0006/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/adeo.ts:514
 zdef: 1
 id: adeo/83633206
-revision: 1
+revision: 2
 vendor: ADEO
 model: "83633206"
 description: ENKI LEXMAN water leak sensor
@@ -20,3 +20,4 @@ entities:
     device_class: moisture
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 1)"
+x-configure: ["0001/0021"]

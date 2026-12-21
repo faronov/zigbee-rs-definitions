@@ -3,9 +3,10 @@
 # Source: src/devices/gledopto.ts:1258
 zdef: 1
 id: gledopto/gl-c-310p
-revision: 1
+revision: 2
 vendor: Gledopto
 model: GL-C-310P
 description: Zigbee relay switch
 source: zhc devices/gledopto.ts
 match: [{model: GL-C-310P}]
+x-configure: ["0006/0000"]

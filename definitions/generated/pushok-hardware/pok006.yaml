@@ -3,7 +3,7 @@
 # Source: src/devices/pushok.ts:457
 zdef: 1
 id: pushok-hardware/pok006
-revision: 1
+revision: 2
 vendor: PushOk Hardware
 model: POK006
 description: Battery powered garden valve
@@ -33,3 +33,4 @@ entities:
     min: 0
     max: 60
     step: 1
+x-configure: []

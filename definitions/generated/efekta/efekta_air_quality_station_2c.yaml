@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:9263
 zdef: 1
 id: efekta/efekta_air_quality_station_2c
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_Air_Quality_Station_2c
 description: "EFEKTA Air Quality Station, PM0.5, PM1.0, PM2.5, PM4.0, PM10, PM Size, CO2, VOC Index, CH2O, Temperature, Humidity, TFT display 3.2 inches."
@@ -169,3 +169,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x040D, attr: 0x0206, type: bool}
+x-configure: []

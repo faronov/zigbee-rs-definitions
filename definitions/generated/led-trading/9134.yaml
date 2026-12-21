@@ -3,7 +3,7 @@
 # Source: src/devices/led_trading.ts:68
 zdef: 1
 id: led-trading/9134
-revision: 2
+revision: 3
 vendor: LED-Trading
 model: "9134"
 description: Powerstrip with 4 sockets and USB
@@ -15,3 +15,4 @@ match:
     endpoints: {1: {}, 2: {}, 242: {}, 3: {}, 4: {}, 5: {}}
     x-priority: 1
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4, 5: l5}
+x-configure: ["0006/0000"]

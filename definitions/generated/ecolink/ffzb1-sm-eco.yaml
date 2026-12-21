@@ -3,7 +3,7 @@
 # Source: src/devices/ecolink.ts:39
 zdef: 1
 id: ecolink/ffzb1-sm-eco
-revision: 1
+revision: 2
 vendor: Ecolink
 model: FFZB1-SM-ECO
 description: "Audio Detector: Listens for the siren tone from a UL listed smoke detector in your home and sends signal to your Zigbee HUB"
@@ -19,3 +19,4 @@ entities:
     device_class: safety
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: ["0402/0000"]

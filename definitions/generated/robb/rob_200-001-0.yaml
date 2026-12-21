@@ -3,7 +3,7 @@
 # Source: src/devices/robb.ts:491
 zdef: 1
 id: robb/rob_200-001-0
-revision: 1
+revision: 2
 vendor: ROBB
 model: ROB_200-001-0
 description: Door/window sensor
@@ -16,3 +16,4 @@ entities:
     device_class: door
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: ["0001/0021"]

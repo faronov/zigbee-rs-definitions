@@ -3,7 +3,7 @@
 # Source: src/devices/schneider_electric.ts:3706
 zdef: 1
 id: schneider-electric/nh3526
-revision: 1
+revision: 2
 vendor: Schneider Electric
 model: NH3526
 description: Motion sensor with switch
@@ -23,3 +23,4 @@ entities:
     category: config
     zcl: {cluster: 0x0406, attr: 0xE003, type: u8, mfr: 0x105E}
     map: {50: Low, 75: Medium, 100: High}
+x-configure: ["0006/0000", "0400/0000", "0406/0000"]

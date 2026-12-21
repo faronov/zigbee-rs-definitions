@@ -3,7 +3,7 @@
 # Source: src/devices/lincukoo.ts:239
 zdef: 1
 id: lincukoo/szt06
-revision: 1
+revision: 2
 vendor: Lincukoo
 model: SZT06
 description: Smart mini temperature and humidity sensor
@@ -11,3 +11,4 @@ source: zhc devices/lincukoo.ts
 match: [{model: SZT06, manufacturer: LINCUKOO}]
 generic:
   patch: {battery_voltage: {enabled: true}}
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

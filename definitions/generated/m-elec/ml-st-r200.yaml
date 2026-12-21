@@ -3,9 +3,10 @@
 # Source: src/devices/m_elec.ts:31
 zdef: 1
 id: m-elec/ml-st-r200
-revision: 1
+revision: 2
 vendor: M-ELEC
 model: ML-ST-R200
 description: Stitchy switchable wall module
 source: zhc devices/m_elec.ts
 match: [{model: ML-ST-R200}]
+x-configure: ["0006/0000"]

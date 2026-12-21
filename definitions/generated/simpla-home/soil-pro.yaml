@@ -3,7 +3,7 @@
 # Source: src/devices/simpla_home.ts:14
 zdef: 1
 id: simpla-home/soil-pro
-revision: 1
+revision: 2
 vendor: Simpla Home
 model: Soil Pro
 description: Soil Pro
@@ -29,3 +29,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0010, attr: 0x0055, type: bool}
+x-configure: ["0001/0021", "0400/0000", "0402/0000", "0408/0000"]

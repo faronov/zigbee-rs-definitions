@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:7582
 zdef: 1
 id: efekta/efekta_t1_ntc10k
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_T1_NTC10K
 description: Temperature smart monitor with NTC sensor
@@ -84,3 +84,4 @@ entities:
     zcl: {cluster: 0x0402, attr: 0x0222, type: i16}
     min: -40
     max: 90
+x-configure: ["0001/0021", "0402/0000"]

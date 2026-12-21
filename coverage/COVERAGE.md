@@ -13,7 +13,7 @@ Generated from zigbee-herdsman-converters **26.144.0** (4786 definitions). Regen
 | Fully translated without templates (A + B) | 2332 | 48.7 % |
 
 - Partial definitions whose only gap is an expose without a translated converter: 68.
-- Canonical YAML written: 4111 KiB in 4786 files.
+- Canonical YAML written: 4127 KiB in 4786 files.
 - Coordinator/adapter definitions (excluded from the popularity ranking): 13.
 
 ## Vendor templates used by tier C

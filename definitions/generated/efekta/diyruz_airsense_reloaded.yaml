@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:8639
 zdef: 1
 id: efekta/diyruz_airsense_reloaded
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: DIYRuZ_AirSense_Reloaded
 description: "Air quality sensor (CO2, formaldehyde, temperature, humidity, pressure)"
@@ -105,3 +105,4 @@ entities:
     min: -100
     max: 100
     step: 1
+x-configure: ["0402/0000", "0405/0000", "040d/0000"]

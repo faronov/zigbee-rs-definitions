@@ -3,10 +3,11 @@
 # Source: src/devices/nue_3a.ts:205
 zdef: 1
 id: nue-3a/hgzb-01a
-revision: 1
+revision: 2
 vendor: Nue / 3A
 model: HGZB-01A
 description: Smart in-wall switch
 source: zhc devices/nue_3a.ts
 match:
   - model: {any: [FNB56-ZSW23HG1.1, LXN56-LC27LX1.1, LXN56-LC27LX1.3]}
+x-configure: ["0006/0000"]

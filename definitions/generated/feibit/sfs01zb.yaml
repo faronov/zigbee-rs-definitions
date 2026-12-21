@@ -3,7 +3,7 @@
 # Source: src/devices/feibit.ts:128
 zdef: 1
 id: feibit/sfs01zb
-revision: 1
+revision: 2
 vendor: Feibit
 model: SFS01ZB
 description: Power plug
@@ -11,3 +11,4 @@ source: zhc devices/feibit.ts
 match:
   - model: {any: [FB56+SKT14AL2.1, FTB56+SKT1BCW1.0]}
 generic: {exclude: [power_on_behavior]}
+x-configure: ["0006/0000"]

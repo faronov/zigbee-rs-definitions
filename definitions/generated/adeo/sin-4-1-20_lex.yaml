@@ -3,9 +3,10 @@
 # Source: src/devices/adeo.ts:421
 zdef: 1
 id: adeo/sin-4-1-20_lex
-revision: 1
+revision: 2
 vendor: ADEO
 model: SIN-4-1-20_LEX
 description: ENKI LEXMAN 3680W single output relay
 source: zhc devices/adeo.ts
 match: [{model: SIN-4-1-20_LEX}]
+x-configure: ["0006/0000"]

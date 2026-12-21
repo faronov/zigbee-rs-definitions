@@ -3,10 +3,11 @@
 # Source: src/devices/ikea.ts:916
 zdef: 1
 id: ikea/e2435-na
-revision: 1
+revision: 2
 vendor: IKEA
 model: E2435-NA
 description: TOFSMYGGA 2-gang outdoor plug (Matter)
 source: zhc devices/ikea.ts
 match: [{model: TOFSMYGGA plug outdoor}]
 endpoints: {1: "1", 2: "2"}
+x-configure: ["0006/0000"]

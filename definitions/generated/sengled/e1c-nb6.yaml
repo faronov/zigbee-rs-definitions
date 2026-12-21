@@ -3,10 +3,11 @@
 # Source: src/devices/sengled.ts:265
 zdef: 1
 id: sengled/e1c-nb6
-revision: 1
+revision: 2
 vendor: Sengled
 model: E1C-NB6
 description: Smart plug
 source: zhc devices/sengled.ts
 match: [{model: E1C-NB6}]
 device: {ota: true}
+x-configure: ["0006/0000"]

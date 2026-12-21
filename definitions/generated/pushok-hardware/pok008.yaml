@@ -3,7 +3,7 @@
 # Source: src/devices/pushok.ts:471
 zdef: 1
 id: pushok-hardware/pok008
-revision: 1
+revision: 2
 vendor: PushOk Hardware
 model: POK008
 description: Battery powered thermostat relay
@@ -41,3 +41,4 @@ entities:
       3: monitor_inverted
       4: heater_inverted
       5: cooler_inverted
+x-configure: []

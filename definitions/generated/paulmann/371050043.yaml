@@ -3,10 +3,11 @@
 # Source: src/devices/paulmann.ts:267
 zdef: 1
 id: paulmann/371050043
-revision: 1
+revision: 2
 vendor: Paulmann
 model: "371050043"
 description: Solar LED house number light
 source: zhc devices/paulmann.ts
 match: [{model: "371050043"}]
 generic: {exclude: [power_on_behavior]}
+x-configure: ["0006/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:9769
 zdef: 1
 id: sonoff/basiczbr3
-revision: 1
+revision: 2
 vendor: SONOFF
 model: BASICZBR3
 description: Zigbee smart switch
@@ -12,3 +12,4 @@ match: [{model: BASICZBR3}]
 generic:
   exclude: [power_on_behavior]
   patch: {switch: {report: "off"}}
+x-configure: []

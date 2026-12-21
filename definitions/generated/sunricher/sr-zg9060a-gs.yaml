@@ -3,7 +3,7 @@
 # Source: src/devices/sunricher.ts:1479
 zdef: 1
 id: sunricher/sr-zg9060a-gs
-revision: 1
+revision: 2
 vendor: Sunricher
 model: SR-ZG9060A-GS
 description: Smart combustible gas sensor
@@ -20,3 +20,4 @@ entities:
     device_class: gas
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 1)"
+x-configure: []

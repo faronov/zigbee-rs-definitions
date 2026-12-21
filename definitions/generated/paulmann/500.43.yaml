@@ -3,10 +3,11 @@
 # Source: src/devices/paulmann.ts:281
 zdef: 1
 id: paulmann/500.43
-revision: 1
+revision: 2
 vendor: Paulmann
 model: "500.43"
 description: SmartHome controller (Relay)
 source: zhc devices/paulmann.ts
 match: [{model: "500.43"}]
 generic: {exclude: [power_on_behavior]}
+x-configure: ["0006/0000"]

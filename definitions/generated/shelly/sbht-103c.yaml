@@ -3,7 +3,7 @@
 # Source: src/devices/shelly.ts:3767
 zdef: 1
 id: shelly/sbht-103c
-revision: 1
+revision: 2
 vendor: Shelly
 model: SBHT-103C
 description: BLU H&T display Zigbee
@@ -30,3 +30,4 @@ entities:
     zcl: {cluster: 0xFC21, attr: 0x0002, type: u24, mfr: 0x1490}
     min: 0
     max: 65535
+x-configure: ["0001/0021", "0402/0000", "0405/0000"]

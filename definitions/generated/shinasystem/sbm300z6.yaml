@@ -3,7 +3,7 @@
 # Source: src/devices/shinasystem.ts:514
 zdef: 1
 id: shinasystem/sbm300z6
-revision: 1
+revision: 2
 vendor: ShinaSystem
 model: SBM300Z6
 description: SiHAS IOT smart switch 6 gang
@@ -17,3 +17,4 @@ endpoints:
   4: top_right
   5: center_right
   6: bottom_right
+x-configure: ["0006/0000"]

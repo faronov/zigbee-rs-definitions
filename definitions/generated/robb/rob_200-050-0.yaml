@@ -3,7 +3,7 @@
 # Source: src/devices/robb.ts:118
 zdef: 1
 id: robb/rob_200-050-0
-revision: 1
+revision: 2
 vendor: ROBB
 model: ROB_200-050-0
 description: "4 port switch with 2 usb ports (no metering)"
@@ -11,3 +11,4 @@ source: zhc devices/robb.ts
 match: [{model: ROB_200-050-0}]
 white_label: [{vendor: Sunricher, model: SR-ZG9023A(EU)}]
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4, 5: l5}
+x-configure: ["0006/0000"]

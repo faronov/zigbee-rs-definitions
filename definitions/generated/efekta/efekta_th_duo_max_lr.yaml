@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:12217
 zdef: 1
 id: efekta/efekta_th_duo_max_lr
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_TH_DUO_Max_LR
 description: "Smart device with internal and external temperature and humidity sensor, АА batteries"
@@ -187,3 +187,4 @@ entities:
     zcl: {cluster: 0x0405, attr: 0x0222, type: i16}
     min: 0
     max: 99
+x-configure: ["0001/0020", "0001/0021", "0402/0000", "0405/0000"]

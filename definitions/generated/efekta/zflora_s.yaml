@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:5138
 zdef: 1
 id: efekta/zflora_s
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: zFlora_S
 description: Plant watering sensor zFlora S
@@ -70,3 +70,4 @@ entities:
     platform: switch
     category: config
     zcl: {cluster: 0x0402, attr: 0x0504, type: bool}
+x-configure: ["0001/0020", "0001/0021", "0402/0000", "0405/0000", "0408/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/dawon_dns.ts:174
 zdef: 1
 id: dawon-dns/pm-s150-zb
-revision: 1
+revision: 2
 vendor: Dawon DNS
 model: PM-S150-ZB
 description: IOT smart switch 1 gang router without neutral wire
@@ -11,3 +11,4 @@ source: zhc devices/dawon_dns.ts
 match: [{model: PM-S150-ZB}]
 device: {power: mains}
 generic: {exclude: [power_on_behavior]}
+x-configure: ["0006/0000"]

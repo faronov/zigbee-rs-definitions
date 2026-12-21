@@ -3,10 +3,11 @@
 # Source: src/devices/gewiss.ts:108
 zdef: 1
 id: gewiss/gwa1522
-revision: 1
+revision: 2
 vendor: Gewiss
 model: GWA1522
 description: Switch actuator 2 channels with input
 source: zhc devices/gewiss.ts
 match: [{model: GWA1522_Actuator_2_CH}]
 endpoints: {1: l1, 2: l2}
+x-configure: ["0006/0000"]

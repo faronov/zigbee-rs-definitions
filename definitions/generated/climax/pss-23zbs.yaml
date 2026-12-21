@@ -3,9 +3,10 @@
 # Source: src/devices/climax.ts:32
 zdef: 1
 id: climax/pss-23zbs
-revision: 1
+revision: 2
 vendor: Climax
 model: PSS-23ZBS
 description: Power plug
 source: zhc devices/climax.ts
 match: [{model: PSS_00.00.00.15TC}]
+x-configure: ["0006/0000"]

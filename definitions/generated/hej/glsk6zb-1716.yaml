@@ -3,7 +3,7 @@
 # Source: src/devices/hej.ts:66
 zdef: 1
 id: hej/glsk6zb-1716
-revision: 1
+revision: 2
 vendor: Hej
 model: GLSK6ZB-1716
 description: Goqual 6 gang Switch
@@ -19,3 +19,4 @@ endpoints:
   4: top_right
   5: center_right
   6: bottom_right
+x-configure: []

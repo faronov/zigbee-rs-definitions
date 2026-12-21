@@ -3,9 +3,10 @@
 # Source: src/devices/muller_licht.ts:111
 zdef: 1
 id: muller-licht/404017
-revision: 1
+revision: 2
 vendor: Müller Licht
 model: "404017"
 description: Smart power strip
 source: zhc devices/muller_licht.ts
 match: [{model: Smart Socket}]
+x-configure: ["0006/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:6367
 zdef: 1
 id: efekta/efekta_pixel_open_air_ii
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_Pixel_Open_Air_II
 description: "CO2 Monitor with retro LCD Display, V2"
@@ -88,3 +88,4 @@ entities:
     zcl: {cluster: 0x040D, attr: 0x0222, type: u16}
     min: 400
     max: 5000
+x-configure: ["0402/0000", "0405/0000", "040d/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/shinasystem.ts:1462
 zdef: 1
 id: shinasystem/osm-300zb
-revision: 1
+revision: 2
 vendor: ShinaSystem
 model: OSM-300ZB
 description: SiHAS Motion Sensor
@@ -14,3 +14,4 @@ device:
   ota: true
 generic:
   patch: {battery_voltage: {enabled: true}, battery: {report: "off"}}
+x-configure: ["0001/0020", "0406/0000"]

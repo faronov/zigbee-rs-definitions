@@ -3,7 +3,7 @@
 # Source: src/devices/namron.ts:2910
 zdef: 1
 id: namron/4512763
-revision: 2
+revision: 3
 vendor: Namron
 model: "4512763"
 description: Zigbee movement sensor
@@ -24,3 +24,4 @@ entities:
     device_class: occupancy
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: ["0001/0021"]

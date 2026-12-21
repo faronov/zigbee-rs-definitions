@@ -3,7 +3,7 @@
 # Source: src/devices/lincukoo.ts:976
 zdef: 1
 id: lincukoo/pze2612
-revision: 1
+revision: 2
 vendor: Lincukoo
 model: PZE2612
 description: Outdoor Smart Plug
@@ -11,3 +11,4 @@ source: zhc devices/lincukoo.ts
 match: [{model: CK-BL702-MSW-01(7011)}]
 generic: {exclude: [power_on_behavior]}
 endpoints: {1: "1", 2: "2"}
+x-configure: ["0006/0000"]

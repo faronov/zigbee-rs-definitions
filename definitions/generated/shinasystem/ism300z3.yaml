@@ -3,7 +3,7 @@
 # Source: src/devices/shinasystem.ts:957
 zdef: 1
 id: shinasystem/ism300z3
-revision: 1
+revision: 2
 vendor: ShinaSystem
 model: ISM300Z3
 description: SiHAS IOT smart inner switch 3 gang
@@ -30,3 +30,4 @@ entities:
     ep: 1
     zcl: {cluster: 0x0006, attr: 0x900F, type: u8}
     map: {0: disable, 1: enable}
+x-configure: ["0006/0000"]

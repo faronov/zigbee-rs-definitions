@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:2785
 zdef: 1
 id: efekta/efekta_th_duo
-revision: 1
+revision: 2
 vendor: EFEKTA
 model: EFEKTA_TH_DUO
 description: Smart device with internal and external temperature and humidity sensor.
@@ -102,3 +102,4 @@ entities:
     zcl: {cluster: 0x0405, attr: 0x0222, type: u16}
     min: 0
     max: 99
+x-configure: ["0001/0020", "0001/0021", "0402/0000", "0405/0000"]

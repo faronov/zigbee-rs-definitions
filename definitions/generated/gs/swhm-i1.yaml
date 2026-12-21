@@ -3,7 +3,7 @@
 # Source: src/devices/gs.ts:84
 zdef: 1
 id: gs/swhm-i1
-revision: 1
+revision: 2
 vendor: GS
 model: SWHM-I1
 description: Water leakage sensor
@@ -17,3 +17,4 @@ entities:
     device_class: moisture
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: ["0001/0021"]

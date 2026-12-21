@@ -3,7 +3,7 @@
 # Source: src/devices/lds.ts:24
 zdef: 1
 id: lds/pfmot001
-revision: 1
+revision: 2
 vendor: LDS
 model: PFMOT001
 description: Hive Pet Friendly Motion sensor
@@ -15,3 +15,4 @@ entities:
     device_class: occupancy
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
+x-configure: ["0001/0021"]

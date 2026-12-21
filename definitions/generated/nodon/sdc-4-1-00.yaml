@@ -3,7 +3,7 @@
 # Source: src/devices/nodon.ts:507
 zdef: 1
 id: nodon/sdc-4-1-00
-revision: 1
+revision: 2
 vendor: NodOn
 model: SDC-4-1-00
 description: Dry contact sensor
@@ -15,3 +15,4 @@ entities:
     platform: binary_sensor
     zcl: {cluster: 0x000F, attr: 0x0055, type: bool}
     report: [0, 3600, 1]
+x-configure: ["0001/0020", "0001/0021"]

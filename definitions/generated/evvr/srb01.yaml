@@ -3,10 +3,11 @@
 # Source: src/devices/evvr.ts:10
 zdef: 1
 id: evvr/srb01
-revision: 1
+revision: 2
 vendor: Evvr
 model: SRB01
 description: In-wall relay switch
 source: zhc devices/evvr.ts
 match:
   - model: {any: [SRB01, SRB01A]}
+x-configure: ["0006/0000"]

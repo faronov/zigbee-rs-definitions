@@ -3,7 +3,7 @@
 # Source: src/devices/feibit.ts:135
 zdef: 1
 id: feibit/sls301zb_2
-revision: 1
+revision: 2
 vendor: Feibit
 model: SLS301ZB_2
 description: Smart light switch - 2 gang
@@ -11,3 +11,4 @@ source: zhc devices/feibit.ts
 match:
   - model: {any: [FB56+ZSW1HKJ2.2, FB56+ZSW1HKJ1.1]}
 endpoints: {16: left, 17: right}
+x-configure: ["0006/0000"]

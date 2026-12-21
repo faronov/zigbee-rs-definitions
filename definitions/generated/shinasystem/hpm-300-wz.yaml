@@ -3,7 +3,7 @@
 # Source: src/devices/shinasystem.ts:1310
 zdef: 1
 id: shinasystem/hpm-300-wz
-revision: 1
+revision: 2
 vendor: ShinaSystem
 model: HPM-300-WZ
 description: SiHAS mmWave presence sensor
@@ -92,3 +92,4 @@ entities:
     zcl: {cluster: 0x0406, attr: 0x900A, type: u16}
     map: {0: clear}
     access: w
+x-configure: ["0406/0000"]

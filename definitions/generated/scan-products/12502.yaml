@@ -3,9 +3,10 @@
 # Source: src/devices/scanproducts.ts:17
 zdef: 1
 id: scan-products/12502
-revision: 1
+revision: 2
 vendor: Scan Products
 model: "12502"
 description: Zigbee 3.0 switch
 source: zhc devices/scanproducts.ts
 match: [{model: "12502"}]
+x-configure: ["0006/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:10476
 zdef: 1
 id: sonoff/s40zbtpb
-revision: 1
+revision: 2
 vendor: SONOFF
 model: S40ZBTPB
 description: "15A Zigbee smart plug"
@@ -11,3 +11,4 @@ source: zhc devices/sonoff.ts
 match: [{model: S40LITE}]
 device: {ota: true}
 generic: {exclude: [power_on_behavior]}
+x-configure: ["0006/0000"]

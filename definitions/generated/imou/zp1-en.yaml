@@ -3,7 +3,7 @@
 # Source: src/devices/imou.ts:30
 zdef: 1
 id: imou/zp1-en
-revision: 1
+revision: 2
 vendor: IMOU
 model: ZP1-EN
 description: Zigbee ZP1 PIR motion sensor
@@ -16,3 +16,4 @@ entities:
     zcl: {cluster: 0x0500, attr: 0x0002, type: map16}
     from: "bit(x, 0)"
     reset_after: "90"
+x-configure: ["0001/0021"]

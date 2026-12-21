@@ -3,7 +3,7 @@
 # Source: src/devices/openlumi.ts:11
 zdef: 1
 id: openlumi/lr-dgnwg05lm
-revision: 1
+revision: 2
 vendor: OpenLumi
 model: LR-DGNWG05LM
 description: Lumi Router (for Xiaomi DGNWG05LM)
@@ -12,3 +12,4 @@ match: [{model: openlumi.gw_router.dgnwg05lm}]
 generic:
   patch:
     device_temperature: {report: [300, 3600, 1]}
+x-configure: ["0002/0000"]

@@ -3,7 +3,7 @@
 # Source: src/devices/slacky_diy.ts:1601
 zdef: 1
 id: slacky-diy/slacky_diy_co2_sensor_r01
-revision: 1
+revision: 2
 vendor: Slacky-DIY
 model: SLACKY_DIY_CO2_SENSOR_R01
 description: Tuya CO2 sensor with custom Firmware
@@ -13,3 +13,4 @@ device: {ota: true}
 generic:
   patch:
     co2: {report: [10, 300, 0.000001]}
+x-configure: ["040d/0000"]
