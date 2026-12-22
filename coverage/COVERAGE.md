@@ -5,15 +5,15 @@ Generated from zigbee-herdsman-converters **26.144.0** (4786 definitions). Regen
 
 | Tier | Definitions | Share |
 |---|---:|---:|
-| A generic declarative (fully translated) | 1904 | 39.8 % |
+| A generic declarative (fully translated) | 1907 | 39.8 % |
 | B Tuya declarative (fully translated) | 428 | 8.9 % |
 | C vendor template (fully translated, needs a hub template) | 928 | 19.4 % |
-| P partial (some items untranslated; on demand only) | 1526 | 31.9 % |
-| **Fully translated (A + B + C)** | **3260** | **68.1 %** |
-| Fully translated without templates (A + B) | 2332 | 48.7 % |
+| P partial (some items untranslated; on demand only) | 1523 | 31.8 % |
+| **Fully translated (A + B + C)** | **3263** | **68.2 %** |
+| Fully translated without templates (A + B) | 2335 | 48.8 % |
 
 - Partial definitions whose only gap is an expose without a translated converter: 68.
-- Canonical YAML written: 4127 KiB in 4786 files.
+- Canonical YAML written: 4141 KiB in 4786 files.
 - Coordinator/adapter definitions (excluded from the popularity ranking): 13.
 
 ## Vendor templates used by tier C
@@ -96,7 +96,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 
 | Expose | Definitions |
 |---|---:|
-| `action` | 233 |
+| `action` | 227 |
 | `light` | 192 |
 | `effect` | 179 |
 | `battery` | 111 |
@@ -130,7 +130,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | tuya | 27 | 265 | 93 | 212 | 64.5 % |
 | lumi | 10 | 0 | 166 | 17 | 91.2 % |
 | innr | 119 | 0 | 0 | 1 | 99.2 % |
-| ikea | 11 | 0 | 0 | 90 | 10.9 % |
+| ikea | 14 | 0 | 0 | 87 | 13.9 % |
 | gledopto | 85 | 0 | 0 | 9 | 90.4 % |
 | efekta | 88 | 0 | 0 | 0 | 100.0 % |
 | heiman | 43 | 0 | 1 | 41 | 51.8 % |

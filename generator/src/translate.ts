@@ -8,12 +8,13 @@ import {BATTERY_CURVES, MODERN, type ExtTranslator} from './modern';
 /** zhc fingerprint `type` -> zdef match `logical_type`. */
 const LOGICAL_TYPES: Record<string, string> = {Coordinator: 'coordinator', Router: 'router', EndDevice: 'end_device'};
 import {TUYA_EXT, translateDpTable, tuyaOnEvent} from './tuya';
+import {IKEA_EXT, ikeaAction} from './ikea';
 import {VENDOR_EXT, VENDOR_NAMED, addFeature, claimForFamilies, familyOf} from './vendor';
 import {STD, STD_REASON, exposeClusters, fzClusters} from './named';
 import {isMagicPacket, replay, translateOps} from './configure';
 import {propertyOf} from './ha';
 
-const EXT: Record<string, ExtTranslator> = {...MODERN, ...TUYA_EXT, ...VENDOR_EXT};
+const EXT: Record<string, ExtTranslator> = {...MODERN, ...TUYA_EXT, ...VENDOR_EXT, ...IKEA_EXT};
 
 export interface Record_ {
     id: string;
@@ -507,6 +508,7 @@ export async function translate(zhc: Zhc, file: string, d: any): Promise<{doc: a
     const structural = (e: any) => chainOf(zhc, e).some((c) => c.fn === 'm.deviceEndpoints' || c.fn === 'm.deviceAddCustomCluster');
     for (const e of extends_) if (structural(e)) translateExtend(ctx, e);
     for (const e of extends_) if (!structural(e)) translateExtend(ctx, e);
+    ikeaAction(ctx, extends_.flatMap((e) => chainOf(zhc, e).slice(-1).map((c) => c.fn)));
     for (const it of [].concat(d.fromZigbee || [])) translateConverter(ctx, it, 'fromZigbee');
     for (const it of [].concat(d.toZigbee || [])) translateConverter(ctx, it, 'toZigbee');
     await translateConfigure(ctx, d.configure);

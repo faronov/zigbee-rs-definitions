@@ -49,6 +49,11 @@ export const SAMPLE: Record<string, string> = {
     TS011F_plug_1: 'P',
     // partial: IKEA remote (IKEA templates are not implemented yet)
     E1743: 'P',
+    // partial: IKEA remotes with arrows (Scenes commands 0x07-0x09), beside the generic on/off and level events
+    'E1524/E1810': 'P',
+    'E2001/E2002/E2313': 'P',
+    // tier A: IKEA shortcut button, events per endpoint
+    E2213: 'A',
 };
 
 // x-configure lists the ZCL attributes whose reporting zhc's configure asks
@@ -86,6 +91,44 @@ test('golden definitions; x-configure only what zhc configures', async () => {
         const expected = fs.readFileSync(file(o.rec.model), 'utf8');
         assert.strictEqual(yaml, expected, `${o.rec.model}: output differs from ${path.relative(ROOT, file(o.rec.model))}`);
         assert.strictEqual(o.rec.tier, SAMPLE[o.rec.model], `${o.rec.model}: tier`);
+    }
+});
+
+// The values of IKEA's Scenes commands are code in zhc (src/lib/ikea.ts), so
+// src/ikea.ts repeats them: they must be what zhc's converters answer.
+test('IKEA arrow and double-press values are those of zhc', async () => {
+    const zhc = require(path.join(ROOT, 'node_modules', 'zigbee-herdsman-converters'));
+    const event = (id: string, cmd: string) => {
+        const y = fs.readFileSync(path.join(ROOT, 'definitions', 'generated', 'ikea', `${id}.yaml`), 'utf8');
+        return new RegExp(`id: ${cmd}, mfr: 0x117C\\}\\n +event: "(.*)"`).exec(y)![1].replace(/\\"/g, '"');
+    };
+    const [single, hold, release] = ['commandTradfriArrowSingle', 'commandTradfriArrowHold', 'commandTradfriArrowRelease'];
+    const arrows: [string, number, string | undefined][] = [
+        [single, 256, 'arrow_right_click'], [single, 257, 'arrow_left_click'], [single, 2, undefined],
+        [hold, 3328, 'arrow_right_hold'], [release, 500, 'arrow_right_release'], [release, 0, undefined],
+        [hold, 3329, 'arrow_left_hold'], [release, 500, 'arrow_left_release'],
+    ];
+    const double: typeof arrows = [[single, 256, 'on_double'], [single, 257, 'off_double']];
+    class Endpoint { // zhc's store tells endpoints by the class name
+        ID = 1;
+        constructor(readonly deviceIeeeAddress: string) {}
+    }
+    let tsn = 0;
+    for (const [modelID, id, cases] of [['TRADFRI remote control', 'e1524-e1810', arrows], ['Remote Control N2', 'e2001-e2002-e2313', arrows],
+        ['09B9', 'e2489', double], ['09BA', 'e2490', double]] as const) {
+        const endpoint = new Endpoint(`0x${id}`);
+        const device = {ieeeAddr: `0x${id}`, modelID, manufacturerName: 'IKEA of Sweden', endpoints: [endpoint], getEndpoint: () => endpoint};
+        const d = await zhc.findByDevice(device);
+        let held = '';
+        for (const [type, value, action] of cases) {
+            const msg = {type, cluster: 'genScenes', data: {value}, device, endpoint, meta: {zclTransactionSequenceNumber: ++tsn}};
+            const c = d.fromZigbee.find((x: any) => x.cluster === 'genScenes' && [].concat(x.type).includes(type as never));
+            assert.strictEqual(c.convert(d, msg, () => {}, {}, {device})?.action, action, `${id}: zhc's action of ${type} ${value}`);
+            if (type === hold) held = action!;
+            if (!action) assert.ok(type === release || !event(id, '0x0007').includes(`${value}:`), `${id}: ${value} is no click`);
+            else if (type === release) assert.ok(event(id, '0x0009').includes(`"${held}": "${action}"`), `${id}: ${action}`);
+            else assert.ok(event(id, type === single ? '0x0007' : '0x0008').includes(`${value}: "${action}"`), `${id}: ${value} is ${action}`);
+        }
     }
 });
 

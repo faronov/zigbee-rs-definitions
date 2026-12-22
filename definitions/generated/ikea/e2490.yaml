@@ -3,7 +3,7 @@
 # Source: src/devices/ikea.ts:1056
 zdef: 1
 id: ikea/e2490
-revision: 1
+revision: 2
 vendor: IKEA
 model: E2490
 description: BILRESA remote control with scroll wheel (Matter)
@@ -11,4 +11,51 @@ source: zhc devices/ikea.ts
 match: [{model: "09BA"}]
 generic:
   patch: {battery_voltage: {enabled: true}}
-x-partial: true
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    triggers:
+      - {cmd: {cluster: 0x0006, id: 0x0000}, event: "\"off\""}
+      - {cmd: {cluster: 0x0006, id: 0x0001}, event: "\"on\""}
+      - {cmd: {cluster: 0x0006, id: 0x0002}, event: "\"toggle\""}
+      - {cmd: {cluster: 0x0006, id: 0x0040}, event: "\"off\""}
+      - {cmd: {cluster: 0x0006, id: 0x0042}, event: "\"on\""}
+      - attrs: {rate: "payload[1]"}
+        cmd: {cluster: 0x0008, id: 0x0001}
+        event: "lookup(payload[0], {0: \"brightness_move_up\", 1: \"brightness_move_down\"})"
+      - attrs: {rate: "payload[1]"}
+        cmd: {cluster: 0x0008, id: 0x0005}
+        event: "lookup(payload[0], {0: \"brightness_move_up\", 1: \"brightness_move_down\"})"
+      - attrs: {level: "null", step_size: "payload[1]", transition_time: "u16le(payload, 2)"}
+        cmd: {cluster: 0x0008, id: 0x0002}
+        event: "lookup(payload[0], {0: \"brightness_step_up\", 1: \"brightness_step_down\"})"
+      - attrs: {step_size: "payload[1]", transition_time: "u16le(payload, 2)"}
+        cmd: {cluster: 0x0008, id: 0x0006}
+        event: "lookup(payload[0], {0: \"brightness_step_up\", 1: \"brightness_step_down\"})"
+      - {cmd: {cluster: 0x0008, id: 0x0003}, event: "\"brightness_stop\""}
+      - {cmd: {cluster: 0x0008, id: 0x0007}, event: "\"brightness_stop\""}
+      - attrs: {level: "payload[0]", transition_time: "u16le(payload, 1)"}
+        cmd: {cluster: 0x0008, id: 0x0000}
+        event: "\"brightness_move_to_level\""
+      - attrs: {level: "payload[0]", transition_time: "u16le(payload, 1)"}
+        cmd: {cluster: 0x0008, id: 0x0004}
+        event: "\"brightness_move_to_level\""
+      - attrs: {group: "u16le(payload, 0)", scene: "payload[2]"}
+        cmd: {cluster: 0x0005, id: 0x0005}
+        event: "\"recall_scene\""
+      - cmd: {cluster: 0x0005, id: 0x0007, mfr: 0x117C}
+        event: "lookup(u16le(payload, 0), {256: \"on_double\", 257: \"off_double\"})"
+    event_types:
+      - "off"
+      - "on"
+      - toggle
+      - brightness_move_up
+      - brightness_move_down
+      - brightness_step_up
+      - brightness_step_down
+      - brightness_stop
+      - brightness_move_to_level
+      - recall_scene
+      - off_double
+      - on_double
