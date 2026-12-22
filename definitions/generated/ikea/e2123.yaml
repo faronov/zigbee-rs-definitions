@@ -3,7 +3,7 @@
 # Source: src/devices/ikea.ts:1157
 zdef: 1
 id: ikea/e2123
-revision: 1
+revision: 2
 vendor: IKEA
 model: E2123
 description: "SYMFONISK sound remote, gen 2"
@@ -15,4 +15,67 @@ generic:
 endpoints: {2: "1", 3: "2"}
 configure:
   - bind: {clusters: [0x0020]}
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    ep: 1
+    triggers:
+      - {cmd: {cluster: 0x0006, id: 0x0000}, event: "\"off\""}
+      - {cmd: {cluster: 0x0006, id: 0x0001}, event: "\"on\""}
+      - {cmd: {cluster: 0x0006, id: 0x0002}, event: "\"toggle\""}
+      - {cmd: {cluster: 0x0006, id: 0x0040}, event: "\"off\""}
+      - {cmd: {cluster: 0x0006, id: 0x0042}, event: "\"on\""}
+      - attrs: {rate: "payload[1]"}
+        cmd: {cluster: 0x0008, id: 0x0001}
+        event: "lookup(payload[0], {0: \"brightness_move_up\", 1: \"brightness_move_down\"})"
+      - attrs: {rate: "payload[1]"}
+        cmd: {cluster: 0x0008, id: 0x0005}
+        event: "lookup(payload[0], {0: \"brightness_move_up\", 1: \"brightness_move_down\"})"
+      - attrs: {level: "null", step_size: "payload[1]", transition_time: "u16le(payload, 2)"}
+        cmd: {cluster: 0x0008, id: 0x0002}
+        event: "lookup(payload[0], {0: \"brightness_step_up\", 1: \"brightness_step_down\"})"
+      - attrs: {step_size: "payload[1]", transition_time: "u16le(payload, 2)"}
+        cmd: {cluster: 0x0008, id: 0x0006}
+        event: "lookup(payload[0], {0: \"brightness_step_up\", 1: \"brightness_step_down\"})"
+      - {cmd: {cluster: 0x0008, id: 0x0003}, event: "\"brightness_stop\""}
+      - {cmd: {cluster: 0x0008, id: 0x0007}, event: "\"brightness_stop\""}
+      - attrs: {level: "payload[0]", transition_time: "u16le(payload, 1)"}
+        cmd: {cluster: 0x0008, id: 0x0000}
+        event: "\"brightness_move_to_level\""
+      - attrs: {level: "payload[0]", transition_time: "u16le(payload, 1)"}
+        cmd: {cluster: 0x0008, id: 0x0004}
+        event: "\"brightness_move_to_level\""
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0001, mfr: 0x117C}, event: "\"dots_1_initial_press\""}
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0002, mfr: 0x117C}, event: "\"dots_1_long_press\""}
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0003, mfr: 0x117C}, event: "\"dots_1_short_release\""}
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0004, mfr: 0x117C}, event: "\"dots_1_long_release\""}
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0006, mfr: 0x117C}, event: "\"dots_1_double_press\""}
+      - {cmd: {ep: 3, cluster: 0xFC80, id: 0x0001, mfr: 0x117C}, event: "\"dots_2_initial_press\""}
+      - {cmd: {ep: 3, cluster: 0xFC80, id: 0x0002, mfr: 0x117C}, event: "\"dots_2_long_press\""}
+      - {cmd: {ep: 3, cluster: 0xFC80, id: 0x0003, mfr: 0x117C}, event: "\"dots_2_short_release\""}
+      - {cmd: {ep: 3, cluster: 0xFC80, id: 0x0004, mfr: 0x117C}, event: "\"dots_2_long_release\""}
+      - {cmd: {ep: 3, cluster: 0xFC80, id: 0x0006, mfr: 0x117C}, event: "\"dots_2_double_press\""}
+      - cmd: {cluster: 0xFC7F, id: 0x0001}
+        event: "\"dots_\" + str(payload[0]) + \"_\" + lookup(payload[1], {1: \"initial_press\", 2: \"double_press\", 3: \"long_press\"})"
+    event_types:
+      - "off"
+      - "on"
+      - toggle
+      - brightness_move_up
+      - brightness_move_down
+      - brightness_step_up
+      - brightness_step_down
+      - brightness_stop
+      - brightness_move_to_level
+      - dots_1_initial_press
+      - dots_1_long_press
+      - dots_1_short_release
+      - dots_1_long_release
+      - dots_1_double_press
+      - dots_2_initial_press
+      - dots_2_long_press
+      - dots_2_short_release
+      - dots_2_long_release
+      - dots_2_double_press
 x-partial: true

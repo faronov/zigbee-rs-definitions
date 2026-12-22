@@ -91,7 +91,8 @@ translated but needing a vendor template in the hub, P partial.
 Lumi and Tuya are *families*: one template per family with the zhc helpers as
 features, so the hub can port zhc's `lumi.ts`/`tuya.ts` helpers one by one and
 the coverage report ranks them. Helpers with code arguments stay untranslated.
-Ledvance and IKEA (next by the ranking) are not templated yet.
+Ledvance and IKEA (next by the ranking) are not templated yet; the button
+events of IKEA remotes need no template (`src/ikea.ts`, contract 11).
 
 ## Contract with the hub (what the generated definitions assume)
 
@@ -136,6 +137,17 @@ they should become explicit in the hub spec / `zdef-core`.
 10. **Codecs** named by the generator: `tuya_schedule_day {day, transitions[,
    variant]}`, `tuya_schedule_week {variant: multi_dp|single_dp|trv602z|trv603wz,
    transitions, scale, min, max}`, `utf16be_hex`.
+
+11. **IKEA remotes** (`src/ikea.ts`): a definition's `action` entity replaces
+    the generic one, so it repeats the generic events of the clusters the
+    definition handles, under their generic names, and adds zhc's names for
+    the manufacturer commands (`arrow_left_click`, `1_initial_press`,
+    `on_double`, ...). A command fires one event: where zhc renames a
+    standard one (`brightness_up_click`, `volume_up`, ...), the generic name
+    stays and the definition is partial. An arrow's release names no arrow;
+    `last` (the entity's previous event) gives it. The `on` a STYRBAR sends
+    while an arrow is held needs the time since another command, which no
+    expression has: it is not suppressed (zigbee-rs-hub#415).
 
 Vocabulary used beyond the spec's examples: climate parts `preset`,
 `fan_mode`, `target_temperature_high`; light parts `on_off`, `brightness`,

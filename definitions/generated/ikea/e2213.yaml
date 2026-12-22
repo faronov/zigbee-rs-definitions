@@ -3,7 +3,7 @@
 # Source: src/devices/ikea.ts:1189
 zdef: 1
 id: ikea/e2213
-revision: 1
+revision: 2
 vendor: IKEA
 model: E2213
 description: SOMRIG shortcut button
@@ -15,4 +15,32 @@ generic:
 endpoints: {1: "1", 2: "2"}
 configure:
   - bind: {clusters: [0x0020]}
-x-partial: true
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    ep: 1
+    triggers:
+      - {cmd: {ep: 1, cluster: 0xFC80, id: 0x0001, mfr: 0x117C}, event: "\"1_initial_press\""}
+      - {cmd: {ep: 1, cluster: 0xFC80, id: 0x0002, mfr: 0x117C}, event: "\"1_long_press\""}
+      - {cmd: {ep: 1, cluster: 0xFC80, id: 0x0003, mfr: 0x117C}, event: "\"1_short_release\""}
+      - {cmd: {ep: 1, cluster: 0xFC80, id: 0x0004, mfr: 0x117C}, event: "\"1_long_release\""}
+      - {cmd: {ep: 1, cluster: 0xFC80, id: 0x0006, mfr: 0x117C}, event: "\"1_double_press\""}
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0001, mfr: 0x117C}, event: "\"2_initial_press\""}
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0002, mfr: 0x117C}, event: "\"2_long_press\""}
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0003, mfr: 0x117C}, event: "\"2_short_release\""}
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0004, mfr: 0x117C}, event: "\"2_long_release\""}
+      - {cmd: {ep: 2, cluster: 0xFC80, id: 0x0006, mfr: 0x117C}, event: "\"2_double_press\""}
+      - cmd: {cluster: 0xFC7F, id: 0x0001}
+        event: "str(payload[0]) + \"_\" + lookup(payload[1], {1: \"initial_press\", 2: \"double_press\", 3: \"long_press\"})"
+    event_types:
+      - "1_initial_press"
+      - "1_long_press"
+      - "1_short_release"
+      - "1_long_release"
+      - "1_double_press"
+      - "2_initial_press"
+      - "2_long_press"
+      - "2_short_release"
+      - "2_long_release"
+      - "2_double_press"
