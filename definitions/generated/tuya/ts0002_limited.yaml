@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:10282
 zdef: 1
 id: tuya/ts0002_limited
-revision: 2
+revision: 3
 vendor: Tuya
 model: TS0002_limited
 description: "2 gang switch module"
@@ -30,6 +30,38 @@ white_label:
   - {vendor: Homeetec, model: "37022463-1", manufacturer: [_TZ3000_in5qxhtt]}
   - {vendor: RoomsAI, model: "37022463-2", manufacturer: [_TZ3000_ogpla3lh]}
   - {vendor: Rely Electronics, model: _TZ3000_dershnvx, manufacturer: [_TZ3000_dershnvx]}
+generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2}
 tuya: {magic_packet: true}
-x-partial: true
+templates:
+  - name: tuya
+    params:
+      features:
+        tuya_on_off:
+          endpoints: [l1, l2]
+          indicatorMode: true
+          onOffCountdown: true
+          powerOnBehavior: false
+          switchType: true
+entities:
+  - key: power_on_behavior
+    platform: select
+    category: config
+    ep: 1
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_dershnvx\": true, \"_TZ3000_mtnpt6ws\": true, \"_TZ3000_sjb7pafq\": true}, false)"
+  - key: power_on_behavior
+    platform: select
+    category: config
+    ep: 2
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_dershnvx\": true, \"_TZ3000_mtnpt6ws\": true, \"_TZ3000_sjb7pafq\": true}, false)"
+  - key: backlight_mode
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x5000, type: enum8}
+    value_on: 1
+    value_off: 0
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_dershnvx\": false}, true)"

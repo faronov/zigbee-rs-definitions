@@ -3,7 +3,7 @@
 # Source: src/devices/bosch.ts:719
 zdef: 1
 id: bosch/bth-ra
-revision: 1
+revision: 2
 vendor: Bosch
 model: BTH-RA
 description: Radiator thermostat II
@@ -12,6 +12,26 @@ match:
   - model: {any: [RBSH-TRV0-ZB-EU, RBSH-TRV1-ZB-EU]}
 device: {ota: true}
 entities:
+  - key: setpoint_change_source
+    platform: sensor
+    device_class: enum
+    category: diagnostic
+    zcl: {cluster: 0x0201, attr: 0x0030, type: enum8}
+    map: {0: manual, 1: schedule, 2: externally}
+    report: [0, 65000, 0]
+  - key: operating_mode
+    platform: select
+    category: config
+    zcl: {cluster: 0x0201, attr: 0x4007, type: enum8, mfr: 0x1209}
+    map: {0: schedule, 1: manual, 5: pause}
+    report: [0, 65000, 0]
+  - key: window_detection
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0201, attr: 0x4042, type: enum8, mfr: 0x1209}
+    value_on: 1
+    value_off: 0
+    report: [0, 65000, 0]
   - key: remote_temperature
     platform: number
     unit: °C
@@ -21,6 +41,13 @@ entities:
     min: 0
     max: 35
     step: 0.2
+  - key: child_lock
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0204, attr: 0x0001, type: enum8}
+    value_on: 1
+    value_off: 0
+    report: [0, 65000, 0]
   - key: display_brightness
     platform: number
     unit: "%"

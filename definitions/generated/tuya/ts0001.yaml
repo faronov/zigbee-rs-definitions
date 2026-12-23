@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:10124
 zdef: 1
 id: tuya/ts0001
-revision: 3
+revision: 4
 vendor: Tuya
 model: TS0001
 description: "1 gang switch"
@@ -32,4 +32,30 @@ white_label:
   - {vendor: Moes, model: ZS-US1-LN, manufacturer: [_TZ3000_bzzgvet0]}
   - {vendor: Mowe, model: MW786Z, manufacturer: [_TZ3000_cb3aangp]}
 tuya: {magic_packet: true}
+entities:
+  - key: power_on_behavior
+    platform: select
+    category: config
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_bzzgvet0\": true, \"_TZ3000_p26flek3\": true, \"_TZ3000_ysiog9xi\": true}, false)"
+  - key: switch_type
+    platform: select
+    category: config
+    zcl: {cluster: 0xE001, attr: 0xD030, type: enum8}
+    map: {0: toggle, 1: state, 2: momentary}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_bzzgvet0\": true, \"_TZ3000_p26flek3\": true, \"_TZ3000_udl7uyd2\": true, \"_TZ3000_ysiog9xi\": true}, false)"
+  - key: indicator_mode
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8001, type: enum8}
+    map: {0: "off", 1: off/on, 2: on/off, 3: "on"}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_p26flek3\": true, \"_TZ3000_udl7uyd2\": true}, false)"
+  - key: backlight_mode
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x5000, type: enum8}
+    value_on: 1
+    value_off: 0
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_bzzgvet0\": true, \"_TZ3000_p26flek3\": true, \"_TZ3000_udl7uyd2\": true}, false)"
 x-partial: true

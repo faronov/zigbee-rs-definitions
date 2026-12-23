@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:10688
 zdef: 1
 id: tuya/ts0001_switch_module
-revision: 2
+revision: 3
 vendor: Tuya
 model: TS0001_switch_module
 description: "1 gang switch module"
@@ -33,5 +33,30 @@ white_label:
   - {vendor: AVATTO, model: ZBTS60-01, manufacturer: [_TZ3000_xfxpoxe0]}
   - {vendor: Moes, model: ZM4LT1, manufacturer: [_TZ3000_afgzktgb]}
   - {vendor: Nous, model: B6Z, manufacturer: [_TZ3000_qamj2vnn]}
+generic: {exclude: [power_on_behavior]}
 tuya: {magic_packet: true}
+entities:
+  - key: power_outage_memory
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8002, type: enum8}
+    map: {0: "off", 1: "on", 2: restore}
+  - key: switch_type
+    platform: select
+    category: config
+    zcl: {cluster: 0xE001, attr: 0xD030, type: enum8}
+    map: {0: toggle, 1: state, 2: momentary}
+  - key: indicator_mode
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8001, type: enum8}
+    map: {0: "off", 1: off/on, 2: on/off, 3: "on"}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_xfxpoxe0\": false}, true)"
+  - key: backlight_mode
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x5000, type: enum8}
+    value_on: 1
+    value_off: 0
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_xfxpoxe0\": true}, false)"
 x-partial: true

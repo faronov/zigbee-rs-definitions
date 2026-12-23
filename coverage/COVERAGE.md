@@ -7,13 +7,13 @@ Generated from zigbee-herdsman-converters **26.144.0** (4786 definitions). Regen
 |---|---:|---:|
 | A generic declarative (fully translated) | 1907 | 39.8 % |
 | B Tuya declarative (fully translated) | 428 | 8.9 % |
-| C vendor template (fully translated, needs a hub template) | 928 | 19.4 % |
-| P partial (some items untranslated; on demand only) | 1523 | 31.8 % |
-| **Fully translated (A + B + C)** | **3263** | **68.2 %** |
+| C vendor template (fully translated, needs a hub template) | 925 | 19.3 % |
+| P partial (some items untranslated; on demand only) | 1526 | 31.9 % |
+| **Fully translated (A + B + C)** | **3260** | **68.1 %** |
 | Fully translated without templates (A + B) | 2335 | 48.8 % |
 
 - Partial definitions whose only gap is an expose without a translated converter: 68.
-- Canonical YAML written: 4141 KiB in 4786 files.
+- Canonical YAML written: 4158 KiB in 4786 files.
 - Coordinator/adapter definitions (excluded from the popularity ranking): 13.
 
 ## Vendor templates used by tier C
@@ -21,7 +21,7 @@ Generated from zigbee-herdsman-converters **26.144.0** (4786 definitions). Regen
 | Template | Definitions |
 |---|---:|
 | `hue_light` | 587 |
-| `tuya` | 175 |
+| `tuya` | 172 |
 | `lumi` | 166 |
 
 ## Top untranslated items
@@ -53,7 +53,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | 20 | namron.toZigbee.namron_thermostat_child_lock | 19 | 0 | `src/lib/namron.ts:409` |
 | 21 | sunricher.extend.externalSwitchType | 19 | 0 | `src/devices/iluminize.ts:17`, `src/devices/iluminize.ts:24`, `src/devices/nordtronic.ts:51` |
 | 22 | tz.ballast_config | 19 | 0 | `src/converters/toZigbee.ts:894` |
-| 23 | tuya.modernExtend.tuyaOnOff | 17 | 0 | `src/devices/tuya.ts:5617`, `src/devices/tuya.ts:10125`, `src/devices/tuya.ts:10239` |
+| 23 | tuya.modernExtend.tuyaOnOff inchingSwitch | 16 | 4 | `src/devices/nova_digital.ts:17`, `src/devices/tuya.ts:5617`, `src/devices/tuya.ts:10125` |
 | 24 | tz.thermostat_outdoor_temperature | 16 | 0 | `src/converters/toZigbee.ts:1825` |
 | 25 | tz.thermostat_programming_operation_mode | 16 | 0 | `src/converters/toZigbee.ts:1735` |
 | 26 | fingerprint | 15 | 2 |  |
@@ -86,11 +86,11 @@ translated if only this item is implemented. Locations are zhc source lines from
 | 53 | legrand.tzLegrand.legrand_device_mode | 8 | 0 | `src/lib/legrand.ts:410` |
 | 54 | m.binary (attribute … of cluster genOnOff unknown) | 8 | 0 | `src/devices/easyiot.ts:1129` |
 | 55 | tz.thermostat_relay_status_log | 8 | 0 | `src/converters/toZigbee.ts:1953` |
-| 56 | m.iasGetPanelStatusResponse | 7 | 0 | `src/devices/centralite.ts:275`, `src/devices/develco.ts:1483`, `src/devices/hive.ts:161` |
-| 57 | m.lightingBallast | 7 | 0 | `src/devices/gewiss.ts:256`, `src/devices/legrand.ts:1002`, `src/devices/schneider_electric.ts:2704` |
-| 58 | tz.lock_sound_volume | 7 | 0 | `src/converters/toZigbee.ts:429` |
-| 59 | m.iasArmCommandDefaultResponse | 6 | 6 | `src/devices/adeo.ts:101`, `src/devices/adeo.ts:111`, `src/devices/feibit.ts:181` |
-| 60 | Tuya value converter: lookup map is a function of the device options | 6 | 0 | `src/lib/tuya.ts:1527` |
+| 56 | tuya.modernExtend.tuyaOnOff onOffCountdown | 7 | 1 | `src/devices/tuya.ts:10125`, `src/devices/tuya.ts:10239`, `src/devices/tuya.ts:10422` |
+| 57 | m.iasGetPanelStatusResponse | 7 | 0 | `src/devices/centralite.ts:275`, `src/devices/develco.ts:1483`, `src/devices/hive.ts:161` |
+| 58 | m.lightingBallast | 7 | 0 | `src/devices/gewiss.ts:256`, `src/devices/legrand.ts:1002`, `src/devices/schneider_electric.ts:2704` |
+| 59 | tz.lock_sound_volume | 7 | 0 | `src/converters/toZigbee.ts:429` |
+| 60 | m.iasArmCommandDefaultResponse | 6 | 6 | `src/devices/adeo.ts:101`, `src/devices/adeo.ts:111`, `src/devices/feibit.ts:181` |
 
 ## Most dropped exposes
 
@@ -100,15 +100,15 @@ translated if only this item is implemented. Locations are zhc source lines from
 | `light` | 192 |
 | `effect` | 179 |
 | `battery` | 111 |
-| `power_on_behavior` | 104 |
-| `voltage` | 73 |
+| `power_on_behavior` | 99 |
+| `voltage` | 71 |
 | `battery_low` | 67 |
 | `climate` | 61 |
-| `switch` | 60 |
-| `power` | 60 |
-| `child_lock` | 56 |
-| `energy` | 56 |
-| `current` | 54 |
+| `power` | 58 |
+| `energy` | 54 |
+| `switch` | 53 |
+| `current` | 52 |
+| `child_lock` | 50 |
 | `action_user` | 47 |
 | `pin_code` | 45 |
 | `color_options` | 44 |
@@ -127,7 +127,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | File | A | B | C | P | Full |
 |---|---:|---:|---:|---:|---:|
 | philips | 6 | 0 | 587 | 21 | 96.6 % |
-| tuya | 27 | 265 | 93 | 212 | 64.5 % |
+| tuya | 27 | 265 | 91 | 214 | 64.2 % |
 | lumi | 10 | 0 | 166 | 17 | 91.2 % |
 | innr | 119 | 0 | 0 | 1 | 99.2 % |
 | ikea | 14 | 0 | 0 | 87 | 13.9 % |
@@ -236,7 +236,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | lellki | 3 | 2 | 3 | 0 | 100.0 % |
 | manhot | 1 | 7 | 0 | 0 | 100.0 % |
 | nordtronic | 7 | 0 | 0 | 1 | 87.5 % |
-| nova_digital | 0 | 7 | 1 | 0 | 100.0 % |
+| nova_digital | 0 | 7 | 0 | 1 | 87.5 % |
 | rgb_genie | 7 | 0 | 0 | 1 | 87.5 % |
 | vimar | 8 | 0 | 0 | 0 | 100.0 % |
 | visonic | 7 | 0 | 0 | 1 | 87.5 % |

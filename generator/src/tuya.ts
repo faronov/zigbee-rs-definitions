@@ -1,7 +1,7 @@
 // Tuya: tuyaBase flags, dp* extends, DP tables (meta.tuyaDatapoints) and
 // their value converters (spec 10, 17.2).
 import type {Call} from './zhc';
-import {Ctx, baseEntity, checkArgs, untr} from './ctx';
+import {Ctx, baseEntity, checkArgs, hasCode, untr} from './ctx';
 import {HVAC_ACTION, HVAC_MODES, propertyOf} from './ha';
 import type {ExtTranslator} from './modern';
 import {VENDOR_NAMED, addTemplate, addFeature} from './vendor';
@@ -14,14 +14,15 @@ const fnSrc = (f: any) => (typeof f === 'function' ? Function.prototype.toString
 export const tuyaBase: ExtTranslator = (ctx, call) => {
     const a = call.args[0] || {};
     checkArgs('tuya.modernExtend.tuyaBase', a, ['dp', 'queryOnDeviceAnnounce', 'queryOnConfigure', 'bindBasicOnConfigure', 'queryIntervalSeconds',
-        'forceTimeUpdates', 'timeStart', 'mcuVersionRequestOnConfigure', 'respondToMcuVersionResponse']);
+        'forceTimeUpdates', 'timeStart', 'mcuVersionRequestOnConfigure', 'respondToMcuVersionResponse'], ['queryOnDeviceAnnounce']);
     ctx.flags.add('tuya');
     ctx.tuya.magic_packet = true; // tuyaBase always runs configureMagicPacket
     if (a.timeStart && a.timeStart !== 'off') ctx.tuya.time_sync = String(a.timeStart);
     if (a.forceTimeUpdates) ctx.tuya.force_time_sync_s = 3600;
     const q: any[] = [];
     if (a.queryOnConfigure) q.push('configure');
-    if (a.queryOnDeviceAnnounce) q.push('announce');
+    if (typeof a.queryOnDeviceAnnounce === 'function') ctx.leaveOut(call, 'queryOnDeviceAnnounce', 'a device predicate (code)');
+    else if (a.queryOnDeviceAnnounce) q.push('announce');
     if (a.queryIntervalSeconds !== undefined) q.push({interval_s: a.queryIntervalSeconds});
     if (q.length) ctx.tuya.query = q;
     if (a.bindBasicOnConfigure) ctx.tuya.bind_basic = true;
@@ -634,7 +635,14 @@ export const TUYA_EXT: Record<string, ExtTranslator> = {
 export type {Call};
 
 // tuya.modernExtend.tuyaOnOff: On/Off plus Tuya attributes on standard and
-// Tuya clusters (spec 10.4).
+// Tuya clusters (spec 10.4). Its options:
+// - a countdown is set with a command (On With Timed Off), which only the hub's
+//   `tuya` template (`tuya_on_off`) does. The template takes literal options:
+//   with an unconditional countdown it gets all of those;
+// - options for some manufacturer names (functions) become entities with
+//   `present_if`; so do the literal ones when no template is needed;
+// - inching (all devices) and a countdown for some manufacturer names (the
+//   template has no condition) are left out: the definition is partial for them.
 const ONOFF_SELECTS: Record<string, {key: string; cluster: string; attr: string; map: Record<number, string>; type?: string}> = {
     powerOnBehavior: {key: 'power_on_behavior', cluster: 'genOnOff', attr: 'moesStartUpOnOff', map: {0: 'off', 1: 'on', 2: 'previous'}},
     powerOutageMemory: {key: 'power_outage_memory', cluster: 'genOnOff', attr: 'moesStartUpOnOff', map: {0: 'off', 1: 'on', 2: 'restore'}},
@@ -656,11 +664,40 @@ const tuyaOnOff: ExtTranslator = (ctx, call, ext) => {
         'powerOnBehavior3', 'powerOnBehavior', 'switchType', 'switchTypeButton', 'switchTypeCurtain', 'backlightModeLowMediumHigh', 'backlightModeOffNormalInverted',
         'indicatorModeNoneRelayPos', 'electricalMeasurements', 'electricalMeasurementsFzConverter', 'switchMode', 'endpoints'],
         ['electricalMeasurementsFzConverter', 'onOffCountdown', 'indicatorMode', 'powerOutageMemory', 'childLock', 'inchingSwitch', 'backlightModeOffOn',
-            'powerOnBehavior2', 'switchType', 'switchTypeButton']);
+            'powerOnBehavior', 'powerOnBehavior2', 'switchType', 'switchTypeButton']);
+    if (a.onOffCountdown === true && !a.inchingSwitch && !Object.values(a).some((v) => hasCode(v))) {
+        // Nothing but literal options: the template implements the whole extend.
+        untr('tuya.tuyaOnOff: onOffCountdown (countdown is set with On With Timed Off; no command-based number binding in v1)');
+    }
     const emFz = a.electricalMeasurementsFzConverter;
     const emName = emFz ? ctx.zhc.named.get(emFz) : undefined;
     if (emName === 'tuya.fz.TS011F_electrical_measurement') addTemplate(ctx, 'tuya_metering_zero_debounce');
     else if (emFz && emName !== 'fz.electrical_measurement') untr(`tuya.tuyaOnOff: electrical measurement converter ${emName ?? '(custom)'}`);
+    const leftOut = new Set<string>();
+    if (a.inchingSwitch) {
+        ctx.leaveOut(call, 'inchingSwitch', 'raw structure on a Tuya cluster');
+        leftOut.add('inching_control_set');
+    }
+    if (typeof a.onOffCountdown === 'function') {
+        ctx.leaveOut(call, 'onOffCountdown', 'a countdown for some manufacturer names only (no command-based number binding, no condition on the template)');
+        leftOut.add('countdown');
+    }
+    const byTemplate = a.onOffCountdown === true;
+    delete a.inchingSwitch;
+    delete a.onOffCountdown;
+    // zhc reads a powerOnBehavior function only beside powerOnBehavior2.
+    if (typeof a.powerOnBehavior === 'function' && !a.powerOnBehavior2) a.powerOnBehavior = true;
+    if (byTemplate) {
+        const literal: any = {onOffCountdown: true};
+        for (const [k, v] of Object.entries(a)) {
+            if (hasCode(v)) continue;
+            literal[k] = v;
+            if (k !== 'endpoints') delete a[k];
+        }
+        // Conditional power-on settings replace zhc's default one.
+        if (a.powerOutageMemory || a.powerOnBehavior2) literal.powerOnBehavior = false;
+        addFeature(ctx, 'tuya', call.fn, [literal]);
+    }
     const cond: Record<string, string | undefined> = {};
     for (const [k, v] of Object.entries(a)) {
         if (typeof v === 'function' && k !== 'electricalMeasurementsFzConverter') {
@@ -668,8 +705,6 @@ const tuyaOnOff: ExtTranslator = (ctx, call, ext) => {
             a[k] = true;
         }
     }
-    if (a.onOffCountdown) untr('tuya.tuyaOnOff: onOffCountdown (countdown is set with On With Timed Off; no command-based number binding in v1)');
-    if (a.inchingSwitch) untr('tuya.tuyaOnOff: inchingSwitch (raw Tuya cluster attribute)');
     const eps: (number | undefined)[] = a.endpoints ? ctx.epsFor(a.endpoints) : [undefined];
     const zcl = (cluster: string, attr: string) => {
         const r = ctx.zcl.attr(cluster, attr, ctx.customClusters);
@@ -679,17 +714,22 @@ const tuyaOnOff: ExtTranslator = (ctx, call, ext) => {
     const flags: string[] = [];
     if (a.powerOutageMemory || a.powerOnBehavior2) {
         if (a.powerOnBehavior2) flags.push('powerOnBehavior2');
+        // One On/Off attribute for all gangs (zhc power_on_behavior_1_global).
+        if (a.powerOnBehavior2 && cond.powerOnBehavior) flags.push('powerOnBehavior');
         if (a.powerOutageMemory) flags.push('powerOutageMemory');
     } else if (a.powerOnBehavior3) {
         for (const ep of eps) ctx.addEntity({key: 'power_on_behavior', platform: 'select', category: 'config', ...(ep !== undefined ? {ep} : {}),
             zcl: {cluster: 0xef00, attr: 0x4002, type: 'enum8'}, map: {0: 'off', 1: 'on', 2: 'previous'}});
-    } else if (a.powerOnBehavior !== false) flags.push('powerOnBehavior');
+    } else if (a.powerOnBehavior !== false && !byTemplate) flags.push('powerOnBehavior');
     for (const k of ['switchType', 'switchTypeButton', 'switchTypeCurtain', 'backlightModeLowMediumHigh', 'backlightModeOffNormalInverted', 'indicatorMode',
         'indicatorModeNoneRelayPos', 'switchMode']) if (a[k]) flags.push(k);
-    ctx.generic.exclude.add('power_on_behavior');
+    // Tuya's power-on setting replaces the generic one (0x4003). One of the
+    // same key and endpoint does so in the hub by itself: when only some
+    // manufacturer names have it, the others keep what the generic tier finds.
+    if (byTemplate || flags.includes('powerOutageMemory') || cond.powerOnBehavior || !cond.powerOnBehavior2) ctx.generic.exclude.add('power_on_behavior');
     for (const f of flags) {
         const s = ONOFF_SELECTS[f];
-        const perEp = ['powerOnBehavior', 'powerOnBehavior2', 'switchMode'].includes(f) ? eps : [undefined];
+        const perEp = ['powerOnBehavior', 'powerOnBehavior2', 'switchMode'].includes(f) && !(f === 'powerOnBehavior' && cond[f]) ? eps : [undefined];
         for (const ep of perEp) {
             ctx.addEntity({key: s.key, platform: 'select', category: 'config', ...(ep !== undefined ? {ep} : {}), zcl: zcl(s.cluster, s.attr), map: s.map,
                 ...(cond[f] ? {present_if: cond[f]} : {})});
@@ -701,13 +741,14 @@ const tuyaOnOff: ExtTranslator = (ctx, call, ext) => {
         ...(cond.childLock ? {present_if: cond.childLock} : {})});
     ctx.flags.add('tuya');
     ctx.flags.add('generic');
-    ctx.claim(ext.exposes);
+    // By owner: zhc's conditional exposes are functions, made anew by each call.
+    ctx.claim(ctx.exposes.filter((x) => x.owner === ext && !leftOut.has(x.expose.name)).map((x) => x.expose));
 };
 TUYA_EXT['tuya.modernExtend.tuyaOnOff'] = tuyaOnOff;
 
 // A zhc flag given as a function of the manufacturer name -> `present_if`
 // over `fp.manufacturer`. The function is probed with every manufacturer name
-// zhc knows plus synthetic names; prefix-dependent functions are rejected.
+// zhc knows, the names in its own source and synthetic ones; prefix-dependent functions are rejected.
 let corpusNames: string[] | undefined;
 export function manufacturerCondition(ctx: Ctx, f: Function, what: string): string {
     if (!corpusNames) {
@@ -725,10 +766,13 @@ export function manufacturerCondition(ctx: Ctx, f: Function, what: string): stri
             return untr(`${what}: condition throws`);
         }
     };
+    // Names only this condition knows: a definition that matches any
+    // manufacturer (zigbeeModel) meets them as well.
+    const names = [...new Set([...corpusNames, ...[...fnSrc(f).matchAll(/(["'`])(.+?)\1/g)].map((m) => m[2])])].sort();
     const dflt = call('zzzz_unknown');
-    const prefixes = [...new Set(corpusNames.map((n) => (/^(_T[A-Z0-9]{4}_)/.exec(n) || [])[1]).filter(Boolean))];
+    const prefixes = [...new Set(names.map((n) => (/^(_T[A-Z0-9]{4}_)/.exec(n) || [])[1]).filter(Boolean))];
     for (const p of prefixes) if (call(`${p}zzzzzzzz`) !== dflt) untr(`${what}: condition depends on a name prefix`);
-    const diff = corpusNames.filter((n) => call(n) !== dflt);
+    const diff = names.filter((n) => call(n) !== dflt);
     if (diff.length === 0) return dflt ? 'true' : 'false';
     if (diff.length > 60) untr(`${what}: condition over ${diff.length} names`);
     const map = diff.map((n) => `${JSON.stringify(n)}: ${!dflt}`).join(', ');

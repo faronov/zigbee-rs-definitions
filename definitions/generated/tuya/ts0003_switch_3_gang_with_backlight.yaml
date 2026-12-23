@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:10420
 zdef: 1
 id: tuya/ts0003_switch_3_gang_with_backlight
-revision: 1
+revision: 2
 vendor: Tuya
 model: TS0003_switch_3_gang_with_backlight
 description: "3-Gang switch with backlight"
@@ -36,6 +36,54 @@ white_label:
   - {vendor: Zemismart, model: ZMO-606-S2, manufacturer: [_TZ3000_aknpkt02]}
   - {vendor: Nova Digital, model: NTZB-02, manufacturer: [_TZ3210_ok0ggpk7]}
   - {vendor: Nova Digital, model: SA-WK-2C, manufacturer: [_TZ3210_xfbmf71h]}
+generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2, 3: l3}
 tuya: {magic_packet: true}
+entities:
+  - key: power_on_behavior
+    platform: select
+    category: config
+    ep: 1
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_nwidmc4n\": false, \"_TZ3210_ok0ggpk7\": false}, true)"
+  - key: power_on_behavior
+    platform: select
+    category: config
+    ep: 2
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_nwidmc4n\": false, \"_TZ3210_ok0ggpk7\": false}, true)"
+  - key: power_on_behavior
+    platform: select
+    category: config
+    ep: 3
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_nwidmc4n\": false, \"_TZ3210_ok0ggpk7\": false}, true)"
+  - key: power_outage_memory
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8002, type: enum8}
+    map: {0: "off", 1: "on", 2: restore}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_nwidmc4n\": true, \"_TZ3210_ok0ggpk7\": true}, false)"
+  - key: switch_type
+    platform: select
+    category: config
+    zcl: {cluster: 0xE001, attr: 0xD030, type: enum8}
+    map: {0: toggle, 1: state, 2: momentary}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_nwidmc4n\": true, \"_TZ3000_pfc7i3kt\": true}, false)"
+  - key: indicator_mode
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8001, type: enum8}
+    map: {0: "off", 1: off/on, 2: on/off, 3: "on"}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_nwidmc4n\": false, \"_TZ3000_pfc7i3kt\": false}, true)"
+  - key: backlight_mode
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x5000, type: enum8}
+    value_on: 1
+    value_off: 0
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_pfc7i3kt\": false}, true)"
 x-partial: true

@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:13937
 zdef: 1
 id: tuya/ts011f_plug_1
-revision: 3
+revision: 4
 vendor: Tuya
 model: TS011F_plug_1
 description: Smart plug (with power monitoring)
@@ -108,6 +108,31 @@ white_label:
       - _TZ3008_qziabvzj
   - {vendor: EMOS, model: IP-3010S, manufacturer: [_TZ3000_npg02xft]}
 device: {ota: true}
+generic: {exclude: [power_on_behavior]}
 tuya: {magic_packet: true}
 templates: [{name: tuya_metering_zero_debounce}]
+entities:
+  - key: power_outage_memory
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8002, type: enum8}
+    map: {0: "off", 1: "on", 2: restore}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_cicwjqth\": false}, true)"
+  - key: switch_type_button
+    platform: select
+    category: config
+    zcl: {cluster: 0xE001, attr: 0xD030, type: enum8}
+    map: {0: release, 1: press}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_typdpbpg\": false, \"_TZ3000_w0qqde0g\": false, \"_TZ3008_reatplte\": false}, true)"
+  - key: indicator_mode
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8001, type: enum8}
+    map: {0: "off", 1: off/on, 2: on/off, 3: "on"}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_ww6drja5\": false}, true)"
+  - key: child_lock
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8000, type: bool}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_cicwjqth\": false}, true)"
 x-partial: true

@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:10238
 zdef: 1
 id: tuya/ts0002_basic
-revision: 1
+revision: 2
 vendor: Tuya
 model: TS0002_basic
 description: "2 gang switch module"
@@ -38,6 +38,33 @@ white_label:
   - {vendor: EKAZA, model: EKAC-T3092Z, manufacturer: [_TZ3000_hznzbl0x]}
   - {vendor: Nova Digital, model: NTZB-01, manufacturer: [_TZ3210_6smingw0]}
   - {vendor: Nova Digital, model: SA-2, manufacturer: [_TZ3210_jqg2a5yn]}
+generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2}
 tuya: {magic_packet: true}
+entities:
+  - key: power_outage_memory
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8002, type: enum8}
+    map: {0: "off", 1: "on", 2: restore}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3210_6smingw0\": false, \"_TZ3210_jqg2a5yn\": false}, true)"
+  - key: switch_type
+    platform: select
+    category: config
+    zcl: {cluster: 0xE001, attr: 0xD030, type: enum8}
+    map: {0: toggle, 1: state, 2: momentary}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3210_jqg2a5yn\": false}, true)"
+  - key: indicator_mode
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8001, type: enum8}
+    map: {0: "off", 1: off/on, 2: on/off, 3: "on"}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3210_6smingw0\": true, \"_TZ3210_jqg2a5yn\": true}, false)"
+  - key: backlight_mode
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x5000, type: enum8}
+    value_on: 1
+    value_off: 0
+    present_if: "lookup(fp.manufacturer, {\"_TZ3210_6smingw0\": true, \"_TZ3210_jqg2a5yn\": true}, false)"
 x-partial: true

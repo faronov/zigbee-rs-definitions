@@ -3,7 +3,7 @@
 # Source: src/devices/plugwise.ts:76
 zdef: 1
 id: plugwise/170-01
-revision: 2
+revision: 3
 vendor: Plugwise
 model: "170-01"
 description: Emma Wired Pro / Emma Wireless
@@ -247,4 +247,10 @@ entities:
     category: config
     zcl: {cluster: 0x0001, attr: 0x007F, type: enum8, mfr: 0x1172}
     map: {0: alkaline, 1: nimh}
+  - key: keypad_lockout
+    platform: select
+    category: config
+    zcl: {cluster: 0x0204, attr: 0x0001, type: enum8}
+    map: {0: no_lockout, 1: level_1, 2: level_2}
+    report: [1, 870, 0]
 x-partial: true
