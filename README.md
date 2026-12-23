@@ -30,8 +30,8 @@ them.
 | Fully translated | 3 263 (68.2 %) |
 | Of these, needing vendor code in the hub | 928 |
 | Partially translated | 1 523 |
-| Hand-written | 15 |
-| In the offline bank (253 KiB) | 2 494 |
+| Hand-written | 16 |
+| In the offline bank (254 KiB) | 2 495 |
 <!-- coverage:end -->
 
 - **Fully translated**: the generator converted everything zhc knows

@@ -1,0 +1,113 @@
+# LeTV 8-button keypad with the Green Power firmware of
+# https://github.com/faronov/letv-remote-gp (CC2530, CR2032).
+#
+# Identity, contact bits and reports from its README: DeviceID 0x07 (Generic
+# Switch), manufacturer ID 0x6D6B, model ID 0xF500, security level 3 with an
+# individual key. Press (0x69) and Release (0x6A) 8-bit vectors carry one
+# byte, the contacts closed now; a Release of the last button carries 0x00.
+# Each entity fires only when its own bit changes, as in
+# gp-enocean-ptm216z.yaml.
+#
+# The generic GP tier has the same eight events as button_1 to button_8; this
+# definition gives them their names. The battery is reported (0xA0) after each
+# commissioning, at every start and every 6 h.
+#
+# Seen on hardware with a hub's own GP sink (2026-12-23): commissioning and
+# all eight buttons, one press and one release each, also two held at once.
+zdef: 1
+id: letv/gp-keypad
+revision: 1
+vendor: LeTV
+model: 8-button keypad (Green Power)
+description: Battery-powered 8-button remote with Green Power firmware
+match:
+  - gp: {device_id: 0x07, manufacturer_id: 0x6D6B, model_id: 0xF500}
+device:
+  power: battery             # buttons only and a report every 6 h
+gp:
+  security_min: 3
+generic:
+  disable: true
+entities:
+  - key: back                 # button 1
+    name: Back
+    platform: event
+    device_class: button
+    event_types: [press, release]
+    triggers:
+      - {gp_cmd: 0x69, when: 'bit(payload[0], 0) && last != "press"', event: '"press"'}
+      - {gp_cmd: 0x6A, when: '!bit(payload[0], 0) && last == "press"', event: '"release"'}
+  - key: ring_bottom                 # button 2
+    name: Ring bottom
+    platform: event
+    device_class: button
+    event_types: [press, release]
+    triggers:
+      - {gp_cmd: 0x69, when: 'bit(payload[0], 1) && last != "press"', event: '"press"'}
+      - {gp_cmd: 0x6A, when: '!bit(payload[0], 1) && last == "press"', event: '"release"'}
+  - key: ring_right                 # button 3
+    name: Ring right
+    platform: event
+    device_class: button
+    event_types: [press, release]
+    triggers:
+      - {gp_cmd: 0x69, when: 'bit(payload[0], 2) && last != "press"', event: '"press"'}
+      - {gp_cmd: 0x6A, when: '!bit(payload[0], 2) && last == "press"', event: '"release"'}
+  - key: ring_top                 # button 4
+    name: Ring top
+    platform: event
+    device_class: button
+    event_types: [press, release]
+    triggers:
+      - {gp_cmd: 0x69, when: 'bit(payload[0], 3) && last != "press"', event: '"press"'}
+      - {gp_cmd: 0x6A, when: '!bit(payload[0], 3) && last == "press"', event: '"release"'}
+  - key: ring_left                 # button 5
+    name: Ring left
+    platform: event
+    device_class: button
+    event_types: [press, release]
+    triggers:
+      - {gp_cmd: 0x69, when: 'bit(payload[0], 4) && last != "press"', event: '"press"'}
+      - {gp_cmd: 0x6A, when: '!bit(payload[0], 4) && last == "press"', event: '"release"'}
+  - key: mic                 # button 6
+    name: Mic
+    platform: event
+    device_class: button
+    event_types: [press, release]
+    triggers:
+      - {gp_cmd: 0x69, when: 'bit(payload[0], 5) && last != "press"', event: '"press"'}
+      - {gp_cmd: 0x6A, when: '!bit(payload[0], 5) && last == "press"', event: '"release"'}
+  - key: play_pause                 # button 7
+    name: Play/Pause
+    platform: event
+    device_class: button
+    event_types: [press, release]
+    triggers:
+      - {gp_cmd: 0x69, when: 'bit(payload[0], 6) && last != "press"', event: '"press"'}
+      - {gp_cmd: 0x6A, when: '!bit(payload[0], 6) && last == "press"', event: '"release"'}
+  - key: center                 # button 8, OK
+    name: Center
+    platform: event
+    device_class: button
+    event_types: [press, release]
+    triggers:
+      - {gp_cmd: 0x69, when: 'bit(payload[0], 7) && last != "press"', event: '"press"'}
+      - {gp_cmd: 0x6A, when: '!bit(payload[0], 7) && last == "press"', event: '"release"'}
+  - key: battery
+    platform: sensor
+    device_class: battery
+    unit: "%"
+    state_class: measurement
+    category: diagnostic
+    gp: {report: {cluster: 0x0001, attr: 0x0021, type: u8}}
+    invalid: 0xFF
+    div: 2                   # 0.5 %
+  - key: battery_voltage
+    platform: sensor
+    device_class: voltage
+    unit: V
+    state_class: measurement
+    category: diagnostic
+    gp: {report: {cluster: 0x0001, attr: 0x0020, type: u8}}
+    invalid: 0xFF
+    div: 10                  # 100 mV
