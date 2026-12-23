@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:19125
 zdef: 1
 id: tuya/ts0001_switch_1_gang
-revision: 2
+revision: 3
 vendor: Tuya
 model: TS0001_switch_1_gang
 description: "1-Gang switch with backlight"
@@ -23,5 +23,31 @@ white_label:
   - {vendor: Homeetec, model: Homeetec_37022454, manufacturer: [_TZ3000_bmqxalil]}
   - {vendor: RoomsAI, model: RoomsAI_37022454, manufacturer: [_TZ3000_w1tcofu8]}
   - {vendor: Rely Electronics, model: _TZ3000_5rpu3r0d, manufacturer: [_TZ3000_5rpu3r0d]}
+generic: {exclude: [power_on_behavior]}
 tuya: {magic_packet: true}
+entities:
+  - key: power_on_behavior
+    platform: select
+    category: config
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+  - key: switch_type
+    platform: select
+    category: config
+    zcl: {cluster: 0xE001, attr: 0xD030, type: enum8}
+    map: {0: toggle, 1: state, 2: momentary}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_5rpu3r0d\": true}, false)"
+  - key: indicator_mode
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8001, type: enum8}
+    map: {0: "off", 1: off/on, 2: on/off, 3: "on"}
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_5rpu3r0d\": true, \"_TZ3000_bbebkwjk\": true}, false)"
+  - key: backlight_mode
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x5000, type: enum8}
+    value_on: 1
+    value_off: 0
+    present_if: "lookup(fp.manufacturer, {\"_TZ3000_5rpu3r0d\": false}, true)"
 x-partial: true

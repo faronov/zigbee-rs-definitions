@@ -3,10 +3,12 @@
 # Source: src/devices/chacon.ts:11
 zdef: 1
 id: chacon/zb-ersm-01
-revision: 1
+revision: 2
 vendor: Chacon
 model: ZB-ERSM-01
 description: Roller shutter module
 source: zhc devices/chacon.ts
 match: [{model: ZB-ERSM-01}]
+generic:
+  patch: {cover: {invert: true}}
 x-partial: true

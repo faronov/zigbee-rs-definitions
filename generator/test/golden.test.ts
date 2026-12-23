@@ -45,8 +45,14 @@ export const SAMPLE: Record<string, string> = {
     'SNZB-03': 'P',
     // tier A: a fingerprint of a model ID alone, x-fingerprint (compared as it is, not case-insensitively like zigbeeModel)
     'C-RFZB-SM1': 'A',
-    // partial: Tuya plug whose countdown needs a command-based number (v1 has none)
+    // partial: Tuya plug, options by manufacturer name (`present_if`); its countdown, conditional as well, is left out
     TS011F_plug_1: 'P',
+    // tier C: Tuya module with a countdown for every device (template, with the literal options) and conditional options
+    TS0002_limited: 'C',
+    // partial: conditions over names no fingerprint of zhc has; the generic power-on setting stays for the other names
+    TS0001: 'P',
+    // partial: binary inputs reported with `change: null`
+    'IOMZB-110': 'P',
     // partial: IKEA remote (IKEA templates are not implemented yet)
     E1743: 'P',
     // partial: IKEA remotes with arrows (Scenes commands 0x07-0x09), beside the generic on/off and level events

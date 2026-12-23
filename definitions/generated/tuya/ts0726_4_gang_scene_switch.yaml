@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:26718
 zdef: 1
 id: tuya/ts0726_4_gang_scene_switch
-revision: 1
+revision: 2
 vendor: Tuya
 model: TS0726_4_gang_scene_switch
 description: "4 gang switch with scene and backlight"
@@ -24,6 +24,68 @@ white_label:
   - {vendor: BSEED, model: EC-GL86ZPCS41, manufacturer: [_TZ3002_pzao9ls1]}
   - {vendor: BSEED, model: EC-SL-FK86ZPCS41, manufacturer: [_TZ3002_eda6eitk]}
   - {vendor: Mowe, model: MW784Z, manufacturer: [_TZ300A_vkflnsl0]}
+generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2, 3: l3, 4: l4}
 tuya: {magic_packet: true}
+entities:
+  - key: power_on_behavior
+    platform: select
+    category: config
+    ep: 1
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+  - key: power_on_behavior
+    platform: select
+    category: config
+    ep: 2
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+  - key: power_on_behavior
+    platform: select
+    category: config
+    ep: 3
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+  - key: power_on_behavior
+    platform: select
+    category: config
+    ep: 4
+    zcl: {cluster: 0xE001, attr: 0xD010, type: enum8}
+    map: {0: "off", 1: "on", 2: previous}
+  - key: indicator_mode
+    platform: select
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x8001, type: enum8}
+    map: {0: none, 1: relay, 2: pos}
+  - key: switch_mode
+    platform: select
+    category: config
+    ep: 1
+    zcl: {cluster: 0xE001, attr: 0xD020, type: enum8}
+    map: {0: switch, 1: scene}
+  - key: switch_mode
+    platform: select
+    category: config
+    ep: 2
+    zcl: {cluster: 0xE001, attr: 0xD020, type: enum8}
+    map: {0: switch, 1: scene}
+  - key: switch_mode
+    platform: select
+    category: config
+    ep: 3
+    zcl: {cluster: 0xE001, attr: 0xD020, type: enum8}
+    map: {0: switch, 1: scene}
+  - key: switch_mode
+    platform: select
+    category: config
+    ep: 4
+    zcl: {cluster: 0xE001, attr: 0xD020, type: enum8}
+    map: {0: switch, 1: scene}
+  - key: backlight_mode
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0006, attr: 0x5000, type: enum8}
+    value_on: 1
+    value_off: 0
+    present_if: "lookup(fp.manufacturer, {\"_TZ3002_tdf2m4ch\": false}, true)"
 x-partial: true

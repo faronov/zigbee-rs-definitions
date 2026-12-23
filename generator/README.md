@@ -69,6 +69,11 @@ numbers.
      template). Unclaimed exposes and untranslated items make the definition
      partial: it is emitted without them and with `x-partial: true` (spec 17.2),
      served on demand only and never banked (D12).
+   - an option of an extend that cannot be translated is left out alone where
+     the others do not depend on it (`ctx.leaveOut`): `tuyaOnOff` without
+     `inchingSwitch` or a countdown for some manufacturer names keeps its child
+     lock, indicator, power-on and switch type settings. The coverage record
+     names the option (`tuya.modernExtend.tuyaOnOff inchingSwitch`).
 3. **Canonical YAML** (`src/yaml.ts`, D22): fixed key orders, hex IDs, one flow
    vs. block rule, quoting that reads the same in YAML 1.1 and 1.2. The
    revision of a definition increases only when its content changes (the
@@ -118,7 +123,10 @@ they should become explicit in the hub spec / `zdef-core`.
 4. **`present_if` over `fp.manufacturer`** (new fingerprint field): zhc flags
    given as functions of the manufacturer name (`tuyaOnOff({childLock: (m)
    => ...})`) become `present_if: 'lookup(fp.manufacturer, {...}, false)'`
-   after probing the function with every manufacturer name zhc knows.
+   after probing the function with every manufacturer name zhc knows and the
+   names in the function itself. The `tuya` template takes no conditions: a
+   definition with a countdown for every device gives it the literal options
+   (`tuya_on_off`) and lists the conditional ones as entities.
 5. **Events from Tuya and vendor commands**: `triggers` with `tuya: [dp,
    type]` (event = expression over `payload`, the DP data bytes) and with
    `cmd` on manufacturer commands (e.g. 0x0006/0xFD `commandTuyaAction`).

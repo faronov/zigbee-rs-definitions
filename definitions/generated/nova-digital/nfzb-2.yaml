@@ -3,12 +3,13 @@
 # Source: src/devices/nova_digital.ts:16
 zdef: 1
 id: nova-digital/nfzb-2
-revision: 1
+revision: 2
 vendor: Nova Digital
 model: NFZB-2
 description: "2-Gang switch with backlight, countdown and inching"
 source: zhc devices/nova_digital.ts
 match: [{model: TS0002, manufacturer: _TZ3210_5ksufhqi}]
+generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2}
 tuya: {magic_packet: true}
 templates:
@@ -18,16 +19,7 @@ templates:
         tuya_on_off:
           backlightModeOffOn: true
           endpoints: [l1, l2]
-          inchingSwitch: true
           indicatorMode: true
           onOffCountdown: true
           powerOutageMemory: true
-      keys:
-        - backlight_mode
-        - countdown_l1
-        - countdown_l2
-        - inching_control_set
-        - indicator_mode
-        - power_outage_memory
-        - switch_l1
-        - switch_l2
+x-partial: true

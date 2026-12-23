@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:4900
 zdef: 1
 id: tuya/zth05z
-revision: 1
+revision: 2
 vendor: Tuya
 model: ZTH05Z
 description: Temperature and humidity sensor
@@ -23,6 +23,8 @@ white_label:
     model: TH05Z
     manufacturer: [_TZE200_vvmbj46n, _TZE284_qf5mzewi, _TZE2841000000_qf5mzewi]
   - {vendor: Tuya, model: TZE284_cwyqwqbf, manufacturer: [_TZE284_cwyqwqbf]}
+generic: {disable: true}
+tuya: {time_sync: "1970", magic_packet: true, query: [configure]}
 entities:
   - key: temperature
     platform: sensor

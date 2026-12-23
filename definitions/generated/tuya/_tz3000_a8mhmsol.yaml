@@ -3,12 +3,13 @@
 # Source: src/devices/tuya.ts:10366
 zdef: 1
 id: tuya/_tz3000_a8mhmsol
-revision: 1
+revision: 2
 vendor: Tuya
 model: _TZ3000_a8mhmsol
 description: "2 gang switch module"
 source: zhc devices/tuya.ts
 match: [{model: TS0002, manufacturer: _TZ3000_a8mhmsol}]
+generic: {exclude: [power_on_behavior]}
 endpoints: {1: l1, 2: l2}
 tuya: {magic_packet: true}
 templates:
@@ -18,17 +19,7 @@ templates:
         tuya_on_off:
           backlightModeOffOn: true
           endpoints: [l1, l2]
-          inchingSwitch: true
           indicatorMode: true
           onOffCountdown: true
           switchType: true
-      keys:
-        - backlight_mode
-        - countdown_l1
-        - countdown_l2
-        - inching_control_set
-        - indicator_mode
-        - power_on_behavior
-        - switch_l1
-        - switch_l2
-        - switch_type
+x-partial: true

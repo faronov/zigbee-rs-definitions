@@ -50,6 +50,11 @@ export class Ctx {
         this.untranslated.push({item, reason, loc});
     }
 
+    /** One option of an extend has no translation: the definition is partial for it, the rest of the extend stays. */
+    leaveOut(call: Call, option: string, reason: string) {
+        this.fail(`${call.fn} ${option}`, `${reason}: left out`, this.callLoc(call));
+    }
+
     noop(item: string, reason: string) {
         this.noops.push(`${item}: ${reason}`);
     }
@@ -166,7 +171,8 @@ export function reportField(zhc: Zhc, reporting: any): any {
     const max = reportTime(reporting.max, tl);
     const change = reporting.change;
     if (min === undefined || max === undefined) untr(`reporting interval ${JSON.stringify(reporting)} not understood`);
-    if (change !== undefined && typeof change !== 'number') untr('reporting change is not a number');
+    // null: a discrete attribute, which has no reportable change
+    if (change !== undefined && change !== null && typeof change !== 'number') untr('reporting change is not a number');
     return [min, max, change ?? 0];
 }
 

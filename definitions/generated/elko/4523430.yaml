@@ -3,7 +3,7 @@
 # Source: src/devices/elko.ts:40
 zdef: 1
 id: elko/4523430
-revision: 1
+revision: 2
 vendor: ELKO
 model: "4523430"
 description: ESH Plus Super TR RF PH
@@ -19,6 +19,11 @@ entities:
     min: 0
     max: 2300
     report: [0, 3600, 1]
+  - key: regulator_mode
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0201, attr: 0x0405, type: bool}
+    report: [0, 3600, 0]
   - key: regulator_time
     platform: number
     unit: min
@@ -27,6 +32,12 @@ entities:
     min: 5
     max: 20
     report: [0, 3600, 1]
+  - key: sensor
+    platform: select
+    category: config
+    zcl: {cluster: 0x0201, attr: 0x0403, type: enum8}
+    map: {0: air, 1: floor, 3: supervisor_floor}
+    report: [0, 65000, 0]
   - key: floor_temp
     platform: sensor
     device_class: temperature
@@ -50,4 +61,19 @@ entities:
     state_class: measurement
     zcl: {cluster: 0x0201, attr: 0x0408, type: u16}
     report: [0, 3600, 5]
+  - key: child_lock
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0201, attr: 0x0413, type: bool}
+    report: [0, 3600, 0]
+  - key: frost_guard
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0201, attr: 0x0412, type: bool}
+    report: [0, 3600, 0]
+  - key: night_switching
+    platform: switch
+    category: config
+    zcl: {cluster: 0x0201, attr: 0x0411, type: bool}
+    report: [0, 3600, 0]
 x-partial: true

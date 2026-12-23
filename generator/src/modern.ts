@@ -388,10 +388,10 @@ const electricityMeter: ExtTranslator = (ctx, call, ext) => {
 const windowCovering: ExtTranslator = (ctx, call, ext) => {
     const a = call.args[0] || {};
     checkArgs('m.windowCovering', a, ['controls', 'coverInverted', 'stateSource', 'configureReporting', 'coverMode', 'endpointNames']);
-    if (a.coverMode) untr('m.windowCovering: coverMode (window covering mode attribute)');
+    if (a.coverMode) ctx.leaveOut(call, 'coverMode', 'window covering mode attribute');
     if (a.coverInverted) ctx.patch('cover', {invert: true});
     ctx.flags.add('generic');
-    ctx.claim(ext.exposes);
+    ctx.claim(asArray(ext.exposes).filter((e: any) => e?.name !== 'cover_mode'));
 };
 
 const occupancy: ExtTranslator = (ctx, call, ext) => {
