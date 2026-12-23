@@ -13,6 +13,8 @@ The files here are the examples of faronov/zigbee-rs-hub
 fragment is not a catalog definition and is not included).
 `tuya-ts0601-th-sensor.yaml` differs from its spec example: it carries all
 seven herdsman white labels and `magic_packet`.
+`gp-letv-keypad.yaml` is not an example of that document; it was written from the
+README of its firmware, faronov/letv-remote-gp.
 
 `zhc-gaps/` holds definitions of devices zhc has no definition for (not in its
 release nor in its master branch), written from Zigbee2MQTT issues and
