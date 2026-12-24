@@ -3,7 +3,7 @@
 # Source: src/devices/moes.ts:3090
 zdef: 1
 id: moes/zm7lt3
-revision: 2
+revision: 3
 vendor: Moes
 model: ZM7LT3
 description: Three-phase energy meter with CT clamps
@@ -38,6 +38,7 @@ entities:
     tuya: [9, value]
   - key: power_reactive
     platform: sensor
+    unit: var
     state_class: measurement
     tuya: [47, value]
   - key: power_apparent

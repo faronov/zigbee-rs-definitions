@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:1878
 zdef: 1
 id: efekta/efekta_t1_v2
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: EFEKTA_T1_v2
 description: Temperature sensors. External DS18b20 sensor. Simple Thermostat.
@@ -34,7 +34,9 @@ entities:
     zcl: {cluster: 0x0001, attr: 0x0216, type: bool}
   - key: uptime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0006, type: u32}
     div: 3600
     precision: 1

@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:8520
 zdef: 1
 id: efekta/efekta_tds_monitor
-revision: 3
+revision: 4
 vendor: EFEKTA
 model: EFEKTA_TDS_Monitor
 description: TDS Monitor with DS18B20 temperature sensor
@@ -67,6 +67,7 @@ entities:
     map: {500: "500", 550: "550", 640: "640", 700: "700", 1000: "1000"}
   - key: reading_interval
     platform: number
+    unit: s
     category: config
     zcl: {cluster: 0x0000, attr: 0x0201, type: u16}
     min: 10

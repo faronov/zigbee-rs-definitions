@@ -19,7 +19,9 @@ entities:
     from: (x & 0xF03C0F) != 0
   - key: lifetime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0006, type: u32}
   - key: power_mode
     platform: select

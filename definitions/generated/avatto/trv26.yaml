@@ -3,7 +3,7 @@
 # Source: src/devices/avatto.ts:183
 zdef: 1
 id: avatto/trv26
-revision: 1
+revision: 2
 vendor: AVATTO
 model: TRV26
 description: Thermostatic radiator valve
@@ -153,6 +153,7 @@ entities:
     platform: sensor
     unit: h
     state_class: measurement
+    category: diagnostic
     tuya: [101, value]
     div: 10
   - key: descale_countdown

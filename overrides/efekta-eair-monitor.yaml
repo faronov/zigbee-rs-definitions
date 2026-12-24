@@ -1,0 +1,10 @@
+# The device has three measurement modes: fast (1 minute), medium (5) and slow
+# (10): README and Z2M_CONVERTER of smartboxchannel/EFEKTA-eAir-Monitor, May
+# 2026. zhc (Koenkk/zigbee-herdsman-converters#11185, January 2026) has only 5
+# and 10, so a device in the fast mode showed an unknown state. zhc's label
+# "Normal" (the vendor's "Medium") stays.
+id: efekta/efekta_eair_monitor
+revision: 1
+entities:
+  - key: power_mode
+    map: {1: Fast, 5: Normal, 10: Slow}

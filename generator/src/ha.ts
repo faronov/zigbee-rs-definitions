@@ -26,6 +26,8 @@ const UNIT_ALIASES: Record<string, string> = {
     mins: 'min', hours: 'h', hour: 'h', hr: 'h', days: 'd', day: 'd', 'μS/cm': 'µS/cm', 'uS/cm': 'µS/cm', 'ºC': '°C',
     'C': '°C', 'kwh': 'kWh', 'KWh': 'kWh', 'kW·h': 'kWh', 'Kw': 'kW', 'l': 'L', 'l/min': 'L/min', 'l/h': 'L/h',
     'degree': '°', 'degrees': '°', '℃': '°C', 'dbm': 'dBm', 'db': 'dB', 'kvarh': 'kvarh', 'kVArh': 'kvarh', 'kVAr': 'kvar',
+    Hours: 'h', Hr: 'h', H: 'h', Day: 'd', Seconds: 's', Sec: 's', 'sec.': 's', S: 's', 'min.': 'min', Lx: 'lx', VAR: 'var', VAr: 'var',
+    volt: 'V', watt: 'W', '  C': '°C',
     'μs': 'µs', 'us': 'µs', meters: 'm', meter: 'm', metres: 'm', 'mins.': 'min', seconds_: 's', percent: '%', 'Percent': '%', 'kVAh': 'kVA', 'mmhg': 'mmHg', 'liters': 'L', 'litre': 'L', 'm³/s': 'm³/h',
 };
 
@@ -81,6 +83,11 @@ const NUMERIC: Record<string, NumMeta> = {
     formaldehyd: {state_class: 'measurement'},
     water_consumed: {device_class: 'water', state_class: 'total_increasing'},
     pi_heating_demand: {state_class: 'measurement'},
+    // Hours the device has run: zhc names no category for most of them (it does
+    // for Sber's `uptime` and Tuya's `operating_time`), and they are no readings.
+    uptime: {state_class: 'measurement', category: 'diagnostic'},
+    lifetime: {state_class: 'measurement', category: 'diagnostic'},
+    life_time: {state_class: 'measurement', category: 'diagnostic'},
 };
 // Unit -> device class fallback for sensors (only unambiguous ones).
 const UNIT_CLASS: Record<string, string> = {

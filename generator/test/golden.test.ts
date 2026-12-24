@@ -153,6 +153,17 @@ test('units the hub table gained in zigbee-rs-hub#319 are kept', () => {
     for (const unit of ['L/h', 'mm/s', 'rpm']) assert.strictEqual(sensor('x', unit).unit, unit);
 });
 
+test('spellings of units zhc uses are HA units; run-time counters are diagnostic', () => {
+    const sensor = (name: string, unit: string) => exposeMeta({type: 'numeric', name, property: name, unit, access: ACCESS.STATE});
+    const life = sensor('lifetime', 'Hours');
+    // No device class: Home Assistant would call the sensor "Duration".
+    assert.deepStrictEqual([life.unit, life.device_class, life.category, life.notes], ['h', undefined, 'diagnostic', []]);
+    for (const [unit, ha] of [['Hr', 'h'], ['Day', 'd'], ['Seconds', 's'], ['min.', 'min'], ['Lx', 'lx'], ['VAR', 'var']]) {
+        assert.strictEqual(sensor('x', unit).unit, ha);
+    }
+    assert.strictEqual(sensor('x', 'kJ/kg').unit, undefined, 'not in the hub table');
+});
+
 test('identifiers: white-label fingerprints and names as the hub compares them', () => {
     const d = {
         model: 'TS0201',

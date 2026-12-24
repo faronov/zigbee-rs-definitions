@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:26759
 zdef: 1
 id: tuya/xz-akt101
-revision: 1
+revision: 2
 vendor: Tuya
 model: XZ-AKT101
 description: Intelligent air conditioning wall switch
@@ -30,6 +30,7 @@ entities:
     tuya: [40, bool]
   - key: boost_time
     platform: number
+    unit: h
     category: config
     tuya: [101, value]
     div: 10

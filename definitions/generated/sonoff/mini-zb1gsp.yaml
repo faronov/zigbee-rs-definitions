@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:14174
 zdef: 1
 id: sonoff/mini-zb1gsp
-revision: 1
+revision: 2
 vendor: SONOFF
 model: MINI-ZB1GSP
 description: Zigbee smart switch with power monitoring
@@ -62,6 +62,7 @@ entities:
     platform: sensor
     unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0xFC11, attr: 0x701D, type: u32}
     div: 3600
     precision: 2

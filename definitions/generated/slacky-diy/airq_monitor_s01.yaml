@@ -3,7 +3,7 @@
 # Source: src/devices/slacky_diy.ts:3398
 zdef: 1
 id: slacky-diy/airq_monitor_s01
-revision: 1
+revision: 2
 vendor: Slacky-DIY
 model: AirQ_Monitor_S01
 description: Air quality monitor
@@ -48,6 +48,7 @@ entities:
     step: 0.1
   - key: read_interval
     platform: number
+    unit: s
     category: config
     zcl: {cluster: 0x0402, attr: 0xF001, type: u16}
     min: 5

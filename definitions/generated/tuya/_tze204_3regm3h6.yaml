@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:27943
 zdef: 1
 id: tuya/_tze204_3regm3h6
-revision: 1
+revision: 2
 vendor: Tuya
 model: _TZE204_3regm3h6
 description: Smart thermostat for electric radiator with pilot wire
@@ -104,6 +104,7 @@ entities:
     div: 1000
   - key: temperature_sensibility
     platform: number
+    unit: °C
     category: config
     tuya: [103, value]
     div: 10
@@ -147,6 +148,7 @@ entities:
     tuya: [116, bool]
   - key: eco_temperature
     platform: number
+    unit: °C
     category: config
     tuya: [117, value]
     div: 10
@@ -155,6 +157,7 @@ entities:
     step: 0.5
   - key: comfort_temperature
     platform: number
+    unit: °C
     category: config
     tuya: [118, value]
     div: 10
@@ -163,6 +166,7 @@ entities:
     step: 0.5
   - key: antifrost_temperature
     platform: number
+    unit: °C
     category: config
     tuya: [119, value]
     div: 10

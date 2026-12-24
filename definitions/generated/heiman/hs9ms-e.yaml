@@ -3,7 +3,7 @@
 # Source: src/devices/heiman.ts:3440
 zdef: 1
 id: heiman/hs9ms-e
-revision: 2
+revision: 3
 vendor: Heiman
 model: HS9MS-E
 description: Smart motion sensor
@@ -43,6 +43,7 @@ entities:
     value_off: 0
   - key: illuminance_threshold
     platform: number
+    unit: lx
     category: config
     zcl: {cluster: 0xFC90, attr: 0x002A, type: u16, mfr: 0x120B}
     min: 0

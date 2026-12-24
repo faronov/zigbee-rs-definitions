@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:30681
 zdef: 1
 id: excellux/zs-300tf
-revision: 1
+revision: 2
 vendor: Excellux
 model: ZS-300TF
 description: Soil fertility sensor
@@ -48,6 +48,7 @@ entities:
     tuya: [102, value]
   - key: report_period
     platform: number
+    unit: s
     category: config
     tuya: [103, value]
     min: 5

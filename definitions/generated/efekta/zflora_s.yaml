@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:5138
 zdef: 1
 id: efekta/zflora_s
-revision: 3
+revision: 4
 vendor: EFEKTA
 model: zFlora_S
 description: Plant watering sensor zFlora S
@@ -48,7 +48,9 @@ entities:
     map: {0: "0dbm", 4: "4dbm"}
   - key: uptime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0006, type: u32}
     div: 3600
     precision: 1

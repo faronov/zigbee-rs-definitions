@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:12521
 zdef: 1
 id: efekta/efekta_th_duo_max
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: EFEKTA_TH_DUO_Max
 description: "Smart device with internal and external temperature and humidity sensor, АА batteries"
@@ -118,7 +118,9 @@ entities:
     zcl: {cluster: 0x0001, attr: 0x0216, type: bool}
   - key: uptime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0006, type: u32}
     div: 3600
     precision: 1
