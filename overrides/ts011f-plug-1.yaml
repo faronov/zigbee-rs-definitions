@@ -1,0 +1,21 @@
+# Why the plug switched its relay off for protection: Tuya cluster 0xE001,
+# attribute 0xD001 (bitmap32, no manufacturer code). zhc does not know it.
+# Found in stock Tuya firmware 1.0.14 (application version 78) of
+# _TZ3000_w0qqde0g: bit 0 current, bit 1 voltage above the limit (code), bit 4
+# voltage below it (code and seen on air). Other names and versions were not
+# checked, so only this one gets the sensor.
+#
+# The plug reports the reason once and 0 as soon as its readings are normal:
+# for 0 the sensor keeps its own state (hub docs/device-support.md, 7.3).
+id: tuya/ts011f_plug_1
+revision: 1
+entities:
+  - key: switch_off_reason
+    platform: sensor
+    category: diagnostic
+    enabled: false
+    zcl: {cluster: 0xE001, attr: 0xD001, type: map32}
+    from: >-
+      x == 0 ? state.switch_off_reason ?? "none" :
+      bit(x, 0) ? "over_current" : bit(x, 1) ? "over_voltage" : bit(x, 4) ? "under_voltage" : "other"
+    present_if: 'fp.manufacturer == "_TZ3000_w0qqde0g" && fp.app_version == 78'

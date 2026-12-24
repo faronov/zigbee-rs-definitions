@@ -67,7 +67,7 @@ jobs:
         id: golden
         run: |
           npm test
-          python3 -m unittest tools/test_readme_coverage.py
+          python3 -m unittest tools/test_readme_coverage.py tools/test_overrides.py
       - name: Regenerate from the pinned zigbee-herdsman-converters
         id: regen
         run: |
