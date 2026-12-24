@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:26457
 zdef: 1
 id: ourtop/atms10013z3
-revision: 2
+revision: 3
 vendor: Ourtop
 model: ATMS10013Z3
 description: Zigbee 3 Phase Meter
@@ -108,6 +108,7 @@ entities:
     from: "x > 0x0FFFFFFF ? x - 0x1999999C : x"
   - key: power_reactive
     platform: sensor
+    unit: var
     state_class: measurement
     tuya: [30, value]
     from: "x > 0x0FFFFFFF ? x - 0x1999999C : x"

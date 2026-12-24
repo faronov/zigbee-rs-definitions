@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:3543
 zdef: 1
 id: efekta/efekta_pst_duo_v1
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: EFEKTA_PST_DUO_V1
 description: "Water, gas smart pressure monitor with two sensors"
@@ -118,7 +118,9 @@ entities:
     from: (x & 0xF03C0F) != 0
   - key: uptime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0007, type: u32}
   - key: reading_interval
     platform: number

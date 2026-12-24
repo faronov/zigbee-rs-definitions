@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:8245
 zdef: 1
 id: efekta/modkam_flower
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: MODKAM_Flower
 description: "Soil moisture sensor MODKAM_Flower, mod DIYRuZ Flower"
@@ -25,6 +25,7 @@ entities:
     step: 0.1
   - key: reading_interval
     platform: number
+    unit: min
     category: config
     zcl: {cluster: 0x0001, attr: 0x0201, type: u16}
     min: 1
@@ -40,7 +41,9 @@ entities:
     map: {-4: "-4dbm", 0: "0dbm", 4: "4dbm"}
   - key: lifetime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0006, type: u32}
   - key: resolution
     platform: select

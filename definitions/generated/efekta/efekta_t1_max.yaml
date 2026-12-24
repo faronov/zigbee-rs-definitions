@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:7382
 zdef: 1
 id: efekta/efekta_t1_max
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: EFEKTA_T1_MAX
 description: Temperatureb mart monitor with voltage detector
@@ -31,7 +31,9 @@ entities:
     from: (x & 0xF03C0F) != 0
   - key: lifetime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0007, type: u32}
   - key: reading_interval
     platform: number

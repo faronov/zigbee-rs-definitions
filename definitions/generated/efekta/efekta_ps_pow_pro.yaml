@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:7850
 zdef: 1
 id: efekta/efekta_ps_pow_pro
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: EFEKTA_PS_POW_PRO
 description: "Gas, water smart pressure monitor, high-precision and high-stability."
@@ -53,7 +53,9 @@ entities:
     from: (x & 0xF03C0F) != 0
   - key: uptime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0007, type: u32}
   - key: reading_interval
     platform: number

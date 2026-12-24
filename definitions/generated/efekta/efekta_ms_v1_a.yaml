@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:10612
 zdef: 1
 id: efekta/efekta_ms_v1_a
-revision: 3
+revision: 4
 vendor: EFEKTA
 model: EFEKTA_MS_V1_A
 description: "EFEKTA MS V1 A — 9-in-1 multi-sensor for air quality, climate, light"
@@ -52,7 +52,9 @@ entities:
     div: 10
   - key: lifetime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0006, type: u32}
   - key: reporting_interval
     platform: number

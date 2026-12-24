@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:8440
 zdef: 1
 id: efekta/efekta_eair_monitor
-revision: 3
+revision: 4
 vendor: EFEKTA
 model: EFEKTA_eAir_Monitor
 description: Smart digital carbon dioxide detector with e-ink display.
@@ -20,7 +20,9 @@ entities:
     from: (x & 0xF03C0F) != 0
   - key: lifetime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0006, type: u32}
   - key: power_mode
     platform: select

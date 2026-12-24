@@ -3,7 +3,7 @@
 # Source: src/devices/develco.ts:773
 zdef: 1
 id: develco/emizb-132
-revision: 1
+revision: 2
 vendor: Develco
 model: EMIZB-132
 description: Wattle AMS HAN power-meter sensor
@@ -20,6 +20,7 @@ entities:
     report: [5, 3600, 1]
   - key: power_reactive
     platform: sensor
+    unit: var
     state_class: measurement
     zcl: {cluster: 0x0B04, attr: 0x0305, type: i32}
     report: [5, 3600, 1]

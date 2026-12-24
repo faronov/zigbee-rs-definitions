@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts:24349
 zdef: 1
 id: tuya/zg-205z
-revision: 1
+revision: 2
 vendor: Tuya
 model: ZG-205Z
 description: "5.8 GHz human presence sensor"
@@ -27,6 +27,7 @@ entities:
     tuya: [102, value]
   - key: none_delay_time
     platform: number
+    unit: s
     category: config
     tuya: [103, value]
     min: 0

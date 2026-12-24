@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:4707
 zdef: 1
 id: efekta/efekta_iaq_s_iii
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: EFEKTA_iAQ_S_III
 description: "Air Quality Monitor, CO2, VOC, outdoor temperature and humidity, date and time"
@@ -31,12 +31,14 @@ entities:
     zcl: {cluster: 0x0400, attr: 0x0401, type: bool}
   - key: night_on_backlight
     platform: number
+    unit: h
     category: config
     zcl: {cluster: 0x0400, attr: 0x0405, type: u8}
     min: 0
     max: 23
   - key: night_off_backlight
     platform: number
+    unit: h
     category: config
     zcl: {cluster: 0x0400, attr: 0x0406, type: u8}
     min: 0

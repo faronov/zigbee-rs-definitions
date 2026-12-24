@@ -3,7 +3,7 @@
 # Source: src/devices/efekta.ts:6192
 zdef: 1
 id: efekta/efekta_air_monitor
-revision: 2
+revision: 3
 vendor: EFEKTA
 model: EFEKTA_Air_Monitor
 description: "CO2 smart monitor, AA battery"
@@ -20,7 +20,9 @@ entities:
     from: (x & 0xF03C0F) != 0
   - key: uptime
     platform: sensor
+    unit: h
     state_class: measurement
+    category: diagnostic
     zcl: {cluster: 0x000A, attr: 0x0007, type: u32}
   - key: report_delay
     platform: number
