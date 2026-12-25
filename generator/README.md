@@ -154,8 +154,9 @@ they should become explicit in the hub spec / `zdef-core`.
     standard one (`brightness_up_click`, `volume_up`, ...), the generic name
     stays and the definition is partial. An arrow's release names no arrow;
     `last` (the entity's previous event) gives it. The `on` a STYRBAR sends
-    while an arrow is held needs the time since another command, which no
-    expression has: it is not suppressed (zigbee-rs-hub#415).
+    while an arrow is held is dropped with `x-mute` on the command that opens
+    the hold (zigbee-rs-hub#415; hubs before it skip the key and fire the
+    `on`), and the scene it recalls then is no event: it has no button for one.
 
 Vocabulary used beyond the spec's examples: climate parts `preset`,
 `fan_mode`, `target_temperature_high`; light parts `on_off`, `brightness`,

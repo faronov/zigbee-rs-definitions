@@ -39,13 +39,14 @@ entities:
       - attrs: {level: "payload[0]", transition_time: "u16le(payload, 1)"}
         cmd: {cluster: 0x0008, id: 0x0004}
         event: "\"brightness_move_to_level\""
-      - attrs: {group: "u16le(payload, 0)", scene: "payload[2]"}
-        cmd: {cluster: 0x0005, id: 0x0005}
-        event: "\"recall_scene\""
       - cmd: {cluster: 0x0005, id: 0x0007, mfr: 0x117C}
         event: "lookup(u16le(payload, 0), {256: \"arrow_right_click\", 257: \"arrow_left_click\"})"
       - cmd: {cluster: 0x0005, id: 0x0008, mfr: 0x117C}
         event: "lookup(u16le(payload, 0), {3328: \"arrow_right_hold\", 3329: \"arrow_left_hold\"})"
+      - cmd: {cluster: 0x0005, id: 0x0009, mfr: 0x117C}
+        when: "u16le(payload, 0) == 0"
+        event: "null"
+        x-mute: {events: ["on"], ms: 700}
       - attrs: {action_duration: "u16le(payload, 0) / 1000"}
         cmd: {cluster: 0x0005, id: 0x0009, mfr: 0x117C}
         event: "lookup(last, {\"arrow_left_hold\": \"arrow_left_release\", \"arrow_right_hold\": \"arrow_right_release\"})"
@@ -59,7 +60,6 @@ entities:
       - brightness_step_down
       - brightness_stop
       - brightness_move_to_level
-      - recall_scene
       - arrow_left_click
       - arrow_right_click
       - arrow_left_hold
