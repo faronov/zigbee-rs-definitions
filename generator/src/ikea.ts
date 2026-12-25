@@ -18,6 +18,8 @@ const SCENES = 0x0005;
 interface Remote {
     events: string[];
     triggers: any[];
+    /** Clusters whose generic events the remote has no button for. */
+    without: Set<number>;
 }
 
 const cmd = (cluster: number, id: number, event: string, attrs?: Record<string, string>) => ({cmd: {cluster, id}, event, ...(attrs ? {attrs} : {})});
@@ -49,12 +51,13 @@ const COMMANDS: Record<string, number> = {'m.commandsOnOff': ON_OFF, 'm.commands
 const remotes = new WeakMap<Ctx, Remote>();
 
 function add(ctx: Ctx, ext: any, events: string[], triggers: any[]) {
-    const r = remotes.get(ctx) ?? {events: [], triggers: []};
+    const r = remotes.get(ctx) ?? {events: [], triggers: [], without: new Set<number>()};
     remotes.set(ctx, r);
     r.events.push(...events);
     r.triggers.push(...triggers);
     ctx.flags.add('generic');
     ctx.claim(ext.exposes);
+    return r;
 }
 
 /** A Scenes command of IKEA's: `value` (u16) -> event. */
@@ -78,26 +81,35 @@ const tradfriCommandsOnOff: ExtTranslator = (ctx, _call, ext) => {
 };
 
 // zhc drops the `on` a STYRBAR sends about 500 ms after the Scenes command
-// 0x09 with value 0 that opens an arrow hold. A trigger sees no other command
-// and no time, only the entity's last event (and 0x09 fires none there): zigbee-rs-hub#415.
-const styrbarCommandOn: ExtTranslator = (ctx, call, ext) => {
+// 0x09 with value 0 that opens an arrow hold (zigbee-rs-hub#415): the
+// `x-mute` of ikeaArrowClick's trigger.
+const styrbarCommandOn: ExtTranslator = (ctx, _call, ext) => {
     ctx.flags.add('generic');
     ctx.claim(ext.exposes);
-    ctx.fail(call.fn, 'the "on" a STYRBAR sends while an arrow is held is not suppressed (zigbee-rs-hub#415)', ctx.callLoc(call));
 };
+
+/** zhc's window (`styrbarCommandOn`), ms. zhc counts it from every 0x09, a
+ * release too; only one with value 0 opens a hold, so that an On pressed
+ * right after a release is kept (as in ZHA's quirk). */
+const STRAY_ON_MS = 700;
 
 const ikeaArrowClick: ExtTranslator = (ctx, call, ext) => {
     checkArgs(call.fn, call.args[0], ['styrbar', 'bind']);
     const events = ['click', 'hold', 'release'].flatMap((e) => [`arrow_left_${e}`, `arrow_right_${e}`]);
-    add(ctx, ext, events, [
+    const r = add(ctx, ext, events, [
         // Value 2 (sent when toggle is held) is no click.
         scenes(0x07, 'lookup(u16le(payload, 0), {256: "arrow_right_click", 257: "arrow_left_click"})'),
         scenes(0x08, 'lookup(u16le(payload, 0), {3328: "arrow_right_hold", 3329: "arrow_left_hold"})'),
+        // Before the release: only the first trigger that fires is taken.
+        ...(call.args[0]?.styrbar ? [{...scenes(0x09, 'null'), when: 'u16le(payload, 0) == 0', 'x-mute': {events: ['on'], ms: STRAY_ON_MS}}] : []),
         // The release names no arrow: it ends the hold before it. The value
         // is the hold's duration (ms).
         scenes(0x09, 'lookup(last, {"arrow_left_hold": "arrow_left_release", "arrow_right_hold": "arrow_right_release"})',
             {action_duration: 'u16le(payload, 0) / 1000'}),
     ]);
+    // A STYRBAR recalls scene 0 of group 0 in the middle of an arrow hold and
+    // has no button for a scene; zhc has no such action.
+    if (call.args[0]?.styrbar) r.without.add(SCENES);
 };
 
 const ikeaBilresaDouble: ExtTranslator = (ctx, _call, ext) => {
@@ -145,7 +157,7 @@ export function ikeaAction(ctx: Ctx, fns: string[]) {
     const r = remotes.get(ctx);
     if (!r) return;
     const used = new Set(fns.map((f) => CLUSTERS[f]));
-    const generic = GENERIC.filter(([cluster]) => used.has(cluster));
+    const generic = GENERIC.filter(([cluster]) => used.has(cluster) && !r.without.has(cluster));
     // The generic entity's endpoint, the remote's first (all have endpoint 1);
     // without it the hub would take that of the first trigger with one.
     const ep = r.triggers.some((t) => t.cmd.ep !== undefined) ? {ep: 1} : {};

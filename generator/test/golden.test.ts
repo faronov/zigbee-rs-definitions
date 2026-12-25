@@ -106,7 +106,8 @@ test('IKEA arrow and double-press values are those of zhc', async () => {
     const zhc = require(path.join(ROOT, 'node_modules', 'zigbee-herdsman-converters'));
     const event = (id: string, cmd: string) => {
         const y = fs.readFileSync(path.join(ROOT, 'definitions', 'generated', 'ikea', `${id}.yaml`), 'utf8');
-        return new RegExp(`id: ${cmd}, mfr: 0x117C\\}\\n +event: "(.*)"`).exec(y)![1].replace(/\\"/g, '"');
+        const events = [...y.matchAll(new RegExp(`id: ${cmd}, mfr: 0x117C\\}\\n +event: "(.*)"`, 'g'))];
+        return events.map((m) => m[1]).find((e) => e !== 'null')!.replace(/\\"/g, '"');
     };
     const [single, hold, release] = ['commandTradfriArrowSingle', 'commandTradfriArrowHold', 'commandTradfriArrowRelease'];
     const arrows: [string, number, string | undefined][] = [
@@ -136,6 +137,34 @@ test('IKEA arrow and double-press values are those of zhc', async () => {
             else assert.ok(event(id, type === single ? '0x0007' : '0x0008').includes(`${value}: "${action}"`), `${id}: ${value} is ${action}`);
         }
     }
+});
+
+// zhc drops an `on` up to 700 ms after any 0x09, the hub one after the 0x09
+// with value 0 that opens a hold.
+test('the STYRBAR mutes the on of an arrow hold as long as zhc does', async (t) => {
+    const zhc = require(path.join(ROOT, 'node_modules', 'zigbee-herdsman-converters'));
+    class Endpoint {
+        ID = 1;
+        deviceIeeeAddress = '0xstyrbar';
+    }
+    const endpoint = new Endpoint();
+    const device = {ieeeAddr: '0xstyrbar', modelID: 'Remote Control N2', manufacturerName: 'IKEA of Sweden', endpoints: [endpoint], getEndpoint: () => endpoint};
+    const d = await zhc.findByDevice(device);
+    let tsn = 0;
+    const send = (cluster: string, type: string, data: object) => {
+        const msg = {type, cluster, data, device, endpoint, meta: {zclTransactionSequenceNumber: ++tsn}};
+        const c = d.fromZigbee.find((x: any) => x.cluster === cluster && [].concat(x.type).includes(type as never));
+        return c.convert(d, msg, () => {}, {}, {device})?.action;
+    };
+    const y = fs.readFileSync(path.join(ROOT, 'definitions', 'generated', 'ikea', 'e2001-e2002-e2313.yaml'), 'utf8');
+    const ms = Number(/x-mute: \{events: \["on"\], ms: (\d+)\}/.exec(y)![1]);
+    t.mock.timers.enable({apis: ['Date'], now: 1e12});
+    send('genScenes', 'commandTradfriArrowRelease', {value: 0});
+    t.mock.timers.tick(ms);
+    assert.strictEqual(send('genOnOff', 'commandOn', {}), undefined);
+    t.mock.timers.tick(1);
+    assert.strictEqual(send('genOnOff', 'commandOn', {}), 'on');
+    assert.ok(!y.includes('recall_scene'));
 });
 
 test('canonical YAML quoting is YAML 1.1 and 1.2 safe', () => {
