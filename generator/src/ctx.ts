@@ -39,6 +39,8 @@ export class Ctx {
     genericClusters = new Set<string>(); // clusters served by generic-tier converters
     requires = new Set<string>();
     dpMode = false;
+    /** Leave out what needs `attr` triggers (hub feature `trigger.attr`). */
+    withoutAttr = false;
     exposes: {expose: any; owner: any}[] = [];
 
     constructor(readonly zhc: Zhc, readonly file: string, readonly d: any) {

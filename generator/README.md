@@ -157,6 +157,22 @@ they should become explicit in the hub spec / `zdef-core`.
     while an arrow is held is dropped with `x-mute` on the command that opens
     the hold (zigbee-rs-hub#415; hubs before it skip the key and fire the
     `on`), and the scene it recalls then is no event: it has no button for one.
+12. **Presses reported as an attribute** (`src/events.ts`): `attr` triggers
+    (feature `trigger.attr`, zigbee-rs-hub#459) for `m.actionEnumLookup` and
+    for a definition's own converter that maps one reported attribute to an
+    action. Such a converter is code, so the generator asks it for the values
+    of the attribute from every endpoint and writes the answers as a lookup.
+    It is refused, and the definition stays partial without an `action`, when
+    the code reads another attribute, keeps state, uses a timer or an option,
+    gives more than the action, or when an action zhc lists has no source.
+    The entity replaces the generic `action`, so commands the definition has
+    no action for fire nothing. The hub takes a Zone Status Change
+    Notification as a report of ZoneStatus (`SNZB-01-KF`). Helpers of the
+    `lumi` template stay there: older hubs run them.
+    A hub without the feature skips the whole definition, so a definition
+    that also gives other entities, settings or endpoint names stays without
+    these events for now (`lostWithout`; the note `events held back` in
+    `coverage/coverage.json`).
 
 Vocabulary used beyond the spec's examples: climate parts `preset`,
 `fan_mode`, `target_temperature_high`; light parts `on_off`, `brightness`,

@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:10558
 zdef: 1
 id: sonoff/snzb-01p
-revision: 1
+revision: 2
 vendor: SONOFF
 model: SNZB-01P
 description: Wireless button
@@ -14,4 +14,12 @@ generic:
   patch:
     battery_voltage: {enabled: true, report: [3600, 7200, 0]}
     battery: {report: [3600, 7200, 0]}
-x-partial: true
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    triggers:
+      - {cmd: {cluster: 0x0006, id: 0x0001}, event: "\"double\""}
+      - {cmd: {cluster: 0x0006, id: 0x0000}, event: "\"long\""}
+      - {cmd: {cluster: 0x0006, id: 0x0002}, event: "\"single\""}
+    event_types: [double, long, single]

@@ -1,6 +1,7 @@
 // Replaying zhc `configure` functions against a recording mock device and
 // translating the recorded operations into zdef configure ops (spec 6.8).
 import {Ctx, untr} from './ctx';
+import {eventClusters} from './events';
 import {TYPE_NAMES} from './zcl';
 
 interface Op {
@@ -121,6 +122,7 @@ const scalarOk = (v: any) => typeof v === 'number' || typeof v === 'boolean' || 
 
 export function translateOps(ctx: Ctx, ops: Op[]): void {
     const binds = new Map<number, number[]>();
+    const events = eventClusters(ctx);
     for (const o of ops) {
         const cl = o.cluster !== undefined ? ctx.zcl.cluster(o.cluster, ctx.customClusters) : undefined;
         if (o.cluster !== undefined && !cl) untr(`configure: unknown cluster ${o.cluster}`);
@@ -129,7 +131,8 @@ export function translateOps(ctx: Ctx, ops: Op[]): void {
         switch (o.op) {
             case 'bind': {
                 if (o.target !== COORDINATOR && !(o.target && o.target.ID === COORDINATOR.ID)) untr('configure: bind to a group or another device');
-                if (GENERIC_CLUSTERS.has(cl.ID)) break;
+                // An own `action` entity has no generic one's binds.
+                if (GENERIC_CLUSTERS.has(cl.ID) && !events.has(cl.ID)) break;
                 const l = binds.get(o.ep) || [];
                 if (!l.includes(cl.ID)) l.push(cl.ID);
                 binds.set(o.ep, l);
@@ -142,7 +145,7 @@ export function translateOps(ctx: Ctx, ops: Op[]): void {
                 for (const it of o.items || []) {
                     const ref = ctx.zcl.attr(o.cluster, it.attribute, ctx.customClusters, mfrOpt);
                     if (!ref) untr(`configure: reporting of unknown attribute ${JSON.stringify(it.attribute)}`);
-                    if (ref.mfr == null && (GENERIC_REPORTED[ref.cluster] || []).includes(ref.attr)) continue;
+                    if (ref.mfr == null && !events.has(ref.cluster) && (GENERIC_REPORTED[ref.cluster] || []).includes(ref.attr)) continue;
                     if (!ref.type) untr(`configure: attribute type ${ref.typeId}`);
                     const change = typeof it.reportableChange === 'number' ? it.reportableChange : 0;
                     ctx.configure.push({report: {...epf, cluster: ref.cluster, attr: ref.attr, type: ref.type, ...(ref.mfr != null ? {mfr: ref.mfr} : {}),

@@ -55,6 +55,17 @@ export const SAMPLE: Record<string, string> = {
     'IOMZB-110': 'P',
     // partial: IKEA remote (IKEA templates are not implemented yet)
     E1743: 'P',
+    // tier A: presses reported as an attribute, by button endpoint; a command each; the status of an IAS zone
+    'SNZB-01M': 'A',
+    'SNZB-01': 'A',
+    'SNZB-01-KF': 'A',
+    // tier A: a lookup with a default (`many`), and one of a 16-bit value by endpoint name
+    ITCMDR_Click: 'A',
+    WS7: 'A',
+    // partial: its action depends on a timer and an option of the user; no events
+    'C-RFZB-HUB': 'P',
+    // partial: zhc sends `button_1_single` where it lists `single`; no events
+    'QUAD-ZIG-SW': 'P',
     // partial: IKEA remotes with arrows (Scenes commands 0x07-0x09), beside the generic on/off and level events
     'E1524/E1810': 'P',
     'E2001/E2002/E2313': 'P',

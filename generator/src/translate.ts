@@ -8,13 +8,14 @@ import {BATTERY_CURVES, MODERN, type ExtTranslator} from './modern';
 /** zhc fingerprint `type` -> zdef match `logical_type`. */
 const LOGICAL_TYPES: Record<string, string> = {Coordinator: 'coordinator', Router: 'router', EndDevice: 'end_device'};
 import {TUYA_EXT, translateDpTable, tuyaOnEvent} from './tuya';
-import {IKEA_EXT, ikeaAction} from './ikea';
+import {EVENT_EXT, GENERIC_CLUSTERS_OF, actionEntity, lostWithout, translateAction, usesAttr} from './events';
+import {IKEA_CLUSTERS, IKEA_EXT} from './ikea';
 import {VENDOR_EXT, VENDOR_NAMED, addFeature, claimForFamilies, familyOf} from './vendor';
 import {STD, STD_REASON, exposeClusters, fzClusters} from './named';
 import {isMagicPacket, replay, translateOps} from './configure';
 import {propertyOf} from './ha';
 
-const EXT: Record<string, ExtTranslator> = {...MODERN, ...TUYA_EXT, ...VENDOR_EXT, ...IKEA_EXT};
+const EXT: Record<string, ExtTranslator> = {...MODERN, ...TUYA_EXT, ...VENDOR_EXT, ...IKEA_EXT, ...EVENT_EXT};
 
 export interface Record_ {
     id: string;
@@ -97,6 +98,9 @@ function translateExtend(ctx: Ctx, ext: any) {
         const c = chain[i];
         const t = EXT[c.fn];
         if (!t) continue;
+        // A vendor's helper around it: its template, which hubs before `attr`
+        // triggers run too.
+        if (c.fn === 'm.actionEnumLookup' && familyOf(chain[chain.length - 1].fn)) continue;
         if (i < chain.length - 1 && !partsFrom(ctx.zhc, ext, c.fn)) break; // outer wrapper added its own parts
         const snapshot = {entities: ctx.entities.length, configure: ctx.configure.length};
         try {
@@ -150,6 +154,14 @@ function partsFrom(zhc: Zhc, ext: any, fn: string): boolean {
 function translateConverter(ctx: Ctx, it: any, kind: 'fromZigbee' | 'toZigbee') {
     if (!it) return;
     const name = ctx.zhc.named.get(it);
+    if (kind === 'fromZigbee' && !(ctx.zhc.calls.get(it)?.length)) {
+        try {
+            if (translateAction(ctx, it, name)) return;
+        } catch (e: any) {
+            if (!(e instanceof Untranslatable)) throw e;
+            return ctx.fail(name ?? 'inline fromZigbee', `custom fromZigbee converter (${it.cluster}): ${e.reason}`, ctx.zhc.fnLocation(it.convert));
+        }
+    }
     if (name === 'fz.occupancy_with_timeout') {
         // The sensor reports occupancy, never its end: zhc publishes the end
         // 90 s after the last report (option occupancy_timeout, default).
@@ -184,6 +196,25 @@ function translateConverter(ctx: Ctx, it: any, kind: 'fromZigbee' | 'toZigbee') 
     const fn = it.convert || it.convertSet || it.convertGet;
     if (calls?.length) return ctx.fail(calls[0].fn.replace(/#.*/, ''), `part of ${calls[0].fn.replace(/#.*/, '')} used directly`, ctx.zhc.fnLocation(fn));
     ctx.fail(`inline ${kind}`, `custom ${kind} converter${it.cluster ? ` (${it.cluster})` : ''}`, ctx.zhc.fnLocation(fn));
+}
+
+/** The clusters whose commands the definition has zhc's generic actions for. */
+function commandClusters(ctx: Ctx, extends_: any[]): Set<number> {
+    const used = new Set<number>();
+    for (const e of extends_) {
+        const fn = chainOf(ctx.zhc, e).slice(-1)[0]?.fn;
+        const c = IKEA_CLUSTERS[fn] ?? GENERIC_CLUSTERS_OF[fn];
+        if (c !== undefined) used.add(c);
+    }
+    for (const it of [].concat(ctx.d.fromZigbee || []) as any[]) {
+        const name = ctx.zhc.named.get(it);
+        if (!name || STD[name] !== 'generic' || ![].concat(it.type).some((t: string) => String(t).startsWith('command'))) continue;
+        for (const c of fzClusters(it)) {
+            const cl = ctx.zcl.cluster(c, ctx.customClusters);
+            if (cl) used.add(cl.ID);
+        }
+    }
+    return used;
 }
 
 async function translateConfigure(ctx: Ctx, fn: any) {
@@ -488,7 +519,21 @@ export function identifiersOf(d: any): string[] {
 }
 
 export async function translate(zhc: Zhc, file: string, d: any): Promise<{doc: any; rec: Record_}> {
+    const {doc, rec} = await translateWith(new Ctx(zhc, file, d));
+    if (!usesAttr(doc)) return {doc, rec};
+    // Older hubs skip a definition with `attr` triggers: one that gives them
+    // more than its events stays as it is without these.
     const ctx = new Ctx(zhc, file, d);
+    ctx.withoutAttr = true;
+    const plain = await translateWith(ctx);
+    const lost = lostWithout(ctx, plain.doc);
+    if (!lost.length) return {doc, rec};
+    plain.rec.notes.push(`events held back for hubs without trigger.attr, which would lose: ${lost.join(', ')}`);
+    return plain;
+}
+
+async function translateWith(ctx: Ctx): Promise<{doc: any; rec: Record_}> {
+    const {zhc, file, d} = ctx;
     const extends_ = [].concat(d.extend || []).filter(Boolean);
 
     // endpoint names
@@ -508,7 +553,6 @@ export async function translate(zhc: Zhc, file: string, d: any): Promise<{doc: a
     const structural = (e: any) => chainOf(zhc, e).some((c) => c.fn === 'm.deviceEndpoints' || c.fn === 'm.deviceAddCustomCluster');
     for (const e of extends_) if (structural(e)) translateExtend(ctx, e);
     for (const e of extends_) if (!structural(e)) translateExtend(ctx, e);
-    ikeaAction(ctx, extends_.flatMap((e) => chainOf(zhc, e).slice(-1).map((c) => c.fn)));
     for (const it of [].concat(d.fromZigbee || [])) translateConverter(ctx, it, 'fromZigbee');
     for (const it of [].concat(d.toZigbee || [])) translateConverter(ctx, it, 'toZigbee');
     await translateConfigure(ctx, d.configure);
@@ -518,6 +562,7 @@ export async function translate(zhc: Zhc, file: string, d: any): Promise<{doc: a
         if (name && tuyaOnEvent(ctx, name)) continue;
         ctx.fail(name ?? 'onEvent', name ? `${name} not translated` : 'custom onEvent handler', zhc.fnLocation(f));
     }
+    actionEntity(ctx, commandClusters(ctx, extends_));
     translateMeta(ctx, d.meta);
     if (d.ota) ctx.device.ota = true;
 

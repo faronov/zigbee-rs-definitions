@@ -3,7 +3,7 @@
 # Source: src/devices/develco.ts:1543
 zdef: 1
 id: develco/sbtzb-110
-revision: 1
+revision: 2
 vendor: Develco
 model: SBTZB-110
 description: Smart button
@@ -14,4 +14,14 @@ device:
   ota: true
 generic:
   patch: {battery_voltage: {enabled: true}, battery: {report: "off"}}
-x-partial: true
+configure:
+  - bind: {ep: 32, clusters: [0x0006]}
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    triggers:
+      - {cmd: {cluster: 0x0006, id: 0x0001}, event: "\"double\""}
+      - {cmd: {cluster: 0x0006, id: 0x0000}, event: "\"long\""}
+      - {cmd: {cluster: 0x0006, id: 0x0002}, event: "\"single\""}
+    event_types: [double, long, single]

@@ -54,6 +54,10 @@ white_label:
     manufacturer: [eWeLink]
     logical_type: end_device
     model_id: [CK-TLSR8656-SS5-01(7002)]
+generic:
+  patch:
+    battery_voltage: {enabled: true, report: [3600, 7200, 100]}
+    battery: {report: [3600, 7200, 2]}
 entities:
   - key: occupancy
     platform: binary_sensor

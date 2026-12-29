@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:10445
 zdef: 1
 id: sonoff/snzb-03
-revision: 4
+revision: 5
 vendor: SONOFF
 model: SNZB-03
 description: Motion sensor
@@ -55,6 +55,10 @@ white_label:
     manufacturer: [eWeLink]
     logical_type: end_device
     model_id: [CK-TLSR8656-SS5-01(7002)]
+generic:
+  patch:
+    battery_voltage: {enabled: true, report: [3600, 7200, 100]}
+    battery: {report: [3600, 7200, 2]}
 entities:
   - key: occupancy
     platform: binary_sensor

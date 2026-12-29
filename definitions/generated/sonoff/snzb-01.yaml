@@ -3,7 +3,7 @@
 # Source: src/devices/sonoff.ts:9896
 zdef: 1
 id: sonoff/snzb-01
-revision: 3
+revision: 4
 vendor: SONOFF
 model: SNZB-01
 description: Wireless button
@@ -19,4 +19,18 @@ white_label:
     model: CK-TLSR8656-SS5-01(7000)
     manufacturer: [eWeLink]
     model_id: [CK-TLSR8656-SS5-01(7000)]
-x-partial: true
+generic:
+  patch:
+    battery_voltage: {enabled: true, report: [3600, 7200, 100]}
+    battery: {report: [3600, 7200, 2]}
+configure:
+  - bind: {clusters: [0x0006]}
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    triggers:
+      - {cmd: {cluster: 0x0006, id: 0x0001}, event: "\"double\""}
+      - {cmd: {cluster: 0x0006, id: 0x0000}, event: "\"long\""}
+      - {cmd: {cluster: 0x0006, id: 0x0002}, event: "\"single\""}
+    event_types: [double, long, single]

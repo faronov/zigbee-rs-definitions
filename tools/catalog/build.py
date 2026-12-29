@@ -249,8 +249,10 @@ def main(argv):
         available |= {t['name'] for d in docs.values() for t in d.get('templates', [])}
         cfg['templates_available'] = sorted(available) + ['(projection)']
     tier_rank = {'H': 0, 'A': 1, 'B': 2, 'C': 3}
+    features = set(cfg.get('features_available') or [])
     eligible = [did for did, d in docs.items()
-                if not d.get('x-partial') and all(template_runs(t, available) for t in d.get('templates', []))]
+                if not d.get('x-partial') and all(template_runs(t, available) for t in d.get('templates', []))
+                and needed_features(d) <= features]
     refused = None
     if not args.assume_templates:
         refused = hub_template_check([srcs[did] for did in eligible if docs[did].get('templates')])
@@ -286,6 +288,12 @@ def main(argv):
     report = write_report(out, version, coverage, docs, origin, cat, cfg, replaced, overrides, eligible, score, assets,
                           refused)
     print(report)
+
+
+def needed_features(doc):
+    """Hub features `doc` needs that not every released hub has (`features_available`)."""
+    attr = any('attr' in t for e in doc.get('entities', []) for t in e.get('triggers', []))
+    return {'trigger.attr'} if attr else set()
 
 
 def template_runs(t, available):

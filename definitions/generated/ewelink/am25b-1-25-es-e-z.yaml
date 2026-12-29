@@ -3,7 +3,7 @@
 # Source: src/devices/ewelink.ts:488
 zdef: 1
 id: ewelink/am25b-1-25-es-e-z
-revision: 2
+revision: 3
 vendor: eWeLink
 model: AM25B-1-25-ES-E-Z
 description: AK Curtain
@@ -15,5 +15,8 @@ white_label:
   - {vendor: eWeLink, model: AM25C-1-25-ES-E-Z, model_id: [AM25C-1-25-ES-E-Z]}
 device: {power: battery, ota: true}
 generic:
-  patch: {cover: {invert: true}}
+  patch:
+    battery_voltage: {enabled: true, report: [3600, 7200, 100]}
+    battery: {report: [3600, 7200, 2]}
+    cover: {invert: true}
 x-partial: true

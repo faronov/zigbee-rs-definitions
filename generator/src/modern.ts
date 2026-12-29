@@ -504,6 +504,8 @@ export const MODERN: Record<string, ExtTranslator> = {
     'm.soilMoisture': genericSensor('soilMoisture'),
     'm.deviceTemperature': genericSensor('deviceTemperature'),
     'm.battery': battery,
+    // m.battery with fixed arguments, which the call inside it has.
+    'ewelink.modernExtend.ewelinkBattery': (ctx, _call, ext) => battery(ctx, ctx.zhc.calls.get(ext)![0], ext),
     'm.onOff': onOff,
     'm.light': light,
     'm.identify': identify,

@@ -3,9 +3,17 @@
 # Source: src/devices/orvibo.ts
 zdef: 1
 id: orvibo/se21
-revision: 1
+revision: 2
 vendor: ORVIBO
 model: SE21
 description: Smart emergency button
 source: zhc devices/orvibo.ts
 match: [{model: "72bd56c539ca4c7fba73a9be0ae0d19f"}]
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    triggers:
+      - attr: {cluster: 0x0500, attr: 0x0002}
+        event: "lookup(x, {0: \"off\", 1: \"single\", 2: \"double\", 3: \"hold\"})"
+    event_types: ["off", single, double, hold]

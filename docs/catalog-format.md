@@ -16,7 +16,7 @@ repository variable `ZDEFC_GIT_REF`.
 
 | Step | Tool |
 |---|---|
-| sources after overrides and hand-written replacements, bank eligibility (fully translated, templates in `catalog.yaml` `templates_available`: by name, or for the family templates `tuya` and `lumi` every helper they use as `<family>.<helper>`; and the hub's template check runs it), popularity order | `tools/catalog/build.py` → `out/plan.json` |
+| sources after overrides and hand-written replacements, bank eligibility (fully translated, templates in `catalog.yaml` `templates_available`: by name, or for the family templates `tuya` and `lumi` every helper they use as `<family>.<helper>`; and the hub's template check runs it; hub features in `features_available`), popularity order | `tools/catalog/build.py` → `out/plan.json` |
 | which template definitions the hub runs (helper arguments, exposes, model variants: `template.<family>.<item>`) | hub `template_check` (`hub-devices` example at `ZDEFC_GIT_REF`, `ZDEF_TEMPLATE_CHECK`) |
 | compile (YAML → standalone CBOR), banks, shards, `manifest.cbor`, `catalog.json` | `zdefc catalog build --plan out/plan.json -o out` |
 | sign bank headers and the manifest (`manifest.cose`) | `zdefc catalog sign out` (release only, `ZDEF_SIGNING_KEY`) |

@@ -5,15 +5,15 @@ Generated from zigbee-herdsman-converters **26.144.0** (4786 definitions). Regen
 
 | Tier | Definitions | Share |
 |---|---:|---:|
-| A generic declarative (fully translated) | 1907 | 39.8 % |
+| A generic declarative (fully translated) | 1923 | 40.2 % |
 | B Tuya declarative (fully translated) | 428 | 8.9 % |
 | C vendor template (fully translated, needs a hub template) | 925 | 19.3 % |
-| P partial (some items untranslated; on demand only) | 1526 | 31.9 % |
-| **Fully translated (A + B + C)** | **3260** | **68.1 %** |
-| Fully translated without templates (A + B) | 2335 | 48.8 % |
+| P partial (some items untranslated; on demand only) | 1510 | 31.6 % |
+| **Fully translated (A + B + C)** | **3276** | **68.4 %** |
+| Fully translated without templates (A + B) | 2351 | 49.1 % |
 
 - Partial definitions whose only gap is an expose without a translated converter: 68.
-- Canonical YAML written: 4160 KiB in 4786 files.
+- Canonical YAML written: 4170 KiB in 4786 files.
 - Coordinator/adapter definitions (excluded from the popularity ranking): 13.
 
 ## Vendor templates used by tier C
@@ -31,9 +31,9 @@ translated if only this item is implemented. Locations are zhc source lines from
 
 | # | Item | Blocks | Sole | Example locations |
 |---:|---|---:|---:|---|
-| 1 | inline fromZigbee (custom code) | 457 | 20 | `src/devices/third_reality.ts:344`, `src/devices/acova.ts:18`, `src/devices/adeo.ts:17` |
+| 1 | inline fromZigbee (custom code) | 449 | 20 | `src/devices/acova.ts:18`, `src/devices/adeo.ts:17`, `src/devices/adeo.ts:45` |
 | 2 | inline toZigbee (custom code) | 288 | 9 | `src/devices/acova.ts:36`, `src/devices/adeo.ts:57`, `src/devices/amina.ts:156` |
-| 3 | inline extend (custom code) | 272 | 21 | `src/lib/nodon.ts:49`, `src/lib/adurosmart.ts:104`, `src/devices/ariston.ts:13` |
+| 3 | inline extend (custom code) | 272 | 22 | `src/lib/nodon.ts:49`, `src/lib/adurosmart.ts:104`, `src/devices/ariston.ts:13` |
 | 4 | Tuya value converter: inline Tuya value converter | 113 | 2 | `src/devices/avatto.ts:319`, `src/devices/avatto.ts:567`, `src/devices/avatto.ts:800` |
 | 5 | ledvance.ledvanceLight | 107 | 0 | `src/devices/ledvance.ts:46`, `src/devices/ledvance.ts:60`, `src/devices/ledvance.ts:67` |
 | 6 | ikea.ikeaLight | 66 | 0 | `src/devices/ikea.ts:58`, `src/devices/ikea.ts:70`, `src/devices/ikea.ts:77` |
@@ -59,51 +59,51 @@ translated if only this item is implemented. Locations are zhc source lines from
 | 26 | fingerprint | 15 | 2 |  |
 | 27 | sunricher.extend.minimumPWM | 14 | 0 | `src/devices/icasa.ts:22`, `src/devices/iluminize.ts:17`, `src/devices/iluminize.ts:24` |
 | 28 | fz.ias_occupancy_alarm_1_with_timeout | 13 | 0 | `src/converters/fromZigbee.ts:1290` |
-| 29 | m.actionEnumLookup | 13 | 0 | `src/devices/coselig.ts:38`, `src/devices/lumi.ts:3102`, `src/devices/moes.ts:2133` |
-| 30 | tz.pincode_lock | 13 | 0 | `src/converters/toZigbee.ts:441` |
-| 31 | sonoff.withConditionalExpose | 12 | 1 | `src/devices/sonoff.ts:9799`, `src/devices/sonoff.ts:10242`, `src/devices/sonoff.ts:10259` |
-| 32 | fz.cover_position_via_brightness | 12 | 0 | `src/converters/fromZigbee.ts:1824` |
-| 33 | fz.lock_programming_event | 12 | 0 | `src/converters/fromZigbee.ts:297` |
-| 34 | ikea.ikeaBattery | 12 | 0 | `src/devices/ikea.ts:930`, `src/devices/ikea.ts:944`, `src/devices/ikea.ts:958` |
-| 35 | tz.cover_via_brightness | 12 | 0 | `src/converters/toZigbee.ts:543` |
-| 36 | tz.thermostat_temperature_setpoint_hold | 12 | 0 | `src/converters/toZigbee.ts:1773` |
-| 37 | meta.omitOptionalLevelAndColorParams | 11 | 10 |  |
-| 38 | m.skipDefaultResponse | 11 | 9 | `src/devices/ewelink.ts:159`, `src/devices/ewelink.ts:174`, `src/devices/ewelink.ts:190` |
-| 39 | fz.lock_pin_code_response | 11 | 0 | `src/converters/fromZigbee.ts:384` |
-| 40 | m.thermostat (louver/hold duration/running mode) | 11 | 0 | `src/devices/lumi.ts:6606`, `src/devices/lytko.ts:969`, `src/devices/lytko.ts:1017` |
-| 41 | adurosmart.extend.onOffReporting | 10 | 9 | `src/devices/adurosmart.ts:11`, `src/devices/adurosmart.ts:14` |
-| 42 | ewelink.modernExtend.ewelinkBattery | 10 | 0 | `src/devices/ewelink.ts:409`, `src/devices/ewelink.ts:457`, `src/devices/ewelink.ts:502` |
-| 43 | fz.lighting_ballast_configuration | 10 | 0 | `src/converters/fromZigbee.ts:1854` |
-| 44 | m.enumLookup (argument … is code) | 10 | 0 | `src/devices/custom_devices_diy.ts:820`, `src/devices/custom_devices_diy.ts:932`, `src/devices/danfoss.ts:454` |
-| 45 | philips.m.onOff | 10 | 0 | `src/devices/philips.ts:3338`, `src/devices/philips.ts:3345`, `src/devices/philips.ts:3352` |
-| 46 | tz.thermostat_temperature_setpoint_hold_duration | 10 | 0 | `src/converters/toZigbee.ts:1782` |
-| 47 | fz.cover_state_via_onoff | 9 | 0 | `src/converters/fromZigbee.ts:1835` |
-| 48 | ledvance.ledvanceOnOff | 9 | 0 | `src/devices/ledvance.ts:53`, `src/devices/ledvance.ts:89`, `src/devices/ledvance.ts:97` |
-| 49 | m.electricityMeter | 9 | 0 | `src/devices/atlantic.ts:124`, `src/devices/atlantic.ts:373`, `src/devices/develco.ts:383` |
-| 50 | tz.thermostat_remote_sensing | 9 | 0 | `src/converters/toZigbee.ts:1534` |
-| 51 | configure: configure | 8 | 2 | `src/devices/bosch.ts:1582`, `src/devices/custom_devices_diy.ts:1452`, `src/devices/daewoo.ts:143` |
-| 52 | bosch.boschGeneralExtend.handleRenamedCustomCluster | 8 | 0 | `src/devices/bosch.ts:592`, `src/devices/bosch.ts:989`, `src/devices/bosch.ts:1026` |
-| 53 | legrand.tzLegrand.legrand_device_mode | 8 | 0 | `src/lib/legrand.ts:410` |
-| 54 | m.binary (attribute … of cluster genOnOff unknown) | 8 | 0 | `src/devices/easyiot.ts:1129` |
-| 55 | tz.thermostat_relay_status_log | 8 | 0 | `src/converters/toZigbee.ts:1953` |
-| 56 | tuya.modernExtend.tuyaOnOff onOffCountdown | 7 | 1 | `src/devices/tuya.ts:10125`, `src/devices/tuya.ts:10239`, `src/devices/tuya.ts:10422` |
-| 57 | m.iasGetPanelStatusResponse | 7 | 0 | `src/devices/centralite.ts:275`, `src/devices/develco.ts:1483`, `src/devices/hive.ts:161` |
-| 58 | m.lightingBallast | 7 | 0 | `src/devices/gewiss.ts:256`, `src/devices/legrand.ts:1002`, `src/devices/schneider_electric.ts:2704` |
-| 59 | tz.lock_sound_volume | 7 | 0 | `src/converters/toZigbee.ts:429` |
-| 60 | m.iasArmCommandDefaultResponse | 6 | 6 | `src/devices/adeo.ts:101`, `src/devices/adeo.ts:111`, `src/devices/feibit.ts:181` |
+| 29 | tz.pincode_lock | 13 | 0 | `src/converters/toZigbee.ts:441` |
+| 30 | sonoff.withConditionalExpose | 12 | 1 | `src/devices/sonoff.ts:9799`, `src/devices/sonoff.ts:10242`, `src/devices/sonoff.ts:10259` |
+| 31 | fz.cover_position_via_brightness | 12 | 0 | `src/converters/fromZigbee.ts:1824` |
+| 32 | fz.lock_programming_event | 12 | 0 | `src/converters/fromZigbee.ts:297` |
+| 33 | ikea.ikeaBattery | 12 | 0 | `src/devices/ikea.ts:930`, `src/devices/ikea.ts:944`, `src/devices/ikea.ts:958` |
+| 34 | tz.cover_via_brightness | 12 | 0 | `src/converters/toZigbee.ts:543` |
+| 35 | tz.thermostat_temperature_setpoint_hold | 12 | 0 | `src/converters/toZigbee.ts:1773` |
+| 36 | meta.omitOptionalLevelAndColorParams | 11 | 10 |  |
+| 37 | m.skipDefaultResponse | 11 | 9 | `src/devices/ewelink.ts:159`, `src/devices/ewelink.ts:174`, `src/devices/ewelink.ts:190` |
+| 38 | fz.lock_pin_code_response | 11 | 0 | `src/converters/fromZigbee.ts:384` |
+| 39 | m.thermostat (louver/hold duration/running mode) | 11 | 0 | `src/devices/lumi.ts:6606`, `src/devices/lytko.ts:969`, `src/devices/lytko.ts:1017` |
+| 40 | adurosmart.extend.onOffReporting | 10 | 9 | `src/devices/adurosmart.ts:11`, `src/devices/adurosmart.ts:14` |
+| 41 | fz.lighting_ballast_configuration | 10 | 0 | `src/converters/fromZigbee.ts:1854` |
+| 42 | m.enumLookup (argument … is code) | 10 | 0 | `src/devices/custom_devices_diy.ts:820`, `src/devices/custom_devices_diy.ts:932`, `src/devices/danfoss.ts:454` |
+| 43 | philips.m.onOff | 10 | 0 | `src/devices/philips.ts:3338`, `src/devices/philips.ts:3345`, `src/devices/philips.ts:3352` |
+| 44 | tz.thermostat_temperature_setpoint_hold_duration | 10 | 0 | `src/converters/toZigbee.ts:1782` |
+| 45 | fz.cover_state_via_onoff | 9 | 0 | `src/converters/fromZigbee.ts:1835` |
+| 46 | ledvance.ledvanceOnOff | 9 | 0 | `src/devices/ledvance.ts:53`, `src/devices/ledvance.ts:89`, `src/devices/ledvance.ts:97` |
+| 47 | m.electricityMeter | 9 | 0 | `src/devices/atlantic.ts:124`, `src/devices/atlantic.ts:373`, `src/devices/develco.ts:383` |
+| 48 | tz.thermostat_remote_sensing | 9 | 0 | `src/converters/toZigbee.ts:1534` |
+| 49 | configure: configure | 8 | 2 | `src/devices/bosch.ts:1582`, `src/devices/custom_devices_diy.ts:1452`, `src/devices/daewoo.ts:143` |
+| 50 | bosch.boschGeneralExtend.handleRenamedCustomCluster | 8 | 0 | `src/devices/bosch.ts:592`, `src/devices/bosch.ts:989`, `src/devices/bosch.ts:1026` |
+| 51 | legrand.tzLegrand.legrand_device_mode | 8 | 0 | `src/lib/legrand.ts:410` |
+| 52 | m.binary (attribute … of cluster genOnOff unknown) | 8 | 0 | `src/devices/easyiot.ts:1129` |
+| 53 | tz.thermostat_relay_status_log | 8 | 0 | `src/converters/toZigbee.ts:1953` |
+| 54 | tuya.modernExtend.tuyaOnOff onOffCountdown | 7 | 1 | `src/devices/tuya.ts:10125`, `src/devices/tuya.ts:10239`, `src/devices/tuya.ts:10422` |
+| 55 | m.iasGetPanelStatusResponse | 7 | 0 | `src/devices/centralite.ts:275`, `src/devices/develco.ts:1483`, `src/devices/hive.ts:161` |
+| 56 | m.lightingBallast | 7 | 0 | `src/devices/gewiss.ts:256`, `src/devices/legrand.ts:1002`, `src/devices/schneider_electric.ts:2704` |
+| 57 | tz.lock_sound_volume | 7 | 0 | `src/converters/toZigbee.ts:429` |
+| 58 | m.iasArmCommandDefaultResponse | 6 | 6 | `src/devices/adeo.ts:101`, `src/devices/adeo.ts:111`, `src/devices/feibit.ts:181` |
+| 59 | Tuya value converter: lookup map is a function of the device options | 6 | 0 | `src/lib/tuya.ts:1527` |
+| 60 | bosch.boschGeneralExtend.batteryWithPercentageAndLowStatus | 6 | 0 | `src/devices/bosch.ts:578`, `src/devices/bosch.ts:597`, `src/devices/bosch.ts:734` |
 
 ## Most dropped exposes
 
 | Expose | Definitions |
 |---|---:|
-| `action` | 227 |
+| `action` | 216 |
 | `light` | 192 |
 | `effect` | 179 |
-| `battery` | 111 |
+| `battery` | 101 |
 | `power_on_behavior` | 99 |
-| `voltage` | 71 |
 | `battery_low` | 67 |
 | `climate` | 61 |
+| `voltage` | 61 |
 | `power` | 58 |
 | `energy` | 54 |
 | `switch` | 53 |
@@ -127,7 +127,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | File | A | B | C | P | Full |
 |---|---:|---:|---:|---:|---:|
 | philips | 6 | 0 | 587 | 21 | 96.6 % |
-| tuya | 27 | 265 | 91 | 214 | 64.2 % |
+| tuya | 28 | 265 | 91 | 213 | 64.3 % |
 | lumi | 10 | 0 | 166 | 17 | 91.2 % |
 | innr | 119 | 0 | 0 | 1 | 99.2 % |
 | ikea | 14 | 0 | 0 | 87 | 13.9 % |
@@ -136,7 +136,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | heiman | 43 | 0 | 1 | 41 | 51.8 % |
 | schneider_electric | 37 | 0 | 0 | 40 | 48.1 % |
 | sunricher | 40 | 0 | 0 | 37 | 51.9 % |
-| sonoff | 25 | 0 | 0 | 45 | 35.7 % |
+| sonoff | 33 | 0 | 0 | 37 | 47.1 % |
 | namron | 50 | 0 | 0 | 13 | 79.4 % |
 | adeo | 45 | 0 | 0 | 7 | 86.5 % |
 | ledvance | 0 | 0 | 0 | 51 | 0.0 % |
@@ -148,10 +148,10 @@ translated if only this item is implemented. Locations are zhc source lines from
 | paulmann | 40 | 0 | 0 | 2 | 95.2 % |
 | legrand | 4 | 0 | 0 | 36 | 10.0 % |
 | orvibo | 19 | 0 | 0 | 21 | 47.5 % |
-| third_reality | 32 | 0 | 0 | 6 | 84.2 % |
+| third_reality | 33 | 0 | 0 | 5 | 86.8 % |
 | robb | 35 | 0 | 0 | 0 | 100.0 % |
 | nue_3a | 28 | 0 | 0 | 4 | 87.5 % |
-| develco | 9 | 0 | 0 | 22 | 29.0 % |
+| develco | 10 | 0 | 0 | 21 | 32.3 % |
 | hive | 20 | 0 | 0 | 11 | 64.5 % |
 | adurosmart | 17 | 0 | 0 | 13 | 56.7 % |
 | candeo | 16 | 0 | 0 | 14 | 53.3 % |
@@ -231,7 +231,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | atlantic | 4 | 0 | 0 | 4 | 50.0 % |
 | datek | 5 | 0 | 0 | 3 | 62.5 % |
 | ecosmart | 8 | 0 | 0 | 0 | 100.0 % |
-| gewiss | 5 | 0 | 0 | 3 | 62.5 % |
+| gewiss | 6 | 0 | 0 | 2 | 75.0 % |
 | hej | 8 | 0 | 0 | 0 | 100.0 % |
 | lellki | 3 | 2 | 3 | 0 | 100.0 % |
 | manhot | 1 | 7 | 0 | 0 | 100.0 % |
@@ -282,7 +282,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | enbrighten | 4 | 0 | 0 | 0 | 100.0 % |
 | futurehome | 2 | 0 | 0 | 2 | 50.0 % |
 | insta | 4 | 0 | 0 | 0 | 100.0 % |
-| jxuan | 1 | 0 | 0 | 3 | 25.0 % |
+| jxuan | 2 | 0 | 0 | 2 | 50.0 % |
 | led_trading | 3 | 0 | 0 | 1 | 75.0 % |
 | ls | 3 | 0 | 0 | 1 | 75.0 % |
 | m_elec | 4 | 0 | 0 | 0 | 100.0 % |
@@ -319,7 +319,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | xal | 3 | 0 | 0 | 0 | 100.0 % |
 | xyzroe | 0 | 0 | 0 | 3 | 0.0 % |
 | ysrsai | 0 | 0 | 3 | 0 | 100.0 % |
-| ITCommander | 1 | 0 | 0 | 1 | 50.0 % |
+| ITCommander | 2 | 0 | 0 | 0 | 100.0 % |
 | alchemy | 2 | 0 | 0 | 0 | 100.0 % |
 | alecto | 0 | 0 | 1 | 1 | 50.0 % |
 | asteroid | 2 | 0 | 0 | 0 | 100.0 % |
@@ -448,7 +448,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | intuis | 1 | 0 | 0 | 0 | 100.0 % |
 | iolloi | 1 | 0 | 0 | 0 | 100.0 % |
 | iotperfect | 0 | 1 | 0 | 0 | 100.0 % |
-| jethome | 0 | 0 | 0 | 1 | 0.0 % |
+| jethome | 1 | 0 | 0 | 0 | 100.0 % |
 | jumitech | 1 | 0 | 0 | 0 | 100.0 % |
 | kami | 0 | 0 | 0 | 1 | 0.0 % |
 | knockautx | 0 | 1 | 0 | 0 | 100.0 % |
@@ -456,7 +456,7 @@ translated if only this item is implemented. Locations are zhc source lines from
 | kurvia | 1 | 0 | 0 | 0 | 100.0 % |
 | lanesto | 1 | 0 | 0 | 0 | 100.0 % |
 | letsled | 1 | 0 | 0 | 0 | 100.0 % |
-| letv | 0 | 0 | 0 | 1 | 0.0 % |
+| letv | 1 | 0 | 0 | 0 | 100.0 % |
 | librasoft | 0 | 0 | 0 | 1 | 0.0 % |
 | linknlink | 0 | 0 | 0 | 1 | 0.0 % |
 | linptech | 0 | 0 | 0 | 1 | 0.0 % |
