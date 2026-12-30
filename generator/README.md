@@ -173,6 +173,9 @@ alone, compared case-sensitively); `device.battery.curve`; `tuya.query` list ite
 and ZHA that mention a definition's identifiers. Adapter/coordinator
 definitions (SLZB-06M, Sonoff dongles with router firmware, "Silabs series 2
 router", ...: `ADAPTER_*` in `src/translate.ts`) are excluded from the ranking,
-because Zigbee2MQTT's issue template asks every reporter for the adapter. The
+because Zigbee2MQTT's issue template asks every reporter for the adapter. A
+name several definitions share counts for the one whose model it is (`TS0041`
+is also the model ID of other Tuya buttons), and a model without a digit
+counts unless it is an ordinary word (`ZBMINI-L`, not `Hive`). The
 scores are committed in `popularity/popularity.json`; the release workflow can
 refresh them (`refresh_popularity`).
