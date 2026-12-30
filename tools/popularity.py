@@ -7,8 +7,12 @@ herdsman-gen coverage records instead of measure.cjs's proxy.json:
 1. Identifiers per definition (coverage record `identifiers`): model,
    zigbeeModel strings, the model IDs and manufacturer names of its
    fingerprints and of its white labels' fingerprints, cut at the first NUL
-   and trimmed; only those of >= 4 characters with a digit, "." or "_", and
-   only those that belong to exactly one definition.
+   and trimmed; only those of >= 4 characters with a digit, "." or "_" (or a
+   model that is no ordinary word: with a hyphen, or >= 5 characters and two
+   capitals, ZBMINI-L and ZBCurtain but not Hive), and only those that belong
+   to exactly one definition. One that several have is
+   that of the definition whose model it is (TS0041: also the model ID of
+   other Tuya buttons), of none if there is no such or more than one.
 2. Issue and pull request texts (title + first 20 000 characters of the body)
    of Koenkk/zigbee2mqtt, Koenkk/zigbee-herdsman-converters,
    zigpy/zha-device-handlers and zigpy/zha, fetched with `gh api` into a JSONL
@@ -63,14 +67,21 @@ def fetch(repo, cache, offline, max_pages):
     return [it['t'] for it in known.values()]
 
 
+def code_like(model):
+    """A model without a digit that is no ordinary word."""
+    return ' ' not in model.strip() and ('-' in model or len(model) >= 5 and len(re.findall('[A-Z]', model)) >= 2)
+
+
 def unique_identifiers(recs):
-    owner = {}
+    owner, model = {}, {}
     for r in recs:
+        model.setdefault(r['model'].strip().lower(), set()).add(r['id'])
         for x in r['identifiers']:
             x = x.strip().lower()
-            if len(x) >= 4 and re.search(r'[0-9._]', x):
+            if len(x) >= 4 and (re.search(r'[0-9._]', x) or x == r['model'].strip().lower() and code_like(r['model'])):
                 owner.setdefault(x, set()).add(r['id'])
-    return {x: next(iter(o)) for x, o in owner.items() if len(o) == 1}
+    own = {x: o if len(o) == 1 else o & model.get(x, set()) for x, o in owner.items()}
+    return {x: next(iter(o)) for x, o in own.items() if len(o) == 1}
 
 
 def main(argv):
