@@ -3,7 +3,7 @@
 # Source: src/devices/ewelink.ts:395
 zdef: 1
 id: ewelink/ck-mg22-jldj-01-7015
-revision: 2
+revision: 3
 vendor: eWeLink
 model: CK-MG22-JLDJ-01(7015)
 description: Dooya Curtain
@@ -25,5 +25,8 @@ white_label:
     model_id: [Grandekor Smart Curtain Grandekor]
 device: {power: battery, ota: true}
 generic:
-  patch: {cover: {invert: true}}
+  patch:
+    battery_voltage: {enabled: true, report: [3600, 7200, 100]}
+    battery: {report: [3600, 7200, 2]}
+    cover: {invert: true}
 x-partial: true

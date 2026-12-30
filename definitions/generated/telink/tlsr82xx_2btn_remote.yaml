@@ -3,7 +3,7 @@
 # Source: src/devices/tuya.ts
 zdef: 1
 id: telink/tlsr82xx_2btn_remote
-revision: 2
+revision: 3
 vendor: Telink
 model: TLSR82xx_2btn_remote
 description: "2 button remote"
@@ -19,4 +19,15 @@ match:
         out: [0x0004, 0x0005, 0x1000]
         profile: 0x0104
       2: {device_id: 0x0000, in: [0x0000, 0x0003, 0x0006], profile: 0x0104}
-x-partial: true
+configure:
+  - bind: {clusters: [0x0006]}
+  - bind: {ep: 2, clusters: [0x0006]}
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    ep: 1
+    triggers:
+      - {attr: {ep: 1, cluster: 0x0006, attr: 0x0000}, event: "x ? \"on_1\" : \"off_1\""}
+      - {attr: {ep: 2, cluster: 0x0006, attr: 0x0000}, event: "x ? \"on_2\" : \"off_2\""}
+    event_types: [on_1, off_1, on_2, off_2]

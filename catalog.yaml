@@ -10,6 +10,12 @@ banks:
 local:
   4m: 65536
   8m: 131072
+# Hub features the released hub firmware implements, of those newer than the
+# banks: a definition that needs one not listed here is in the shards only, as
+# with the templates below. Add `trigger.attr` (events on a reported attribute,
+# zigbee-rs-hub #546) when the hub release that has it (0.7.11) is out; the 4 MB
+# bank then lacks about 1.5 KiB.
+features_available: []
 # Vendor templates (C tier) the released hub firmware implements. Definitions
 # that need a template not listed here are not put into banks; they are still
 # in the shards. The family templates `tuya` and `lumi` are listed by helper

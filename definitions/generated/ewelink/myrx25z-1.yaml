@@ -3,7 +3,7 @@
 # Source: src/devices/ewelink.ts:443
 zdef: 1
 id: ewelink/myrx25z-1
-revision: 1
+revision: 2
 vendor: eWeLink
 model: MYRX25Z-1
 description: Reax Curtain
@@ -11,5 +11,8 @@ source: zhc devices/ewelink.ts
 match: [{model: MYRX25Z-1}]
 device: {power: battery, ota: true}
 generic:
-  patch: {cover: {invert: true}}
+  patch:
+    battery_voltage: {enabled: true, report: [3600, 7200, 100]}
+    battery: {report: [3600, 7200, 2]}
+    cover: {invert: true}
 x-partial: true

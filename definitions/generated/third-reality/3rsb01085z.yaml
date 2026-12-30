@@ -3,7 +3,7 @@
 # Source: src/devices/third_reality.ts:1043
 zdef: 1
 id: third-reality/3rsb01085z
-revision: 1
+revision: 2
 vendor: Third Reality
 model: "3RSB01085Z"
 description: Smart Scene Button S3
@@ -11,4 +11,28 @@ source: zhc devices/third_reality.ts
 match: [{model: "3RSB01085Z"}]
 device: {ota: true}
 endpoints: {1: "1", 2: "2", 3: "3"}
-x-partial: true
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    ep: 1
+    triggers:
+      - attr: {ep: 1, cluster: 0x0012, attr: 0x0055}
+        event: "lookup(x, {0: \"hold_1\", 1: \"single_1\", 2: \"double_1\", 255: \"release_1\"})"
+      - attr: {ep: 2, cluster: 0x0012, attr: 0x0055}
+        event: "lookup(x, {0: \"hold_2\", 1: \"single_2\", 2: \"double_2\", 255: \"release_2\"})"
+      - attr: {ep: 3, cluster: 0x0012, attr: 0x0055}
+        event: "lookup(x, {0: \"hold_3\", 1: \"single_3\", 2: \"double_3\", 255: \"release_3\"})"
+    event_types:
+      - release_1
+      - release_2
+      - release_3
+      - single_1
+      - single_2
+      - single_3
+      - double_1
+      - double_2
+      - double_3
+      - hold_1
+      - hold_2
+      - hold_3

@@ -3,11 +3,19 @@
 # Source: src/devices/gewiss.ts
 zdef: 1
 id: gewiss/gwa1241
-revision: 1
+revision: 2
 vendor: Gewiss
 model: GWA1241
 description: ChorusSmart 2-channel push button controller
 source: zhc devices/gewiss.ts
 match: [{model: GWA1241_PUSH_BUTTON_2_CH}]
 endpoints: {1: top, 10: bottom}
-x-partial: true
+entities:
+  - key: action
+    platform: event
+    device_class: button
+    ep: 1
+    triggers:
+      - {attr: {ep: 1, cluster: 0x000F, attr: 0x0055}, event: "x ? \"press_top\" : null"}
+      - {attr: {ep: 10, cluster: 0x000F, attr: 0x0055}, event: "x ? \"press_bottom\" : null"}
+    event_types: [press_top, press_bottom]

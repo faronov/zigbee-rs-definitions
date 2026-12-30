@@ -1,63 +1,15 @@
-// zhc's IKEA remote extends (src/lib/ikea.ts) as command triggers of one
-// `action` event entity.
-//
-// A definition's `action` entity replaces the hub's generic one (same key and
-// endpoint, spec 3.3), so it repeats the generic events (spec 5.4) of every
-// cluster the definition handles: `on`, `brightness_step_up`, ... keep firing
-// under the names they have without the definition, next to zhc's names for
-// the commands the generic tier does not know.
+// zhc's IKEA remote extends (src/lib/ikea.ts) as command triggers of the
+// definition's `action` event entity (./events.ts).
 import type {Ctx} from './ctx';
 import {checkArgs} from './ctx';
+import {LEVEL, ON_OFF, SCENES, addEvents, cmd, str} from './events';
 import type {ExtTranslator} from './modern';
 
 const IKEA = 0x117c;
-const ON_OFF = 0x0006;
-const LEVEL = 0x0008;
-const SCENES = 0x0005;
-
-interface Remote {
-    events: string[];
-    triggers: any[];
-    /** Clusters whose generic events the remote has no button for. */
-    without: Set<number>;
-}
-
-const cmd = (cluster: number, id: number, event: string, attrs?: Record<string, string>) => ({cmd: {cluster, id}, event, ...(attrs ? {attrs} : {})});
-const str = (s: string) => JSON.stringify(s);
-const upDown = (what: string) => `lookup(payload[0], {0: "brightness_${what}_up", 1: "brightness_${what}_down"})`;
-const STEP = {step_size: 'payload[1]', transition_time: 'u16le(payload, 2)'};
-
-/** The hub's generic `action` events by cluster (hub-devices `remote_action`). */
-const GENERIC: [number, string[], any[]][] = [
-    [ON_OFF, ['off', 'on', 'toggle'],
-        ([[0x00, 'off'], [0x01, 'on'], [0x02, 'toggle'], [0x40, 'off'], [0x42, 'on']] as [number, string][]).map(([id, ev]) => cmd(ON_OFF, id, str(ev)))],
-    [LEVEL, ['brightness_move_up', 'brightness_move_down', 'brightness_step_up', 'brightness_step_down', 'brightness_stop', 'brightness_move_to_level'], [
-        ...[0x01, 0x05].map((id) => cmd(LEVEL, id, upDown('move'), {rate: 'payload[1]'})),
-        // `level: null` is no attribute (the hub leaves null ones out): zdefc
-        // refuses attrs whose names do not first appear in alphabetical order
-        // in the definition, and `level` and `step_size` share `transition_time`
-        // (zigbee-rs-hub#417).
-        cmd(LEVEL, 0x02, upDown('step'), {level: 'null', ...STEP}),
-        cmd(LEVEL, 0x06, upDown('step'), STEP),
-        ...[0x03, 0x07].map((id) => cmd(LEVEL, id, str('brightness_stop'))),
-        ...[0x00, 0x04].map((id) => cmd(LEVEL, id, str('brightness_move_to_level'), {level: 'payload[0]', transition_time: 'u16le(payload, 1)'})),
-    ]],
-    [SCENES, ['recall_scene'], [cmd(SCENES, 0x05, str('recall_scene'), {group: 'u16le(payload, 0)', scene: 'payload[2]'})]],
-];
-
-/** zhc's generic command extends: the cluster whose events they stand for. */
-const COMMANDS: Record<string, number> = {'m.commandsOnOff': ON_OFF, 'm.commandsLevelCtrl': LEVEL, 'm.commandsScenes': SCENES};
-
-const remotes = new WeakMap<Ctx, Remote>();
 
 function add(ctx: Ctx, ext: any, events: string[], triggers: any[]) {
-    const r = remotes.get(ctx) ?? {events: [], triggers: [], without: new Set<number>()};
-    remotes.set(ctx, r);
-    r.events.push(...events);
-    r.triggers.push(...triggers);
-    ctx.flags.add('generic');
     ctx.claim(ext.exposes);
-    return r;
+    return addEvents(ctx, events, triggers);
 }
 
 /** A Scenes command of IKEA's: `value` (u16) -> event. */
@@ -141,8 +93,8 @@ export const IKEA_EXT: Record<string, ExtTranslator> = {
     'ikea.ikeaDotsClick': ikeaDotsClick,
 };
 
-const CLUSTERS: Record<string, number> = {
-    ...COMMANDS,
+/** The cluster whose generic events an extend stands for. */
+export const IKEA_CLUSTERS: Record<string, number> = {
     'ikea.tradfriCommandsOnOff': ON_OFF,
     'ikea.styrbarCommandOn': ON_OFF,
     'ikea.tradfriCommandsLevelCtrl': LEVEL,
@@ -150,20 +102,3 @@ const CLUSTERS: Record<string, number> = {
     'ikea.ikeaArrowClick': SCENES,
     'ikea.ikeaBilresaDouble': SCENES,
 };
-
-/** Adds the `action` entity of a definition with IKEA button events; `fns`:
- * the calls that built its extends. */
-export function ikeaAction(ctx: Ctx, fns: string[]) {
-    const r = remotes.get(ctx);
-    if (!r) return;
-    const used = new Set(fns.map((f) => CLUSTERS[f]));
-    const generic = GENERIC.filter(([cluster]) => used.has(cluster) && !r.without.has(cluster));
-    // The generic entity's endpoint, the remote's first (all have endpoint 1);
-    // without it the hub would take that of the first trigger with one.
-    const ep = r.triggers.some((t) => t.cmd.ep !== undefined) ? {ep: 1} : {};
-    ctx.addEntity({
-        key: 'action', platform: 'event', device_class: 'button', ...ep,
-        event_types: [...generic.flatMap(([, events]) => events), ...r.events],
-        triggers: [...generic.flatMap(([, , triggers]) => triggers), ...r.triggers],
-    });
-}
