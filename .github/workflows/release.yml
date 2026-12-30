@@ -43,6 +43,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tools/release_text.py compares with the release before
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -180,17 +182,12 @@ jobs:
         if: steps.changed.outputs.changed == 'true'
         run: |
           tag="${{ steps.version.outputs.tag }}"
-          {
-            echo "Catalog built from zigbee-herdsman-converters $(node -p 'require("./package.json").dependencies["zigbee-herdsman-converters"]') at ${GITHUB_SHA}."
-            echo
-            if [ "${{ steps.sign.outputs.signed }}" = true ]; then
-              echo "Signed: manifest.cose, key ID $(sed -n 's/^kid //p' out/signing-key.txt)."
-            else
-              echo "**Unsigned pre-release** (no ZDEF_SIGNING_KEY secret): hubs will not install it."
-            fi
-            echo
-            cat out/REPORT.md
-          } > notes.md
+          # The release says what changed for users; the statistics are for the run's summary (and REPORT.md).
+          unsigned=()
+          [ "${{ steps.sign.outputs.signed }}" = true ] || unsigned=(--unsigned)
+          python3 tools/release_text.py --previous "$(gh release view --json tagName --jq .tagName)" --catalog out/catalog.json \
+            --zhc "$(node -p 'require("./package.json").dependencies["zigbee-herdsman-converters"]')" "${unsigned[@]}" > notes.md
+          cat notes.md out/REPORT.md | tee -a "$GITHUB_STEP_SUMMARY"
           assets=(out/manifest.cbor out/shard-*.cbor out/bank-*.zdb out/REPORT.md out/catalog.json)
           [ -f out/zdefc-web.zwb ] && assets+=(out/zdefc-web.zwb)
           [ -f out/manifest.cose ] && assets+=(out/manifest.cose)
