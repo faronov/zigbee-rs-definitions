@@ -1,5 +1,5 @@
 [English](README.md) | **Русский**
-<!-- source: README.md sha256:95e4b54cf603 -->
+<!-- source: README.md sha256:3ba53e446b18 -->
 
 # zigbee-rs-definitions
 
@@ -170,7 +170,7 @@ CI проверяет каждое определение и собирает в
    и публикует [релиз](https://github.com/faronov/zigbee-rs-definitions/releases)
    с именем `catalog-YYYY.MM.DD`. Если ничего не изменилось, он ничего не
    публикует. Ещё он копирует релиз на зеркало в GitHub Pages,
-   <https://faronov.github.io/zigbee-rs-definitions/latest/>.
+   <https://faronov.github.io/zigbee-rs-definitions/latest/manifest.cose>.
 3. **Ваш хаб.** Хабы, которые умеют скачивать по HTTPS, каждый день
    проверяют, нет ли нового каталога, и устанавливают его, если вы не
    отключили автообновление. На остальных хабах каталог скачивает с

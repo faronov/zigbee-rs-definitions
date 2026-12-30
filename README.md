@@ -163,7 +163,7 @@ specified in the hub's
    publishes a [release](https://github.com/faronov/zigbee-rs-definitions/releases)
    named `catalog-YYYY.MM.DD`. If nothing changed, it publishes nothing.
    It also copies the release to a mirror on GitHub Pages,
-   <https://faronov.github.io/zigbee-rs-definitions/latest/>.
+   <https://faronov.github.io/zigbee-rs-definitions/latest/manifest.cose>.
 3. **Your hub.** Hubs that can download over HTTPS check for a new catalog
    every day and install it, unless you turned automatic updates off. On
    other hubs, the web interface or the Home Assistant integration
