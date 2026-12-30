@@ -123,6 +123,12 @@ Release `catalog-YYYY.MM.DD[.n]` with `manifest.cbor`, `manifest.cose`,
 `zdefc-web.zwb` (the compiler for the hub's web interface), `REPORT.md`
 and `catalog.json`. That is about 263 assets; GitHub allows 1 000.
 
+**The text of a release** is short and for users: new devices, how many
+changed, and the files in [`changes.d/`](../changes.d/README.md) that are new
+since the release before (`tools/release_text.py`). A pull request that
+changes what users see, for example the names of actions, adds one line
+there. The statistics are in `REPORT.md` and in the run's summary.
+
 Nothing is published when the definitions (the content digest) and the
 bank membership equal those of the latest release. Then the GitHub Pages
 mirror is not redeployed either.
