@@ -15,6 +15,14 @@ def merged_and_generated(did):
 
 
 class Overrides(unittest.TestCase):
+    def test_freshener_can_spray_without_a_generic_switch(self):
+        merged, generated = merged_and_generated('efekta/efekta_air_freshener')
+        spray, = [e for e in merged['entities'] if e['key'] == 'spray']
+        self.assertEqual((spray['platform'], spray['ep']), ('button', 1))
+        self.assertEqual(spray['press'], {'cmd': {'cluster': 6, 'id': 1}})
+        self.assertEqual(merged['entities'], generated['entities'] + [spray])
+        self.assertGreater(merged['revision'], generated['revision'])
+
     def test_efekta_eair_monitor_has_its_fast_mode(self):
         merged, generated = merged_and_generated('efekta/efekta_eair_monitor')
         mode = next(e for e in generated['entities'] if e['key'] == 'power_mode')

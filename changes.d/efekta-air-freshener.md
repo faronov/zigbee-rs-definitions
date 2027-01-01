@@ -1,0 +1,1 @@
+- EFEKTA Air Freshener: press **Spray** to trigger the freshener manually.

@@ -1,0 +1,11 @@
+# The vendor's SprutHub template uses On/Off on endpoint 1 for "Refresh".
+# A battery controller can have an action event instead of a generic switch.
+# Send On explicitly, without relying on attribute reporting or a toggle.
+id: efekta/efekta_air_freshener
+revision: 1
+entities:
+  - key: spray
+    platform: button
+    name: Spray
+    ep: 1
+    press: {cmd: {cluster: 0x0006, id: 0x01}}
