@@ -24,14 +24,14 @@ them.
 ## Coverage
 
 <!-- coverage:start (tools/readme_coverage.py writes this block) -->
-| Catalog (zhc 26.144.0) | Definitions |
+| Catalog (zhc 26.149.0) | Definitions |
 |---|---:|
-| Generated from zhc | 4 786 |
-| Fully translated | 3 276 (68.4 %) |
+| Generated from zhc | 4 834 |
+| Fully translated | 3 302 (68.3 %) |
 | Of these, needing vendor code in the hub | 925 |
-| Partially translated | 1 510 |
+| Partially translated | 1 532 |
 | Hand-written | 16 |
-| In the offline bank (255 KiB) | 2 499 |
+| In the offline bank (253 KiB) | 2 524 |
 <!-- coverage:end -->
 
 - **Fully translated**: the generator converted everything zhc knows
